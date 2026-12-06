@@ -1,5 +1,8 @@
 ---
-import {IM} from '../data/data.js';
-const {d}=Astro.props;
+import { IM } from "../data/data.js";
+const { d } = Astro.props;
 ---
-<a class="card rv" href={`/destinations/${d.id}`} data-t={d.t}><div class="ph" style={d.img?`--ph:url(${IM[d.img]})`:""}>{d.img?"":d.e}</div><div class="b"><h3>{d.n}</h3><p class="muted" style="margin:0">{d.days} · {d.t}</p></div></a>
+<a class="card" href={`/destinations/${d.id}`} data-t={d.t} data-rv>
+  <div class="ph"><span class="badge">{d.t}</span>{d.img ? <img src={IM[d.img]} alt={d.n} loading="lazy" decoding="async" width="900" height="620"/> : <div class="fb" aria-hidden="true">{d.e}</div>}</div>
+  <div class="cb"><h3>{d.n}</h3><p class="muted" style="margin:0">{d.days} · Best: {d.best}</p></div>
+</a>

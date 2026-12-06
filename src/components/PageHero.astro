@@ -1,0 +1,6 @@
+---
+const { kick, title, sub, crumbs = [], bg } = Astro.props;
+---
+<section class="ph-hero">{bg && <img class="bg" src={bg} alt="" width="1600" height="900" fetchpriority="high" data-parallax/>}
+<div class="w"><ol class="crumbs"><li><a href="/">Home</a></li>{crumbs.map(([n, h]) => <li>{h ? <a href={h}>{n}</a> : <span aria-current="page">{n}</span>}</li>)}</ol>
+{kick && <span class="kick">{kick}</span>}<h1 data-h set:html={title}/>{sub && <p class="sub" data-h>{sub}</p>}<slot/></div></section>

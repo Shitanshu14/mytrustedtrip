@@ -1,4 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
 ---
-<Base title="Policies | My Trusted Trip"><section><div class="w" style="max-width:720px"><h1>Policies</h1><h3>Cancellation</h3><p>Charges depend on the package and supplier and are stated in your itinerary before booking. Sample: more refund when you cancel well before travel, little or none within 7 days.</p><h3>Privacy</h3><p>Your details are used only to plan your trip and are never sold.</p><h3>Terms</h3><p>Prices depend on availability and are locked only at confirmation.</p></div></section></Base>
+<Base title="Cancellation, Privacy & Terms" description="Cancellation, privacy and terms for My Trusted Trip bookings." crumbs={[["Home", "/"], ["Policies", "/policies"]]}>
+<PageHero kick="Policies" title="Clear terms, <em>no fine print.</em>" crumbs={[["Policies"]]}/>
+<section class="sec"><div class="w pol"><nav class="toc" aria-label="Policy sections"><a href="#cancellation">Cancellation</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav>
+<div class="prose"><h2 id="cancellation" style="margin-top:0">Cancellation</h2><p>Charges depend on the package and supplier and are stated in your itinerary before booking. As a sample: more refund when you cancel well before travel, little or none within 7 days.</p>
+<h2 id="privacy">Privacy</h2><p>Your details are used only to plan your trip and are never sold. Enquiry forms store your name, phone number and trip details so a planner can reply.</p>
+<h2 id="terms">Terms</h2><p>Prices depend on availability and are locked only at confirmation. Opening hours, entry rules and boating availability at places of visit can change; we confirm current details for you before you travel.</p></div></div></section>
+</Base>

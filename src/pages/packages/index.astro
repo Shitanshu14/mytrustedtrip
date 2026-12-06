@@ -1,7 +1,13 @@
 ---
-import Base from '../../layouts/Base.astro';
-import PCard from '../../components/PCard.astro';
-import {P} from '../../data/data.js';
-const cats=["all","honeymoon","family","group","pilgrim","budget"];
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import PCard from "../../components/PCard.astro";
+import Cta from "../../components/Cta.astro";
+import { P } from "../../data/data.js";
+const cats = ["all", "honeymoon", "family", "group", "pilgrim", "budget"];
 ---
-<Base title="Tour Packages | My Trusted Trip" description="Honeymoon, family, group, pilgrim and budget tour packages from Prayagraj."><section><div class="w"><h1>Packages</h1><div class="chips">{cats.map((c,i)=><button class={"chip"+(i?"":" on")} data-v={c} onclick="filt(this,'data-c')">{c[0].toUpperCase()+c.slice(1)}</button>)}</div><div class="grid">{P.map(p=><PCard p={p}/>)}</div></div></section></Base>
+<Base title="Tour Packages: Honeymoon, Family, Pilgrim & Group" description="Honeymoon, family, group, pilgrim and budget tour packages from Prayagraj with day-wise itineraries and a local team." crumbs={[["Home", "/"], ["Packages", "/packages"]]}>
+<PageHero kick="Packages" title="Tour packages, <em>made to be changed.</em>" sub="Every package is a starting point. Hotels, dates and activities can all be customised to your budget." crumbs={[["Packages"]]} bg="/img/ghat.jpg"/>
+<section class="sec"><div class="w"><div class="chips" role="group" aria-label="Filter packages">{cats.map((c, i) => <button class={"chip" + (i ? "" : " on")} data-filter="data-c" data-v={c} aria-pressed={!i}>{c[0].toUpperCase() + c.slice(1)}</button>)}</div><div class="grid">{P.map((p) => <PCard p={p}/>)}</div></div></section>
+<Cta title="Can't find the right package?" text="Tell us your dates and budget. We will build a custom itinerary." msg="Hello! I need a custom package."/>
+</Base>

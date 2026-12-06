@@ -1,7 +1,8 @@
-export const PHONE = "919450500959", EMAIL = "Mytrustedtrip@gmail.com";
-export const wa = (t) => `https://wa.me/${PHONE}?text=${encodeURIComponent(t)}`;
+import { SITE, wa } from "../config/site.js";
+export { wa };
+export const PHONE = SITE.phone, EMAIL = SITE.email;
 export const inr = (n) => "₹" + n.toLocaleString("en-IN");
-export const IM = { hero:"/img/hero.jpg", ghat:"/img/ghat.jpg", sangam:"/img/sangam.jpg", hanuman:"/img/hanuman.jpg", p1:"/img/p1.jpg", p2:"/img/p2.jpg", p3:"/img/p3.jpg" };
+export const IM = { hero:"/img/hero.jpg", ghat:"/img/ghat.jpg", sangam:"/img/places/triveni-1.jpg", sangam2:"/img/places/triveni-2.jpg", hanuman:"/img/places/bade-hanuman.jpg", shankar:"/img/places/shankar-viman.jpg", fort:"/img/places/fort-gate.jpg", lalita:"/img/places/lalita-devi.jpg", p1:"/img/places/triveni-2.jpg", p2:"/img/places/bade-hanuman.jpg", p3:"/img/places/shankar-viman.jpg" };
 export const D = [
 {id:"prayagraj",n:"Prayagraj",e:"🛕",t:"India",img:"ghat",best:"Oct–Mar (Magh Mela and Kumbh seasons are special)",days:"1–3 days",h:"Triveni Sangam boat ride, Lete Hanuman Ji Mandir, Sangam Ghat"},
 {id:"kashi",n:"Varanasi & Ayodhya",e:"🪔",t:"India",img:"hero",best:"Oct–Mar",days:"4–5 days",h:"Ganga aarti, Kashi Vishwanath, Ram Mandir"},
@@ -23,3 +24,5 @@ export const P = [
 export const dest = (id) => D.find((x) => x.id === id);
 export const svc = [["🚕","Taxi & Car Rental","Clean cars, verified drivers"],["🏨","Hotel Booking","Stays for every budget"],["📍","Prayagraj Tour Guide","Local stories, no rush"],["🗺️","Custom Itinerary","Planned around you"],["🧳","Travel Packages","India and abroad"]];
 export const faqs = [["How fast will I get a quote?","Share your details on WhatsApp and we send a day-wise itinerary within 24 hours."],["How do I pay?","Once you like the itinerary, we confirm on WhatsApp and you pay by bank transfer or UPI. There is no online payment on this site."],["Do you offer taxi and hotel booking in Prayagraj?","Yes. Taxi and car rental, hotel booking, local guides and custom itineraries are all available."],["Can I customise a package?","Absolutely. Hotels, dates and activities can all be changed to suit your budget."]];
+
+export const sm = (src) => (src && src.includes("/places/") ? src.replace(".jpg", "-sm.webp") : src);

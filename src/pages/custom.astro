@@ -1,4 +1,11 @@
 ---
-import Base from '../layouts/Base.astro';
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import TripForm from "../components/TripForm.astro";
+const perks = [["⏱️", "Itinerary in 24 hours", "A day-wise plan with a clear price."], ["🏨", "Hotels, taxi and guide", "Everything in one itinerary."], ["✏️", "Change freely", "Tweak until it feels right."], ["🛡️", "Pay after approval", "No payment until you are happy."]];
 ---
-<Base title="Custom Trip | My Trusted Trip"><section><div class="w" style="max-width:560px"><h1>Custom trip</h1><p class="muted">Fill this in and WhatsApp opens with your message ready to send.</p><div class="box"><label>Your name</label><input id="f1"/><label>Where do you want to go?</label><input id="f2"/><label>Travel dates</label><input id="f3"/><label>Number of people</label><input id="f4" type="number" min="1"/><label>Budget per person</label><input id="f5"/><p><button class="btn" onclick="sendForm()">Submit + WhatsApp</button></p></div></div></section></Base>
+<Base title="Plan a Custom Trip: Free Itinerary in 24 Hours" description="Tell us where, when and who is travelling. We send a custom day-wise itinerary with hotels, taxi and guide within 24 hours." crumbs={[["Home", "/"], ["Custom trip", "/custom"]]}>
+<PageHero kick="Custom trip" title="Your trip, <em>your way.</em>" sub="Fill in the details and we will build a custom itinerary. Pay only after you approve it." crumbs={[["Custom trip"]]} bg="/img/hero.jpg"/>
+<section class="sec"><div class="w cgrid"><div>{perks.map(([i, t, d]) => <div class="ci" data-rv><i>{i}</i><div><b>{t}</b><span>{d}</span></div></div>)}</div>
+<div class="box" data-rv="zoom"><h2 style="font-size:1.6rem">Tell us about your trip</h2><TripForm name="custom-trip" intro="Custom trip enquiry" cta="Get my itinerary"/></div></div></section>
+</Base>

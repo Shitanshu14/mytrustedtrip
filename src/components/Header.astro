@@ -1,0 +1,23 @@
+---
+import { SITE, NAV, wa } from "../config/site.js";
+import { visible } from "../data/places.js";
+const p = Astro.url.pathname.replace(/\/$/, "") || "/";
+const cur = (h) => (h === "/" ? p === "/" : p === h || p.startsWith(h + "/"));
+const mega = ["triveni-sangam", "bade-hanuman-ji-mandir", "adi-shankar-viman-mandapam", "akbar-fort", "anand-bhawan", "lalita-devi-mandir"].map((id) => visible.find((x) => x.id === id)).filter(Boolean);
+---
+<div class="pg" id="pg" aria-hidden="true"></div>
+<div class="topbar"><div class="w"><div class="l"><span>📍 {SITE.city}, {SITE.region}</span><span>🕗 {SITE.hours}</span></div><div class="r"><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></div></div></div>
+<div class="ann">❄️ Winter trips: share your plan on WhatsApp and get your itinerary in 24 hours</div>
+<header class="site-header" id="hd"><div class="w nav">
+  <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src="/img/logo.jpg" alt={SITE.name} width="100" height="46"/></a>
+  <nav aria-label="Main"><ul class="nav-links">
+    {NAV.map((n) => <li class={n.mega ? "has-mega" : ""}><a class="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}{n.mega && " ▾"}</a>
+      {n.mega && <div class="mega"><div class="mega-in">{mega.map((m) => <a href={`/prayagraj/${m.id}`}><i>{m.e}</i><span><b>{m.n}</b><small>{m.area}</small></span></a>)}<a class="all" href="/prayagraj#places">See all {visible.length} places in Prayagraj →</a></div></div>}</li>)}
+    <li><a class="btn wa sm nav-cta" href={wa("Hello! I would like to plan a trip.")} target="_blank" rel="noopener">WhatsApp</a></li>
+  </ul></nav>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+</div></header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  {NAV.map((n) => <a class="dl" href={n.href}>{n.label}<small>{n.mega ? `${visible.length} places` : "→"}</small></a>)}
+  <div class="row"><a class="btn wa" href={wa("Hello! I would like to plan a trip.")} target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href={`tel:+${SITE.phone}`}>Call {SITE.phoneDisplay}</a></div>
+</div>

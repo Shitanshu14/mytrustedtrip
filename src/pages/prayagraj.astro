@@ -1,10 +1,20 @@
 ---
-import Base from '../layouts/Base.astro';
-import PCard from '../components/PCard.astro';
-import {P,IM,wa,svc} from '../data/data.js';
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import PCard from "../components/PCard.astro";
+import PlaceCard from "../components/PlaceCard.astro";
+import Cta from "../components/Cta.astro";
+import { P, svc } from "../data/data.js";
+import { SITE, wa, abs } from "../config/site.js";
+import { CATS, visible, byCat } from "../data/places.js";
+const jsonld = [{ "@type": "ItemList", name: "Top places to visit in Prayagraj", itemListElement: visible.map((p) => ({ "@type": "ListItem", position: p.num, url: abs(`/prayagraj/${p.id}/`), name: p.n })) }];
 ---
-<Base title="Prayagraj Tours, Taxi, Hotel & Guide | My Trusted Trip" description="Triveni Sangam boat ride, Lete Hanuman Ji Mandir, ghats and heritage with taxi, hotel and local guide in Prayagraj.">
-<div class="hero" style={`--hi:url(${IM.sangam})`}><div class="w"><h1>Experience the divine city of <em>Prayagraj</em></h1><p>Triveni Sangam, Lete Hanuman Ji Mandir, ghats and heritage, with taxi, hotel and an expert local guide.</p><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I want to book a Prayagraj tour.")}>Book a Prayagraj tour</a></div></div>
-<section><div class="w"><h2>Prayagraj packages</h2><div class="grid">{P.filter(p=>p.d==="prayagraj"||p.slug.includes("varanasi")).map(p=><PCard p={p}/>)}</div></div></section>
-<section class="band"><div class="w"><h2>Places you will see</h2><div class="strip"><img src={IM.p1} alt="Triveni Sangam"/><img src={IM.p2} alt="Hanuman Mandir"/><img src={IM.p3} alt="Sangam Ghat"/></div></div></section>
-<section><div class="w"><h2>What we offer</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">{svc.map(s=><div class="box svc"><b>{s[0]}</b>{s[1]}</div>)}</div></div></section></Base>
+<Base title={`Prayagraj Tourism Guide: ${visible.length} Places to Visit, Tours, Taxi & Guide`} description="Triveni Sangam, Bade Hanuman Ji, Adi Shankar Viman Mandapam, Akbar Fort, Anand Bhawan, ghats and more. Plan Prayagraj with taxi, hotel and a local guide." crumbs={[["Home", "/"], ["Prayagraj", "/prayagraj"]]} jsonld={jsonld}>
+<PageHero kick="📍 Prayagraj · Tirthraj" title="Experience the divine city of <em>Prayagraj</em>" sub={`${visible.length} places to see: temples, forts, bhawans, ghats and local food, with taxi, hotel and an expert local guide.`} crumbs={[["Prayagraj"]]} bg="/img/places/triveni-1.jpg"><div class="row" data-h style="margin-top:22px"><a class="btn wa mag" target="_blank" rel="noopener" href={wa("Hello! I want to book a Prayagraj tour.")}>Book a Prayagraj tour</a><a class="btn ghost" href="#places">Explore places ↓</a></div></PageHero>
+<section class="sec band" id="places"><div class="w"><div class="sec-head" data-rv><span class="kick">Top places</span><h2>Where will you <em>go?</em></h2><p>Showing <b id="fcount">{visible.length}</b> places</p></div>
+  <div class="chips" role="group" aria-label="Filter places"><button class="chip on" data-filter="data-c" data-v="all" aria-pressed="true">All ({visible.length})</button>{Object.entries(CATS).map(([k, c]) => <button class="chip" data-filter="data-c" data-v={k} aria-pressed="false">{c.e} {c.n} ({byCat(k).length})</button>)}</div>
+  <div class="pgrid">{visible.map((p) => <PlaceCard p={p}/>)}</div></div></section>
+<section class="sec"><div class="w"><div class="sec-head" data-rv><span class="kick">Packages</span><h2>Prayagraj <em>packages.</em></h2></div><div class="grid">{P.filter((p) => p.d === "prayagraj" || p.slug.includes("varanasi")).map((p) => <PCard p={p}/>)}</div></div></section>
+<section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">What we offer</span><h2>Everything for your <em>Prayagraj trip.</em></h2></div><div class="bento">{svc.map((x, i) => <div class="bt" data-rv><small>0{i + 1}</small><i>{x[0]}</i><h3>{x[1]}</h3><p>{x[2]}</p></div>)}</div></div></section>
+<Cta title="Ready to see Prayagraj?" msg="Hello! I want a Prayagraj tour."/>
+</Base>
