@@ -1,0 +1,5 @@
+---
+import Base from '../layouts/Base.astro';
+import {D} from '../data/data.js';
+---
+<Base title="Travel Guides | My Trusted Trip"><section><div class="w"><h1>Travel guides</h1><div class="grid">{D.map(d=><a class="card rv" href={`/destinations/${d.id}`}><div class="b"><h3>Best time to visit {d.n}</h3><p class="muted">{d.best}. Highlights: {d.h}.</p></div></a>)}</div></div></section></Base>

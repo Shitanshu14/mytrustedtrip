@@ -1,0 +1,21 @@
+---
+import '../styles/global.css';
+import {wa,EMAIL} from '../data/data.js';
+const {title="My Trusted Trip – Your Trusted Travel Partner in Prayagraj",description="Prayagraj tours, taxi and car rental, hotel booking, local guides and custom itineraries. Plan your trip on WhatsApp."}=Astro.props;
+const p=Astro.url.pathname;
+const nav=[["/","Home"],["/prayagraj","Prayagraj"],["/packages","Packages"],["/destinations","Destinations"],["/guides","Guides"],["/about","About"],["/contact","Contact"]];
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title><meta name="description" content={description}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:image" content="/img/hero.jpg"><link rel="icon" href="/img/logo.jpg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<script is:inline>window.PH="919450500959"</script></head>
+<body>
+<div class="pg" id="pg"></div><div class="ann">❄️ Winter trips: share your plan on WhatsApp and get your itinerary in 24 hours · 9450500959</div>
+<header id="hd"><div class="w nav"><a href="/"><img src="/img/logo.jpg" alt="My Trusted Trip"></a><nav>{nav.map(([h,t])=><a href={h} class={(h==="/"?p==="/":p.startsWith(h))?"on":""}>{t}</a>)}</nav></div></header>
+<main><slot/></main>
+<footer><div class="w"><img src="/img/logo.jpg" alt="My Trusted Trip"><p>Your Trusted Travel Partner in Prayagraj<br>Prayagraj, Uttar Pradesh<br>📞 <a href="tel:+919450500959">9450500959</a> | <a href="tel:+917380695747">7380 69 57 47</a><br>✉️ <a href={`mailto:${EMAIL}`}>{EMAIL}</a><br>🌐 www.mytrustedtrip.com<br>GST / registration details: coming soon</p>
+<p><a href="/policies">Cancellation, privacy and terms</a> · <a href="/reviews">Reviews</a> · <a href="/custom">Custom trip</a></p><p style="opacity:.6">© 2026 My Trusted Trip™. Prices shown are samples and may change with supplier rates.</p></div></footer>
+<a class="fab" target="_blank" rel="noopener" href={wa("Hello! I would like some information about a trip.")}>💬 WhatsApp</a>
+<script is:inline src="/site.js"></script></body></html>

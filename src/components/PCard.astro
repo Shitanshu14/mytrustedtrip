@@ -1,0 +1,5 @@
+---
+import {IM,dest,inr} from '../data/data.js';
+const {p}=Astro.props;
+---
+<a class="card rv" href={`/packages/${p.slug}`} data-c={p.c}><div class="ph" style={p.im?`--ph:url(${IM[p.im]})`:""}>{p.im?"":dest(p.d).e}</div><div class="b"><span class="tag">{p.c}</span><span class="tag">{p.du}</span><h3 style="margin-top:8px">{p.n}</h3><span class="muted">Starting from</span> <span class="price">{inr(p.p)}</span> <span class="muted">/ person</span></div></a>

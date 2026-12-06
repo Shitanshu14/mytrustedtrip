@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import {P,IM,dest,inr,wa} from '../../data/data.js';
+export function getStaticPaths(){return P.map(p=>({params:{slug:p.slug},props:{p}}))}
+const {p}=Astro.props;const d=dest(p.d);
+---
+<Base title={`${p.n} | My Trusted Trip`} description={`${p.n} (${p.du}) from ${inr(p.p)} per person. Day-wise itinerary, inclusions and WhatsApp quote.`}>
+<section><div class="w"><p><a href="/packages" class="muted">← All packages</a></p><div class="two"><div><span class="tag">{p.c}</span><span class="tag">{p.du}</span><h1>{p.n}</h1>
+{p.g.length?<><img class="main" id="mi" src={IM[p.g[0]]} alt={p.n}/><div class="th">{p.g.map((k,i)=><img class={i?"":"on"} src={IM[k]} onclick="swap(this)" alt=""/>)}</div></>:<div class="ph" style="height:240px;border-radius:12px;font-size:5rem">{d.e}</div>}
+<h2 style="margin-top:24px">Day-wise itinerary</h2>{p.it.map((t,i)=><div class="day"><b>Day {i+1}</b><br/>{t}</div>)}
+<div class="grid" style="margin-top:20px"><div class="box"><h3>Included</h3><ul><li>Hotel as per plan</li><li>Transfers and sightseeing vehicle</li><li>Local guide where mentioned</li><li>Applicable taxes</li></ul></div><div class="box"><h3>Excluded</h3><ul><li>Flight / train tickets</li><li>Meals not mentioned</li><li>Entry tickets, personal expenses</li><li>Travel insurance</li></ul></div></div>
+<h2 style="margin-top:24px">FAQ</h2><details><summary>Can the itinerary be changed?</summary><p>Yes, hotels and activities can be customised.</p></details></div>
+<aside><div class="box" style="position:sticky;top:78px"><span class="muted">Starting from</span><div class="price" style="font-size:1.8rem">{inr(p.p)}</div><p class="muted" style="margin-top:0">per person (sample price)</p><a class="btn wa" target="_blank" rel="noopener" href={wa(`Hello! Please send me the itinerary for '${p.n}' (${p.du}).`)}>Get this itinerary on WhatsApp</a><p class="muted" style="margin-top:14px"><b>Cancellation:</b> charges depend on how early you cancel. <a href="/policies" style="text-decoration:underline">Full policy</a></p></div></aside></div></div></section></Base>

@@ -1,0 +1,6 @@
+---
+import Base from '../../layouts/Base.astro';
+import DCard from '../../components/DCard.astro';
+import {D} from '../../data/data.js';
+---
+<Base title="Destinations | My Trusted Trip"><section><div class="w"><h1>Destinations</h1><div class="chips">{["all","India","International"].map((c,i)=><button class={"chip"+(i?"":" on")} data-v={c} onclick="filt(this,'data-t')">{c=="all"?"All":c}</button>)}</div><div class="grid">{D.map(d=><DCard d={d}/>)}</div></div></section></Base>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PCard from '../components/PCard.astro';
+import {P,IM,wa,svc} from '../data/data.js';
+---
+<Base title="Prayagraj Tours, Taxi, Hotel & Guide | My Trusted Trip" description="Triveni Sangam boat ride, Lete Hanuman Ji Mandir, ghats and heritage with taxi, hotel and local guide in Prayagraj.">
+<div class="hero" style={`--hi:url(${IM.sangam})`}><div class="w"><h1>Experience the divine city of <em>Prayagraj</em></h1><p>Triveni Sangam, Lete Hanuman Ji Mandir, ghats and heritage, with taxi, hotel and an expert local guide.</p><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I want to book a Prayagraj tour.")}>Book a Prayagraj tour</a></div></div>
+<section><div class="w"><h2>Prayagraj packages</h2><div class="grid">{P.filter(p=>p.d==="prayagraj"||p.slug.includes("varanasi")).map(p=><PCard p={p}/>)}</div></div></section>
+<section class="band"><div class="w"><h2>Places you will see</h2><div class="strip"><img src={IM.p1} alt="Triveni Sangam"/><img src={IM.p2} alt="Hanuman Mandir"/><img src={IM.p3} alt="Sangam Ghat"/></div></div></section>
+<section><div class="w"><h2>What we offer</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">{svc.map(s=><div class="box svc"><b>{s[0]}</b>{s[1]}</div>)}</div></div></section></Base>

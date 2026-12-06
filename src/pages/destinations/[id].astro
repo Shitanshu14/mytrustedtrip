@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import PCard from '../../components/PCard.astro';
+import {D,P,wa} from '../../data/data.js';
+export function getStaticPaths(){return D.map(d=>({params:{id:d.id},props:{d}}))}
+const {d}=Astro.props;const ps=P.filter(p=>p.d===d.id);
+---
+<Base title={`${d.n} Tour Packages | My Trusted Trip`} description={`Best time to visit ${d.n}: ${d.best}. Highlights: ${d.h}.`}><section><div class="w"><h1>{d.e} {d.n}</h1><p class="muted">Best time: {d.best} · Duration: {d.days}</p><p><b>Highlights:</b> {d.h}</p><p><a class="btn wa" target="_blank" rel="noopener" href={wa(`Hello! I want a quote for ${d.n}.`)}>Get a quote for {d.n}</a></p><h2 style="margin-top:26px">Packages</h2><div class="grid">{ps.length?ps.map(p=><PCard p={p}/>):<p class="muted">Custom itineraries available on request.</p>}</div></div></section></Base>

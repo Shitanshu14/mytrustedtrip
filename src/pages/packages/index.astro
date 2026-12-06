@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import PCard from '../../components/PCard.astro';
+import {P} from '../../data/data.js';
+const cats=["all","honeymoon","family","group","pilgrim","budget"];
+---
+<Base title="Tour Packages | My Trusted Trip" description="Honeymoon, family, group, pilgrim and budget tour packages from Prayagraj."><section><div class="w"><h1>Packages</h1><div class="chips">{cats.map((c,i)=><button class={"chip"+(i?"":" on")} data-v={c} onclick="filt(this,'data-c')">{c[0].toUpperCase()+c.slice(1)}</button>)}</div><div class="grid">{P.map(p=><PCard p={p}/>)}</div></div></section></Base>
