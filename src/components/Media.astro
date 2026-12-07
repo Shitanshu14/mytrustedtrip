@@ -1,4 +1,5 @@
 ---
-const { src = "", alt = "", g = "p", label = "", eager = false } = Astro.props;
+const { src = "", slides = [], alt = "", g = "p", label = "", eager = false, w = 900 } = Astro.props;
+const list = (slides.length ? slides : src ? [src] : []).map((u) => (u.includes("Special:FilePath") ? u.replace(/width=\d+/, `width=${w}`) : u));
 ---
-<div class={`ph g-${g}`} style="color:#fff">{src && <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.remove()"/>}<span style="position:relative;padding:14px 16px;font-weight:700;opacity:.9">{label}</span></div>
+<div class={`ph g-${g}`} data-slides={list.length > 1 ? "" : undefined} style="color:#fff">{list.map((u, i) => <img src={u} alt={i === 0 ? alt : ""} class={i === 0 ? "on" : ""} loading={eager && i === 0 ? "eager" : "lazy"} decoding="async" onerror="this.remove()"/>)}<span style="position:relative;padding:14px 16px;font-weight:700;opacity:.9">{label}</span></div>

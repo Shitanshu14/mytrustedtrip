@@ -1,10 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
+import { IMG } from "../data/data.js";
 import Cta from "../components/Cta.astro";
 ---
 <Base title="About My Trusted Trip" description="A local Prayagraj travel team for Prayagraj, Varanasi and Ayodhya tours." crumbs={[["Home", "/"], ["About", "/about"]]}>
-<PageHero kick="About us" title="A local team you can <em>actually call.</em>" sub="My Trusted Trip is based in Prayagraj. We plan Prayagraj, Varanasi and Ayodhya trips with the hotels, drivers and guides we know and trust." crumbs={[["About"]]} img={"/img/ghat.jpg"} g="p"/>
+<PageHero kick="About us" title="A local team you can <em>actually call.</em>" sub="My Trusted Trip is based in Prayagraj. We plan Prayagraj, Varanasi and Ayodhya trips with the hotels, drivers and guides we know and trust." crumbs={[["About"]]} img={IMG.L("fort-river")} g="p"/>
 <section class="sec"><div class="w grid g3"><div class="card svc"><h3>Local knowledge</h3><p>Best hours, quiet corners and the right guide for each place.</p></div><div class="card svc"><h3>Clear plans</h3><p>Hotel, car, guide and meals in writing before you confirm.</p></div><div class="card svc"><h3>Care on the road</h3><p>One coordinator on call, and extra support for elders.</p></div></div></section>
 <Cta/>
 </Base>

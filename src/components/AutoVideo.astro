@@ -1,4 +1,4 @@
 ---
 const { src, srcM, poster, label = "" } = Astro.props;
 ---
-<figure class="vt"><video data-auto data-src={src} data-src-m={srcM} poster={poster} muted loop playsinline preload="none" aria-label={label}></video><figcaption>{label}</figcaption></figure>
+<figure class="vt"><video data-auto data-src={src} data-src-m={srcM} poster={poster} muted loop playsinline preload="none" aria-label={label}></video><figcaption>{label}</figcaption><button class="vbtn" type="button" aria-label="Sound on or off" data-snd>🔇</button></figure>

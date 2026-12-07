@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Media from "../components/Media.astro";
 import AutoVideo from "../components/AutoVideo.astro";
-import { IMG } from "../data/data.js";
+import { IMG, SLIDES } from "../data/data.js";
 import Cta from "../components/Cta.astro";
 import { CITIES, SERVICES, ELDER, PKGS, FAQ, STEPS, inr, wa } from "../data/data.js";
 const jsonld = [{ "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
@@ -13,19 +13,23 @@ const jsonld = [{ "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type"
     <span class="kick">Prayagraj · Varanasi · Ayodhya</span>
     <h1>One trusted team for your <em>complete yatra.</em></h1>
     <p class="lead">Hotel, car with driver, local guide and meals, all in one plan. Comfortable for families and carefully planned for senior travellers.</p>
+    <form class="qb" action="/contact" method="get"><label class="sr" for="qd">Cities</label><select id="qd" name="destination"><option>Prayagraj, Varanasi &amp; Ayodhya</option><option>Prayagraj</option><option>Varanasi</option><option>Ayodhya</option><option>Varanasi &amp; Ayodhya</option><option>Magh Mela, Prayagraj</option></select><label class="sr" for="qp">Travellers</label><input id="qp" name="travellers" type="number" min="1" inputmode="numeric" placeholder="Travellers"/><button class="btn" type="submit">Get plan →</button></form>
     <div class="row"><a class="btn" href="/contact">Get my free plan</a><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I want to plan a Prayagraj, Varanasi and Ayodhya trip.")}>💬 WhatsApp us</a></div>
     <ul class="ticks"><li>Plan in 24 hours</li><li>Pay after you approve</li><li>Senior care support</li><li>One coordinator on call</li></ul>
   </div>
-  <div class="mosaic">{CITIES.map((c, i) => <a class="tile" style={`--i:${i}`} href={`/${c.id}`}><Media src={c.img} alt={c.n} g={c.g} label="" eager={c.id==="prayagraj"}/><span class="cap"><b>{c.n}</b><small>{c.tag}</small></span></a>)}<a class="tile" style="--i:3" href="/magh-mela"><Media src="/img/places/triveni-2.jpg" alt="Magh Mela at the Sangam" g="m" label=""/><span class="cap"><b>Magh Mela</b><small>Stay &amp; snan, planned calmly</small></span></a></div>
+  <div class="mosaic">{CITIES.map((c, i) => <a class="tile" style={`--i:${i}`} href={`/${c.id}`}><Media slides={c.slides} alt={c.n} g={c.g} label="" w={800} eager={c.id==="prayagraj"}/><span class="cap"><b>{c.n}</b><small>{c.tag}</small></span></a>)}<a class="tile" style="--i:3" href="/magh-mela"><Media slides={SLIDES.magh} alt="Magh Mela at the Sangam" g="m" label="" w={800}/><span class="cap"><b>Magh Mela</b><small>Stay &amp; snan, planned calmly</small></span></a></div>
 </div></section>
 
-<div class="strip" aria-hidden="true"><div class="strip-t">{[...CITIES.flatMap((c) => c.spots.map((x) => x[2]).filter(Boolean)), ...CITIES.flatMap((c) => c.spots.map((x) => x[2]).filter(Boolean))].map((u) => <img src={u} alt="" loading="lazy" onerror="this.remove()"/>)}</div></div>
+<div class="strip" aria-hidden="true"><div class="strip-t">{[...CITIES.flatMap((c) => c.spots.map((x) => x[2]).filter(Boolean)), ...CITIES.flatMap((c) => c.spots.map((x) => x[2]).filter(Boolean))].map((u) => <img src={u.replace(/width=\d+/, "width=420")} alt="" loading="lazy" onerror="this.remove()"/>)}</div></div>
+<section class="stats"><div class="w grid g4">{[[3,"","holy cities, one team"],[24,"h","to get your day-wise plan"],[6,"","services in every plan"],[8,"","senior care facilities"]].map(([n, suf, t]) => <div class="stat"><b data-count={n} data-suf={suf}>0</b><span>{t}</span></div>)}</div></section>
 <section class="sec alt"><div class="w"><div class="head"><span class="kick">What is included</span><h2>Everything for the trip, <em>in one plan.</em></h2></div>
 <div class="grid g3">{SERVICES.map(([i, t, d]) => <div class="card svc"><i>{i}</i><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
 
 <section class="sec"><div class="w"><div class="head"><span class="kick">Our three cities</span><h2>Where we take you</h2><p class="lead">Travel one city, or all three in one smooth trip. They are only a few hours apart by car.</p></div>
-<div class="grid g3">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media src={c.img} alt={c.n} g={c.g} label={c.n}/></div><div class="cb"><span class="tag">{c.tag}</span><h3>{c.n}</h3><p>{c.spots.slice(0, 3).map((s) => s[0]).join(" · ")}</p></div></a>)}</div></div></section>
+<div class="grid g3">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media slides={c.slides} alt={c.n} g={c.g} label={c.n} w={700}/></div><div class="cb"><span class="tag">{c.tag}</span><h3>{c.n}</h3><p>{c.spots.slice(0, 3).map((s) => s[0]).join(" · ")}</p></div></a>)}</div></div></section>
 
+<section class="sec alt"><div class="w"><div class="head center"><span class="kick">One route</span><h2>Three cities, <em>one smooth trip</em></h2><p class="lead" style="margin-inline:auto">Approximate road time by car. We plan the stops, rests and meals in between.</p></div>
+<div class="route"><div class="rt"><i>🛕</i><b>Prayagraj</b></div><div class="rl"><span>≈ 3 hrs</span></div><div class="rt"><i>🪔</i><b>Varanasi</b></div><div class="rl"><span>≈ 4 hrs</span></div><div class="rt"><i>🏯</i><b>Ayodhya</b></div></div><p class="center muted" style="margin-top:18px">Prayagraj to Ayodhya directly: about 4 hrs.</p></div></section>
 <section class="sec band"><div class="w"><div class="head"><span class="kick">See Prayagraj</span><h2>Our home city, <em>on film.</em></h2><p class="lead">The Sangam and the ghats, and the forts and heritage of Prayagraj. It is where we are based, so we know the best hours and the right guide.</p></div>
 <div class="grid g2"><AutoVideo src="/video/prayagraj-hero.mp4" srcM="/video/prayagraj-hero-m.mp4" poster="/video/prayagraj-hero-poster.webp" label="Sangam, ghats and aarti"/><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Forts, museums and heritage"/></div>
 <div class="row" style="margin-top:28px"><a class="btn" href="/prayagraj">Explore Prayagraj</a><a class="btn ghost" style="color:#fff;border-color:#fff" href="/magh-mela">Magh Mela</a></div></div></section>

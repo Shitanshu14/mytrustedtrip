@@ -11,12 +11,12 @@ const pk = PKGS.filter((p) => p.c === c.id || p.slug.includes("yatra") || p.slug
 const others = CITIES.filter((x) => x.id !== c.id);
 ---
 <Base title={`${c.n} Tour Packages with Hotel, Car & Guide`} description={`${c.n} tour packages with hotel, car with driver, local guide and meals. ${c.tag}. Senior-friendly planning.`} crumbs={[["Home", "/"], [c.n, `/${c.id}`]]}>
-<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">{c.n}</span></li></ol><span class="kick">{c.tag}</span><h1>{c.n} <em>tour & yatra</em></h1><p class="lead">{c.intro}</p><div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(c.n)}`}>Plan my {c.n} trip</a><a class="btn ghost" href="#places">See places</a></div></div><div class="im"><Media src={c.img} alt={c.n} g={c.g} label={c.n} eager/></div></div></section>
+<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">{c.n}</span></li></ol><span class="kick">{c.tag}</span><h1>{c.n} <em>tour & yatra</em></h1><p class="lead">{c.intro}</p><div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(c.n)}`}>Plan my {c.n} trip</a><a class="btn ghost" href="#places">See places</a></div></div><div class="im"><Media slides={c.slides} alt={c.n} g={c.g} label={c.n} w={1200} eager/></div></div></section>
 
 {c.id === "prayagraj" && <section class="sec band"><div class="w"><div class="head"><span class="kick">See Prayagraj</span><h2>The Sangam and the city, <em>on film.</em></h2></div><div class="grid g2"><AutoVideo src="/video/prayagraj-hero.mp4" srcM="/video/prayagraj-hero-m.mp4" poster="/video/prayagraj-hero-poster.webp" label="Sangam, ghats and aarti"/><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Forts, museums and heritage"/></div></div></section>}
 
 <section class="sec" id="places"><div class="w"><div class="head"><span class="kick">Places we cover</span><h2>Main darshan &amp; sights in {c.n}</h2></div>
-<div class="grid g3">{c.spots.map(([n, d, i]) => <div class="card spot"><div class="im"><Media src={i} alt={n} g={c.g} label={n}/></div><div class="cb"><h3>{n}</h3><p>{d}</p></div></div>)}</div></div></section>
+<div class="grid g3">{c.spots.map(([n, d, i]) => <div class="card spot"><div class="im"><Media src={i} alt={n} g={c.g} label={n} w={700}/></div><div class="cb"><h3>{n}</h3><p>{d}</p></div></div>)}</div></div></section>
 
 <section class="sec alt"><div class="w"><div class="head"><span class="kick">Included</span><h2>Your {c.n} trip, <em>fully looked after</em></h2></div><div class="grid g3">{SERVICES.map(([i, t, d]) => <div class="card svc"><i>{i}</i><h3>{t}</h3><p>{d}</p></div>)}</div><p style="margin-top:22px"><a class="btn ghost" href="/senior-care">Senior care support →</a></p></div></section>
 

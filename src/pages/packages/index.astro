@@ -7,6 +7,6 @@ import { PKGS, inr } from "../../data/data.js";
 ---
 <Base title="Tour Packages: Prayagraj, Varanasi & Ayodhya" description="Prayagraj, Varanasi and Ayodhya tour packages with hotel, car, guide and meals." crumbs={[["Home", "/"], ["Packages", "/packages"]]}>
 <PageHero kick="Packages" title="Ready plans, <em>fully adjustable</em>" sub="Every package includes hotel, car with driver, local guide and meals, and can be changed for your group." crumbs={[["Packages"]]}/>
-<section class="sec"><div class="w grid g3">{PKGS.map((p) => <a class="card" href={`/packages/${p.slug}`}><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><span class="price">{inr(p.p)}</span>{p.p && <span class="muted"> / person</span>}</div></a>)}</div></section>
+<section class="sec"><div class="w grid g3">{PKGS.map((p) => <a class="card" href={`/packages/${p.slug}`}><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} w={700}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><span class="price">{inr(p.p)}</span>{p.p && <span class="muted"> / person</span>}</div></a>)}</div></section>
 <Cta/>
 </Base>
