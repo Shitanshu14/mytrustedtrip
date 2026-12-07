@@ -6,7 +6,7 @@ import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, abs } from "../config/site.js";
-const { title = `${SITE.name} – Prayagraj Tours, Taxi, Hotels & Local Guides`, description = "Prayagraj tour packages, taxi and car rental, hotel booking, local guides and custom itineraries. Plan your trip on WhatsApp and get a day-wise itinerary in 24 hours.", image, type, noindex, jsonld = [], crumbs } = Astro.props;
+const { title = `${SITE.name} – Tour Packages, Taxi, Hotels & Guides from Prayagraj`, description = "Tour packages across India and abroad, taxi and car rental, hotel booking, local guides and custom itineraries from Prayagraj. Plan on WhatsApp and get a day-wise itinerary in 24 hours.", image, type, noindex, jsonld = [], crumbs } = Astro.props;
 const org = {
   "@type": ["TravelAgency", "LocalBusiness"], "@id": abs("/#org"), name: SITE.name, url: abs("/"), logo: abs("/icons/icon-512.png"), image: abs(SITE.ogImage),
   telephone: `+${SITE.phone}`, email: SITE.email, priceRange: "₹₹", openingHours: "Mo-Su 08:00-21:00", slogan: "Explore. Experience. Enjoy.",

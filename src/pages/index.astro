@@ -4,47 +4,51 @@ import PCard from "../components/PCard.astro";
 import DCard from "../components/DCard.astro";
 import PlaceCard from "../components/PlaceCard.astro";
 import Faq from "../components/Faq.astro";
+import Cine from "../components/Cine.astro";
 import Cta from "../components/Cta.astro";
-import { D, P, IM, svc, faqs } from "../data/data.js";
+import { D, P, IM, svc, faqs, inr } from "../data/data.js";
 import { SITE, wa } from "../config/site.js";
 import { visible } from "../data/places.js";
-const slides = [["hero", "Triveni Sangam at sunset"], ["sangam", "Triveni Sangam, Prayagraj"], ["hanuman", "Bade Hanuman Ji Mandir"], ["shankar", "Adi Shankar Viman Mandapam"], ["fort", "Akbar Fort, Allahabad"], ["ghat", "Sangam Ghat, golden hour"]];
 const feat = ["triveni-sangam", "bade-hanuman-ji-mandir", "adi-shankar-viman-mandapam", "akbar-fort", "anand-bhawan", "lalita-devi-mandir", "mankameshwar-mandir", "saraswati-ghat"].map((id) => visible.find((x) => x.id === id)).filter(Boolean);
 const marq = ["Itinerary in 24 hours", "Pay only when you are happy", "Local Prayagraj team", "Taxi · Hotel · Guide · Packages", "Custom itineraries", "Plan on WhatsApp"];
-const tiles = [["Honeymoon", "Private stays, a slower pace", "sangam2", "honeymoon"], ["Family", "Days paced around the kids", "ghat", "family"], ["Friends", "Group trips, one plan", "hero", "group"], ["Pilgrims", "Yatras with local guidance", "hanuman", "pilgrim"]];
 const steps = [["You message us", "Tell us where, when and who is travelling."], ["Four quick questions", "Budget, hotel style, pace and must-sees."], ["Itinerary in 24 hours", "A day-wise plan with a clear price."], ["Tweak freely", "Change hotels or activities until it feels right."], ["Confirm and pay", "Bank transfer or UPI, only after you approve."], ["Travel with support", "Local help on call during your trip."]];
+const arr = [["🚕", "Getting around", "Clean cars with verified drivers for airport, station, city and outstation trips. Pickup and drop are fixed in your plan.", "Car type and driver details shared before the trip."], ["🏨", "Where you stay", "Hotels matched to your budget and style, from simple and clean to comfortable.", "Location, room type and total price in writing before you confirm."], ["🧭", "Local guidance", "A local guide where it helps: stories, timings and rules at each place. You can also travel without one.", "A guide who knows the place, not a rushed commentary."], ["🎟️", "Tickets and entry", "We tell you what needs advance booking, entry rules and the best time of day for each stop.", "A clear list of entry fees and timings before you go."], ["🍽️", "Food on the way", "Local food stops and vegetarian options planned around what your group eats.", "Stops that suit your group, not a fixed menu."], ["📞", "Support on call", "One WhatsApp number from the first message to drop-off. If plans change on the road, we sort it out.", "A reply from a real person who knows your plan."]];
 const sv = ["Hello! I need a taxi/car rental.", "Hello! I need hotel booking.", "Hello! I need a Prayagraj tour guide.", "Hello! I need a custom itinerary.", "Hello! I want a travel package."];
 const jsonld = [{ "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
 ---
 <Base jsonld={jsonld}>
-<section class="hero"><div class="orb a"></div><div class="orb b"></div>
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <video id="heroVid" autoplay muted loop playsinline preload="metadata" poster="/video/prayagraj-hero-poster.webp" disablepictureinpicture tabindex="-1">
+      <source src="/video/prayagraj-hero-m.mp4" type="video/mp4" media="(max-width: 720px)"/>
+      <source src="/video/prayagraj-hero.mp4" type="video/mp4"/>
+    </video>
+    <div class="hero-veil"></div>
+  </div>
   <div class="w hero-g">
-    <div>
-      <span class="pill" data-h>✨ Your trusted travel partner in Prayagraj</span>
+    <div class="hero-copy">
+      <span class="pill" data-h>✨ Taxi · Hotels · Guides · Tour packages, across India and abroad</span>
       <h1><span class="ln"><span>Explore.</span></span><span class="ln"><span>Experience.</span></span><span class="ln"><span>Enjoy.</span></span></h1>
-      <p class="sub" data-h>Handcrafted trips for couples, families, friends and pilgrims. Tell us where, and a real planner sends your day-wise itinerary within 24 hours.</p>
+      <p class="sub" data-h>Honeymoon, family, friends or pilgrimage. Tell us where, when and who is travelling, and a real planner sends a day-wise plan with transport, stay and guide within 24 hours.</p>
       <form class="qb" id="quick" data-h novalidate><label class="sr" for="qd">Where do you want to go?</label><input id="qd" name="dest" placeholder="Where do you want to go?" autocomplete="off"/><label class="sr" for="qp">Travellers</label><input id="qp" name="pax" type="number" min="1" inputmode="numeric" placeholder="Travellers" style="max-width:130px"/><button class="btn mag" type="submit">Plan my trip →</button></form>
       <div class="trust" data-h><span>Itinerary in 24h</span><span>Pay after you approve</span><span>Local Prayagraj team</span></div>
     </div>
-    <div class="stage" data-h>
-      <div class="arch tilt">{slides.map(([k, c], i) => <div class="sl" data-c={c}><img src={IM[k]} alt={c} width="900" height="1200" fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} decoding="async"/></div>)}<div class="cap">📍 <span id="cap">{slides[0][1]}</span></div></div>
-      <div class="dots" aria-hidden="true">{slides.map(() => <i></i>)}</div>
-      <div class="fl a">🛕 Prayagraj</div><div class="fl b">⏱️ Itinerary in 24h</div>
+    <div class="hero-side" data-h>
+      <span class="hero-cap" aria-live="off">📍 <span id="hcap">Triveni Sangam, Mahakumbh</span></span>
+      <button class="hpp" id="hpp" type="button" aria-pressed="false" aria-label="Pause background video"><svg class="pa" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pl" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
     </div>
   </div>
   <div class="w" style="padding-bottom:32px"><div class="stats" data-rv><div class="stat"><b data-count={visible.length}>0</b><span>places to explore</span></div><div class="stat"><b data-count="24" data-suf="h">0</b><span>itinerary turnaround</span></div><div class="stat"><b data-count="5">0</b><span>services, one team</span></div><div class="stat"><b data-count="6">0</b><span>destinations planned</span></div></div></div>
 </section>
 <div class="mq" aria-hidden="true"><div class="mq-t">{[1, 2].map(() => marq.map((t) => <span>{t}</span>))}</div></div>
 
-<section class="sec"><div class="w"><div class="sec-head" data-rv><span class="kick">Who is travelling</span><h2>Start with <em>who is coming.</em></h2></div>
-  <div class="tiles">{tiles.map(([t, d, k, c]) => <a class="tile" href={`/packages?c=${c}`} data-rv><img src={IM[k]} alt="" loading="lazy" width="700" height="900"/><span class="go">↗</span><div><h3>{t}</h3><p>{d}</p></div></a>)}</div></div></section>
+<section class="sec"><div class="w"><div class="sec-head" data-rv><span class="kick">Where we travel</span><h2>Pick a place. <em>We plan the rest.</em></h2></div><div class="car">{D.map((d) => <DCard d={d}/>)}</div></div></section>
+<section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">Everything arranged</span><h2>Every part of the trip, <em>taken care of.</em></h2><p>Here is what we arrange, and what you should expect from us at each step.</p></div>
+  <div class="arr">{arr.map(([e, t, d, x]) => <div class="ar" data-rv><i>{e}</i><h3>{t}</h3><p>{d}</p><span class="ex"><b>Expect:</b> {x}</span></div>)}</div></div></section>
+<Cine><div><span class="kick">Our home city</span><h2>Prayagraj, where history <em>lives on.</em></h2></div><div><p>Forts, museums and old gates sit beside the Sangam. It is where we are based, so we know the best hours, the quiet corners and the right guide.</p><div class="row"><a class="btn" href="/prayagraj">Explore Prayagraj</a><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I want a Prayagraj heritage tour.")}>Ask on WhatsApp</a></div></div></Cine>
 
-<section class="sec band"><div class="w two" style="align-items:center">
-  <div data-rv="left" style="position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:var(--sh2)"><img data-parallax src={IM.shankar} alt="Adi Shankar Viman Mandapam, Prayagraj" loading="lazy" width="1200" height="1400" style="width:100%;height:100%;object-fit:cover"/></div>
-  <div data-rv><span class="kick">Home city special</span><h2>The divine city of <em>Prayagraj</em></h2><p class="lead">Boat ride at Triveni Sangam, darshan at Bade Hanuman Ji, the colourful Shankar Viman Mandapam, the Akbar Fort and sunsets on the ghats. We arrange the taxi, the hotel and a local guide, so you only enjoy.</p>
-  <div class="row"><a class="btn" href="/prayagraj">Explore {visible.length} places</a><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I want a Prayagraj tour.")}>Ask on WhatsApp</a></div></div></div></section>
 
-<section class="sec hs"><div class="w"><div class="sec-head"><span class="kick">Top places</span><h2>Places you will <em>see in Prayagraj.</em></h2><p>Scroll through the favourites. Every place has its own page with photos and what to know before you go.</p></div></div>
+<section class="sec hs"><div class="w"><div class="sec-head"><span class="kick">Starting from home</span><h2>Places you will <em>see in Prayagraj.</em></h2><p>Scroll through the favourites. Every place has its own page with photos and what to know before you go.</p></div></div>
   <div class="w"><div class="car">{feat.map((p) => <PlaceCard p={p} rv={false}/>)}<a class="pcard" href="/prayagraj#places" style="justify-content:center;align-items:center;text-align:center;padding:30px;background:linear-gradient(140deg,var(--ink),var(--navy2));color:#fff"><span style="font-size:2.4rem">🧭</span><h3 style="color:#fff">All {visible.length} places</h3><span class="more">Explore the full guide →</span></a></div></div></section>
 
 <section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">What we do</span><h2>Five services. <em>One local team.</em></h2></div>
@@ -54,7 +58,7 @@ const jsonld = [{ "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type
   <div data-rv><span class="kick">See how it works</span><h2>From a WhatsApp message to a <em>day-wise itinerary.</em></h2><p class="muted" style="font-size:1.06rem">No forms to fight with. Tell us your plan on WhatsApp and we reply with a clear, itemised itinerary. You approve it first and pay after.</p>
     <ul class="muted" style="font-size:1rem;line-height:1.9"><li>Itinerary within 24 hours</li><li>Hotels, taxi and guide in one plan</li><li>Change anything until it feels right</li></ul>
     <div class="row"><a class="btn wa mag" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>Start on WhatsApp</a><button class="btn ghost" id="replay" type="button">↻ Replay demo</button></div></div>
-  <div class="chat" data-chat data-rv="zoom" aria-label="Illustrative WhatsApp conversation"><div class="chat-h"><img src="/img/logo.jpg" alt="" width="38" height="38"/><div><b>My Trusted Trip</b><small>online · replies within 24h</small></div></div>
+  <div class="chat" data-chat data-rv="zoom" aria-label="Illustrative WhatsApp conversation"><div class="chat-h"><img src="/img/logo.webp" alt="" width="38" height="38"/><div><b>My Trusted Trip</b><small>online · replies within 24h</small></div></div>
     <div class="chat-b"><div class="msg me">Hi! 4 of us want 2 days in Prayagraj next month. Family trip 🙏</div><div class="msg bot">Namaste! Happy to help. A few quick questions: budget per person, hotel style and any must-see place?</div><div class="msg me">Around ₹6,000 each. Comfort hotel. Sangam and Hanuman Ji for sure.</div><div class="msg bot"><b>Your plan is ready ✨</b><ul><li>Day 1: Sangam boat ride, Bade Hanuman Ji, Shankar Viman Mandapam</li><li>Day 2: Akbar Fort area, Anand Bhawan, Saraswati Ghat sunset</li></ul>Hotel, taxi and guide included. Want me to tweak anything?</div></div></div>
   </div></section>
 
@@ -62,7 +66,7 @@ const jsonld = [{ "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type
 
 <section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">Featured trips</span><h2>Hand-picked <em>packages.</em></h2></div><div class="grid">{P.slice(0, 4).map((p) => <PCard p={p}/>)}</div><p style="margin-top:26px"><a class="btn dk" href="/packages">See all packages</a></p></div></section>
 
-<section class="sec"><div class="w"><div class="sec-head" data-rv><span class="kick">Where we travel</span><h2>Destinations, <em>planned with care.</em></h2></div><div class="car">{D.map((d) => <DCard d={d}/>)}</div></div></section>
+
 
 <section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">Estimate your trip</span><h2>What could your trip <em>cost?</em></h2></div>
   <div class="est"><div class="box" data-rv><label for="e1">Travellers <span id="o1"></span></label><input id="e1" type="range" min="1" max="12" value="4"/><label for="e2">Nights <span id="o2"></span></label><input id="e2" type="range" min="1" max="10" value="3"/><div class="field" style="margin-top:16px"><label for="e3">Hotel category</label><select id="e3"><option value="1800">Budget</option><option value="3000" selected>Comfort</option><option value="5500">Premium</option></select></div></div>

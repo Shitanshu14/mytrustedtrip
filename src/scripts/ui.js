@@ -45,13 +45,21 @@ export function initUI() {
     }));
   });
 
-  // hero slider
-  const slides = $$(".sl"), cap = $("#cap"), dots = $$(".dots i");
-  if (slides.length) {
-    let i = 0;
-    const show = (n) => { i = n; slides.forEach((s, j) => s.classList.toggle("on", j === n)); dots.forEach((d, j) => d.classList.toggle("on", j === n)); if (cap) cap.textContent = slides[n].dataset.c; };
-    show(0); if (!still) setInterval(() => show((i + 1) % slides.length), 5200);
-    dots.forEach((d, j) => d.addEventListener("click", () => show(j)));
+  // hero background video: live place caption, pause control, saves battery when off-screen
+  const hv = $("#heroVid"), hcap = $("#hcap"), hpp = $("#hpp");
+  if (hv) {
+    const marks = [[0, "Triveni Sangam, Mahakumbh"], [3.6, "Boats at the Sangam"], [7, "Evening Ganga aarti"], [10.2, "Bade Hanuman Ji Mandir"], [14.8, "Ghats at dusk"], [17.8, "Adi Shankar Viman Mandapam"], [21.4, "Akbar Fort"], [24.6, "Heritage gateway"], [27.6, "Ancient temples"], [31, "Mughal-era monument"], [34, "Allahabad Museum"], [37, "Lalita Devi Mandir"]];
+    let cur = 0, userPaused = false;
+    hv.addEventListener("timeupdate", () => {
+      let n = 0; for (let i = 0; i < marks.length; i++) if (hv.currentTime >= marks[i][0]) n = i;
+      if (n === cur || !hcap) return; cur = n;
+      hcap.parentElement.classList.add("sw");
+      setTimeout(() => { hcap.textContent = marks[n][1]; hcap.parentElement.classList.remove("sw"); }, 180);
+    });
+    const setPaused = (p) => { userPaused = p; p ? hv.pause() : hv.play().catch(() => {}); hpp?.setAttribute("aria-pressed", p); hpp?.setAttribute("aria-label", p ? "Play background video" : "Pause background video"); };
+    hpp?.addEventListener("click", () => setPaused(!userPaused));
+    if (still || navigator.connection?.saveData) { hv.removeAttribute("autoplay"); hv.pause(); userPaused = true; }
+    new IntersectionObserver(([e]) => { if (userPaused) return; e.isIntersecting ? hv.play().catch(() => {}) : hv.pause(); }, { threshold: 0.05 }).observe(hv);
   }
 
   // spotlight cards
@@ -75,4 +83,38 @@ export function initUI() {
     e.preventDefault(); const f = e.target; const q = new URLSearchParams({ destination: f.dest.value.trim(), travellers: f.pax.value.trim() });
     location.href = "/custom?" + q;
   });
+}
+
+// places search (works together with the category chips)
+export function initPlaces() {
+  const q = document.getElementById("psearch"); if (!q) return;
+  const cards = [...document.querySelectorAll(".pgrid [data-q]")], empty = document.getElementById("pempty"), cnt = document.getElementById("fcount");
+  const run = () => {
+    const v = q.value.trim().toLowerCase(), cat = document.querySelector(".ptool .chip.on")?.dataset.v || "all"; let n = 0;
+    cards.forEach((c) => { const ok = (cat === "all" || c.dataset.c === cat) && (!v || c.dataset.q.includes(v)); c.hidden = !ok; if (ok) n++; });
+    if (cnt) cnt.textContent = n; empty?.classList.toggle("on", n === 0); window.ScrollTrigger?.refresh();
+  };
+  q.addEventListener("input", run);
+  document.querySelectorAll(".ptool .chip").forEach((b) => b.addEventListener("click", () => setTimeout(run, 0)));
+}
+export function initTabs() {
+  document.querySelectorAll("[data-tabs]").forEach((box) => {
+    const btns = [...box.querySelectorAll("[role=tab]")], panes = [...box.querySelectorAll(".plan")];
+    btns.forEach((b, i) => b.addEventListener("click", () => { btns.forEach((x, j) => x.setAttribute("aria-selected", j === i)); panes.forEach((p, j) => p.classList.toggle("on", j === i)); window.ScrollTrigger?.refresh(); }));
+  });
+}
+
+// lazy, in-view-only video (saves data; honours reduced motion and Save-Data)
+export function initLazyVideo() {
+  const vids = [...document.querySelectorAll("[data-lazyvid]")]; if (!vids.length) return;
+  const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches || navigator.connection?.saveData;
+  if (reduce) return; // poster stays
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) {
+      if (!v.src) { v.src = innerWidth <= 720 ? v.dataset.srcM : v.dataset.src; v.load(); }
+      v.play().catch(() => {});
+    } else v.pause();
+  }), { rootMargin: "200px 0px", threshold: 0.15 });
+  vids.forEach((v) => io.observe(v));
 }

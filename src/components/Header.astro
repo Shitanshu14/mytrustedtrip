@@ -9,7 +9,7 @@ const mega = ["triveni-sangam", "bade-hanuman-ji-mandir", "adi-shankar-viman-man
 <div class="topbar"><div class="w"><div class="l"><span>📍 {SITE.city}, {SITE.region}</span><span>🕗 {SITE.hours}</span></div><div class="r"><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></div></div></div>
 <div class="ann">❄️ Winter trips: share your plan on WhatsApp and get your itinerary in 24 hours</div>
 <header class="site-header" id="hd"><div class="w nav">
-  <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src="/img/logo.jpg" alt={SITE.name} width="100" height="46"/></a>
+  <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src="/img/logo.webp" alt={SITE.name} width="99" height="46"/></a>
   <nav aria-label="Main"><ul class="nav-links">
     {NAV.map((n) => <li class={n.mega ? "has-mega" : ""}><a class="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}{n.mega && " ▾"}</a>
       {n.mega && <div class="mega"><div class="mega-in">{mega.map((m) => <a href={`/prayagraj/${m.id}`}><i>{m.e}</i><span><b>{m.n}</b><small>{m.area}</small></span></a>)}<a class="all" href="/prayagraj#places">See all {visible.length} places in Prayagraj →</a></div></div>}</li>)}

@@ -16,13 +16,11 @@ export function initMotion() {
   const drawer = document.getElementById("drawer");
   if (drawer) new MutationObserver(() => (drawer.classList.contains("open") ? lenis.stop() : lenis.start())).observe(drawer, { attributes: true, attributeFilter: ["class"] });
 
-  // hero intro
+  // hero intro: home has line-by-line h1; every other page just fades its [data-h] blocks in
   const lines = $$(".hero h1 .ln > span");
-  if (lines.length) {
-    gsap.timeline({ defaults: { ease: "power4.out" } })
-      .to(lines, { y: 0, duration: 1.1, stagger: .14 }, .1)
-      .to("[data-h]", { opacity: 1, y: 0, duration: .9, stagger: .1 }, .35);
-  }
+  const tl = gsap.timeline({ defaults: { ease: "power4.out" } });
+  if (lines.length) tl.to(lines, { y: 0, duration: 1.1, stagger: .14 }, .1);
+  if ($$("[data-h]").length) tl.to("[data-h]", { opacity: 1, y: 0, duration: .9, stagger: .1 }, lines.length ? .35 : .05);
 
   // scroll reveals via IntersectionObserver (robust to jumps, anchors and pinned sections)
   $$(".steps > *").forEach((el) => el.setAttribute("data-rv", ""));
@@ -44,6 +42,9 @@ export function initMotion() {
 
   // parallax images
   $$("[data-parallax]").forEach((img) => gsap.fromTo(img, { yPercent: -9 }, { yPercent: 9, ease: "none", scrollTrigger: { trigger: img.parentElement, start: "top bottom", end: "bottom top", scrub: true } }));
+
+  // cinematic video frame opens up as you scroll into it
+  $$(".cine-frame").forEach((f) => gsap.fromTo(f, { clipPath: "inset(9% 7% round 32px)" }, { clipPath: "inset(0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: f, start: "top 88%", end: "top 20%", scrub: true } }));
 
   // pinned horizontal gallery (desktop); native swipe carousel on mobile
   ScrollTrigger.matchMedia({
