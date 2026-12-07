@@ -1,26 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
-import PCard from "../../components/PCard.astro";
-import Faq from "../../components/Faq.astro";
-import { P, IM, dest, inr } from "../../data/data.js";
-import { wa, abs } from "../../config/site.js";
-export function getStaticPaths() { return P.map((p) => ({ params: { slug: p.slug }, props: { p } })); }
-const { p } = Astro.props; const d = dest(p.d);
-const related = P.filter((x) => x.slug !== p.slug && (x.d === p.d || x.c === p.c)).slice(0, 3);
-const faq = [["Can the itinerary be changed?", "Yes. Hotels, dates and activities can be customised to your budget."], ["Is the price final?", `${inr(p.p)} per person is a sample starting price. Your final quote depends on dates, hotel category and group size.`], ["When do I pay?", "After you approve the itinerary, by bank transfer or UPI."]];
-const jsonld = [{ "@type": "TouristTrip", name: p.n, description: `${p.n} (${p.du}) with a day-wise itinerary.`, touristType: p.c, url: abs(`/packages/${p.slug}/`), itinerary: { "@type": "ItemList", itemListElement: p.it.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: `Day ${i + 1}`, description: t })) } }, { "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+import Media from "../../components/Media.astro";
+import Cta from "../../components/Cta.astro";
+import { PKGS, SERVICES, inr } from "../../data/data.js";
+export const getStaticPaths = () => PKGS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+const { p } = Astro.props;
 ---
-<Base title={`${p.n} (${p.du})`} description={`${p.n} (${p.du}) from ${inr(p.p)} per person. Day-wise itinerary, inclusions and a WhatsApp quote.`} crumbs={[["Home", "/"], ["Packages", "/packages"], [p.n, `/packages/${p.slug}`]]} jsonld={jsonld} image={p.im ? IM[p.im] : undefined}>
-<PageHero kick={`${p.c} · ${p.du}`} title={p.n} sub={`${d.n} · Best time: ${d.best}`} crumbs={[["Packages", "/packages"], [p.n]]} bg={p.im ? IM[p.im] : undefined}/>
-<section class="sec"><div class="w two">
-  <div data-gallery>
-    {p.g.length ? <><img class="main-img" src={IM[p.g[0]]} alt={p.n} width="1400" height="875"/><div class="thumbs">{p.g.map((k, i) => <img class={i ? "" : "on"} src={IM[k]} alt={`${p.n} photo ${i + 1}`} width="98" height="68" loading="lazy"/>)}</div></> : <div class="main-img"><div class="pfb" style="font-size:5.5rem;height:100%">{d.e}</div></div>}
-    <h2 style="margin-top:32px">Day-wise itinerary</h2>{p.it.map((t, i) => <div class="day" data-rv><b>Day {i + 1}</b><br/>{t}</div>)}
-    <div class="grid" style="margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="box"><h3>Included</h3><ul><li>Hotel as per plan</li><li>Transfers and sightseeing vehicle</li><li>Local guide where mentioned</li><li>Applicable taxes</li></ul></div><div class="box"><h3>Excluded</h3><ul><li>Flight / train tickets</li><li>Meals not mentioned</li><li>Entry tickets, personal expenses</li><li>Travel insurance</li></ul></div></div>
-    <h2 style="margin-top:32px">FAQ</h2><Faq items={faq}/>
-  </div>
-  <aside><div class="box sticky"><span class="muted">Starting from</span><div class="price" style="font:700 2.1rem var(--serif)">{inr(p.p)}</div><p class="muted" style="margin-top:0">per person (sample price)</p><a class="btn wa block" target="_blank" rel="noopener" href={wa(`Hello! Please send me the itinerary for '${p.n}' (${p.du}).`)}>💬 Get this itinerary on WhatsApp</a><p class="muted" style="margin:14px 0 0;font-size:.88rem"><b>Cancellation:</b> charges depend on how early you cancel. <a href="/policies#cancellation" style="text-decoration:underline">Full policy</a></p></div></aside>
-</div></section>
-<section class="sec band"><div class="w"><div class="sec-head"><h2>You may also like</h2></div><div class="grid">{related.map((r) => <PCard p={r}/>)}</div></div></section>
+<Base title={p.n} description={`${p.n} (${p.du}). Hotel, car, guide and meals included. Senior-friendly planning.`} crumbs={[["Home", "/"], ["Packages", "/packages"], [p.n, `/packages/${p.slug}`]]}>
+<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/packages">Packages</a></li><li><span aria-current="page">{p.n}</span></li></ol><span class="tag">{p.du}</span><h1>{p.n}</h1><p class="price" style="font-size:1.8rem">{inr(p.p)} {p.p && <small class="muted" style="font:400 1rem Inter">/ person, sample price</small>}</p><div class="row"><a class="btn" href="#plan">Get this plan</a></div></div><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} eager/></div></div></section>
+<section class="sec"><div class="w split"><div><h2>Highlights</h2><ul class="pts">{p.pts.map((x) => <li>{x}</li>)}</ul><p class="muted">Final day-wise plan, hotels and price are confirmed in your itinerary before you pay.</p></div><div class="grid g2">{SERVICES.slice(0, 4).map(([i, t]) => <div class="card svc"><i>{i}</i><h3>{t}</h3></div>)}</div></div></section>
+<Cta/>
 </Base>

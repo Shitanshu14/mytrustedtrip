@@ -1,28 +1,53 @@
 import { SITE, wa } from "../config/site.js";
 export { wa };
-export const PHONE = SITE.phone, EMAIL = SITE.email;
-export const inr = (n) => "₹" + n.toLocaleString("en-IN");
-export const IM = { hero:"/img/hero.jpg", ghat:"/img/ghat.jpg", sangam:"/img/places/triveni-1.jpg", sangam2:"/img/places/triveni-2.jpg", hanuman:"/img/places/bade-hanuman.jpg", shankar:"/img/places/shankar-viman.jpg", fort:"/img/places/fort-gate.jpg", lalita:"/img/places/lalita-devi.jpg", p1:"/img/places/triveni-2.jpg", p2:"/img/places/bade-hanuman.jpg", p3:"/img/places/shankar-viman.jpg" };
-export const D = [
-{id:"prayagraj",n:"Prayagraj",e:"🛕",t:"India",img:"ghat",best:"Oct–Mar (Magh Mela and Kumbh seasons are special)",days:"1–3 days",h:"Triveni Sangam boat ride, Lete Hanuman Ji Mandir, Sangam Ghat"},
-{id:"kashi",n:"Varanasi & Ayodhya",e:"🪔",t:"India",img:"hero",best:"Oct–Mar",days:"4–5 days",h:"Ganga aarti, Kashi Vishwanath, Ram Mandir"},
-{id:"kashmir",n:"Kashmir",e:"🏔️",t:"India",best:"Apr–Oct, snow in Dec–Feb",days:"6–7 days",h:"Dal Lake shikara, Gulmarg, Pahalgam"},
-{id:"goa",n:"Goa",e:"🏖️",t:"India",best:"Nov–Feb",days:"4–5 days",h:"Beaches, Old Goa, sunset cruise"},
-{id:"kerala",n:"Kerala",e:"🌴",t:"India",best:"Sep–Mar",days:"6–7 days",h:"Munnar, Alleppey houseboat, Thekkady"},
-{id:"dubai",n:"Dubai",e:"🌆",t:"International",best:"Nov–Mar",days:"5 days",h:"Burj Khalifa, desert safari, marina cruise"}];
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-export const P = [
-["prayagraj","Prayagraj One-Day Darshan","1 Day","family",2499,"ghat",["ghat","sangam","hanuman","hero"],["Pickup from your hotel or station","Triveni Sangam boat ride and holy dip","Lete Hanuman Ji Mandir darshan","Sangam Ghat evening, drop-off"]],
-["prayagraj","Prayagraj Heritage & Spiritual (2 Days)","1N/2D","pilgrim",5999,"hanuman",["hanuman","ghat","sangam","hero"],["Arrival, hotel check-in, Sangam boat ride","Local temples, heritage sites and guided city tour","Departure with local shopping stop"]],
-["prayagraj","Prayagraj Family Tour","2N/3D","family",8999,"sangam",["sangam","hanuman","ghat","hero"],["Arrival and Triveni Sangam sunset","Full-day sightseeing with expert local guide","Free morning, check-out and drop"]],
-["kashi","Prayagraj–Varanasi–Ayodhya Yatra","4N/5D","pilgrim",14999,"hero",["hero","ghat","hanuman","sangam"],["Prayagraj: Sangam and Lete Hanuman Ji","Drive to Varanasi, evening Ganga aarti","Kashi Vishwanath and ghats","Drive to Ayodhya, Ram Mandir darshan","Departure"]],
-["kashmir","Kashmir Paradise","6N/7D","honeymoon",32999,0,[],["Arrival in Srinagar, Dal Lake shikara","Srinagar sightseeing","Gulmarg gondola","Pahalgam valley","Sonmarg day trip","Leisure and shopping"]],
-["kerala","Kerala Backwaters","5N/6D","honeymoon",24999,0,[],["Arrival in Kochi","Munnar tea gardens","Thekkady wildlife","Alleppey houseboat stay","Leisure beach day"]],
-["goa","Goa Friends Getaway","4N/5D","group",14999,0,[],["Arrival and North Goa beaches","Old Goa and South Goa","Water sports and sunset cruise","Free day"]],
-["dubai","Dubai Delight","4N/5D","budget",49999,0,[],["Arrival and marina cruise","City tour and Burj Khalifa","Desert safari with dinner","Shopping day"]]
-].map(([d,n,du,c,p,im,g,it]) => ({slug:slug(n),d,n,du,c,p,im,g,it}));
-export const dest = (id) => D.find((x) => x.id === id);
-export const svc = [["🚕","Taxi & Car Rental","Clean cars, verified drivers"],["🏨","Hotel Booking","Stays for every budget"],["📍","Prayagraj Tour Guide","Local stories, no rush"],["🗺️","Custom Itinerary","Planned around you"],["🧳","Travel Packages","India and abroad"]];
-export const faqs = [["How fast will I get a quote?","Share your details on WhatsApp and we send a day-wise itinerary within 24 hours."],["How do I pay?","Once you like the itinerary, we confirm on WhatsApp and you pay by bank transfer or UPI. There is no online payment on this site."],["Do you offer taxi and hotel booking in Prayagraj?","Yes. Taxi and car rental, hotel booking, local guides and custom itineraries are all available."],["Can I customise a package?","Absolutely. Hotels, dates and activities can all be changed to suit your budget."]];
-
-export const sm = (src) => (src && src.includes("/places/") ? src.replace(".jpg", "-sm.webp") : src);
+// Photos from Wikimedia Commons (free licences, credited in the footer). Swap any with your own file path later.
+const WM = (f, w = 1400) => "https://commons.wikimedia.org/wiki/Special:FilePath/" + encodeURIComponent(f.replace(/ /g, "_")) + "?width=" + w;
+const V = { ghat: WM("Dashashwamedh Ghat, Varanasi 1A0A7787.jpg"), aarti: WM("Ganga aarati Varanasi.jpg"), assi: WM("Morning view of Assi Ghat in Varanasi.jpg"), assi2: WM("Assi ghat01.jpg"), kv: WM("Annapurna Entrance of kashi vishwanath temple.jpg"), sarnath: WM("Dhamek Stupa 4.JPG"), food: WM("Litti 01.jpg") };
+const A = { ram: WM("Ram Janmbhoomi Mandir, Ayodhya Dham.jpg", 1000), kanak: WM("Kanak Bhawan.jpg", 1000), saryu: WM("Sarayu River night view, Ayodhya 001.jpg") };
+export const IMG = { V, A };
+export const inr = (n) => (n ? "₹" + n.toLocaleString("en-IN") : "Price on request");
+// Photos: Prayagraj/Magh Mela use existing files. Drop real Varanasi/Ayodhya photos at the paths below (see README); until then a styled placeholder shows.
+export const CITIES = [
+{ id:"prayagraj", n:"Prayagraj", tag:"Sangam · Magh Mela · Heritage", g:"p", img:"/img/ghat.jpg",
+  intro:"Where the Ganga, Yamuna and the unseen Saraswati meet. Our home city, so our team knows the best hours, quiet corners and the right guide.",
+  spots:[["Triveni Sangam boat ride","Sunrise or afternoon boat to the holy confluence and bathing point.","/img/places/triveni-1.jpg"],["Bade Hanuman Ji Mandir","The famous reclining Hanuman near the Sangam.","/img/places/bade-hanuman.jpg"],["Adi Shankar Viman Mandapam","Tall South-Indian style temple with a beautiful dusk view.","/img/places/shankar-viman.jpg"],["Akbar Fort & Patalpuri","Riverside Mughal fort and the ancient Akshayavat area.","/img/places/fort-gate.jpg"],["Lalita Devi Shaktipeeth","A calm, much-loved temple of the Devi.","/img/places/lalita-devi.jpg"],["Evening Ganga aarti","Lamps and bells on the ghat, a quiet end to the day.","/img/places/ganga-aarti.jpg"]] },
+{ id:"varanasi", n:"Varanasi", tag:"Kashi · Ganga aarti · Ghats", g:"v", img:V.ghat,
+  intro:"Kashi, the city of Shiva. Sunrise boat on the ghats, the grand Kashi Vishwanath Dham and the evening Ganga aarti, with a guide who explains what you see.",
+  spots:[["Kashi Vishwanath Dham","Darshan with timings planned around crowds and a helper for elders.",V.kv],["Dashashwamedh Ghat aarti","The evening Ganga aarti, seated viewing arranged where possible.",V.aarti],["Sunrise boat ride","A calm morning boat along Assi to Manikarnika ghats.",V.assi],["Sarnath","Where the Buddha gave his first sermon; peaceful and easy to walk.",V.sarnath],["Sankat Mochan & Kal Bhairav","Two of Kashi's most visited temples.",V.assi2],["Kashi lanes & food","Kachori-sabzi, lassi, malaiyyo (in winter) and silk shopping.",V.food]] },
+{ id:"ayodhya", n:"Ayodhya", tag:"Ram Mandir · Saryu · Hanuman Garhi", g:"a", img:A.ram,
+  intro:"The birthplace of Shri Ram. Darshan at the grand Ram Mandir, the Saryu ghats and Hanuman Garhi, planned at an easy pace with entry and queue guidance.",
+  spots:[["Shri Ram Janmabhoomi Mandir","Darshan guidance: timings, entry rules and what you can carry.",A.ram],["Hanuman Garhi","The hill temple of Hanuman; steps, so we plan help for elders.",A.saryu],["Kanak Bhawan","A beautiful, quiet palace-temple of Sita-Ram.",A.kanak],["Saryu Ghat & Ram ki Paidi","Evening aarti and a peaceful walk by the river.",A.saryu],["Nageshwarnath Temple","One of Ayodhya's oldest Shiva temples.",A.kanak],["Local meals","Simple sattvic thalis and sweets near the temple area.",A.ram]] }
+];
+export const city = (id) => CITIES.find((c) => c.id === id);
+export const SERVICES = [
+["🏨","Hotels","Clean, well-located stays matched to your budget. Lift or ground-floor rooms for elders on request."],
+["🚗","Car & driver","AC sedan, SUV or tempo traveller with a verified driver for the full trip, pickup to drop."],
+["🧭","Local guide","A guide at each city who explains the stories, timings and rules. Optional, and you can skip it."],
+["🍽️","Meals","Pure-veg meals planned on the way: sattvic, Jain or no onion-garlic on request."],
+["🎟️","Darshan help","Entry rules, timings, best hours and queue guidance for every temple and ghat."],
+["📞","Support on call","One number from first message to drop-off. If plans change on the road, we sort it out."]];
+export const ELDER = [
+["Easy-entry AC cars","Higher-seat or easy-boarding cars; the driver helps with getting in and out and with luggage."],
+["A relaxed pace","Shorter days, rest breaks and no rushed darshan. We plan the timing, not the crowd."],
+["Wheelchair & helper","Wheelchair, porter or e-rickshaw help at temples and ghats, arranged on request."],
+["Boat & ghat assistance","A helper for steps and boats, and the calmest hours chosen for the ghats."],
+["Simple, safe meals","Hot veg meals, sattvic or Jain options, and water and snack stops built into the day."],
+["Comfortable stays","Ground-floor or lift rooms near the temple area, so there is less walking."],
+["Hospital and pharmacy info","Nearest hospital and pharmacy details shared for each city before you travel."],
+["A coordinator on call","One person who knows your plan. Family at home can also be kept updated."]];
+export const PKGS = [
+{slug:"prayagraj-one-day",c:"prayagraj",n:"Prayagraj One-Day Darshan",du:"1 Day",p:2499,img:"/img/ghat.jpg",pts:["Pickup from your hotel or station","Triveni Sangam boat ride","Bade Hanuman Ji darshan","Evening ghat visit and drop"]},
+{slug:"prayagraj-heritage-2d",c:"prayagraj",n:"Prayagraj Heritage & Spiritual",du:"1N/2D",p:5999,img:"/img/places/bade-hanuman.jpg",pts:["Hotel check-in and Sangam boat ride","Temples, fort and city tour with guide","Local meals and drop"]},
+{slug:"varanasi-3d",c:"varanasi",n:"Varanasi Ghats & Kashi Darshan",du:"2N/3D",p:null,img:V.assi,pts:["Arrival, hotel and evening Ganga aarti","Sunrise boat, Kashi Vishwanath and Sarnath","Meals, guide and drop"]},
+{slug:"ayodhya-2d",c:"ayodhya",n:"Ayodhya Ram Darshan",du:"1N/2D",p:null,img:A.ram,pts:["Ram Mandir darshan with entry guidance","Hanuman Garhi, Kanak Bhawan, Saryu aarti","Hotel, meals and car with driver"]},
+{slug:"kashi-ayodhya-4d",c:"varanasi",n:"Varanasi & Ayodhya Yatra",du:"3N/4D",p:null,img:V.aarti,pts:["Varanasi: ghats, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and Saryu","Hotels, guide, meals and drop"]},
+{slug:"triveni-yatra-5d",c:"prayagraj",n:"Prayagraj–Varanasi–Ayodhya Yatra",du:"4N/5D",p:14999,img:"/img/places/triveni-1.jpg",pts:["Prayagraj: Sangam and Lete Hanuman Ji","Drive to Varanasi, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and drop"]},
+{slug:"magh-mela-stay",c:"prayagraj",n:"Magh Mela Stay & Snan",du:"2N/3D",p:null,img:"/img/places/triveni-2.jpg",pts:["Stay close to the Sangam area","Car and helper for snan day, planned early","Meals, guide and a calm itinerary for elders"]}
+];
+export const FAQ = [
+["Which cities do you cover?","Prayagraj, Varanasi and Ayodhya, together or one at a time. Pickup and drop can be from Prayagraj, Varanasi, Ayodhya, Lucknow or any station and airport."],
+["What is included in a package?","Hotel, car with driver, a local guide, meals and a day-wise plan. You tell us what you want included and we price exactly that."],
+["Do you help elderly travellers?","Yes. We plan a slower pace, easy-entry cars, wheelchair or helper support at temples and ghats on request, and simple meals. See our senior care page."],
+["How soon do I get a plan?","Share your dates and group on WhatsApp and a planner sends a day-wise plan within 24 hours. You pay only after you approve it."],
+["When is Magh Mela?","Magh Mela is held at the Sangam every year, usually from Paush Purnima in January to Maha Shivratri. We confirm the bathing dates for your year before you book."]];
+export const STEPS = [["Tell us","Cities, dates, group size and any elders."],["Get a plan","Day-wise plan with hotel, car, guide and meals in 24 hours."],["Approve & pay","Pay only when you are happy with the plan."],["Travel with support","One coordinator on call through the trip."]];

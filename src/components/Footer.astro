@@ -1,14 +1,11 @@
 ---
 import { SITE, wa } from "../config/site.js";
 ---
-<footer class="footer"><div class="w">
-  <div class="fgrid">
-    <div><a class="brand" href="/"><img src="/img/logo.webp" alt={SITE.name} width="117" height="54" loading="lazy"/></a><p>{SITE.tagline}. Taxi, hotels, local guides, tour packages and custom itineraries.</p><p>📍 {SITE.city}, {SITE.region}, India</p></div>
-    <div><h4>Explore</h4><ul><li><a href="/prayagraj">Prayagraj places</a></li><li><a href="/packages">Tour packages</a></li><li><a href="/destinations">Destinations</a></li><li><a href="/guides">Travel guides</a></li><li><a href="/custom">Custom trip</a></li></ul></div>
-    <div><h4>Company</h4><ul><li><a href="/about">About us</a></li><li><a href="/reviews">Reviews</a></li><li><a href="/policies">Policies</a></li><li><a href="/contact">Contact</a></li></ul></div>
-    <div><h4>Talk to us</h4><ul><li><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a></li><li><a href={`tel:+${SITE.phone2}`}>📞 {SITE.phone2Display}</a></li><li><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></li><li><a href={wa("Hello! I would like some information about a trip.")} target="_blank" rel="noopener">💬 WhatsApp us</a></li></ul></div>
-  </div>
-  <div class="fbot"><span>© {new Date().getFullYear()} {SITE.name}™. Prices shown are samples and may change with supplier rates.</span><span><a href="/policies">Cancellation, privacy &amp; terms</a> · GST details: coming soon</span></div>
-</div></footer>
-<a class="fab" target="_blank" rel="noopener" href={wa("Hello! I would like some information about a trip.")}>💬 WhatsApp</a>
-<div class="mbar"><a href={`tel:+${SITE.phone}`}>📞 Call</a><a class="wa" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp</a><a class="pl" href="/custom">✨ Plan</a></div>
+<footer class="footer"><div class="w"><div class="fgrid">
+  <div><a class="brand" href="/"><img src="/img/logo.webp" alt={SITE.name} width="117" height="54" loading="lazy"/></a><p>{SITE.tagline}. Hotels, cars, local guides and meals included, with extra care for senior travellers.</p><p>📍 {SITE.city}, {SITE.region}, India</p></div>
+  <div><h4>Destinations</h4><ul><li><a href="/prayagraj">Prayagraj</a></li><li><a href="/varanasi">Varanasi</a></li><li><a href="/ayodhya">Ayodhya</a></li><li><a href="/magh-mela">Magh Mela</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="/packages">Tour packages</a></li><li><a href="/senior-care">Senior care</a></li><li><a href="/about">About us</a></li><li><a href="/policies">Policies</a></li><li><a href="/contact">Contact</a></li></ul></div>
+  <div><h4>Talk to us</h4><ul><li><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a></li><li><a href={`tel:+${SITE.phone2}`}>📞 {SITE.phone2Display}</a></li><li><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></li><li><a href={wa("Hello! I would like to plan a trip.")} target="_blank" rel="noopener">💬 WhatsApp</a></li></ul></div>
+</div><div class="fbot"><span>© {new Date().getFullYear()} {SITE.name}™. Prices are samples and change with supplier rates.</span><span>Photos: Prayagraj by us; Varanasi &amp; Ayodhya from <a href="https://commons.wikimedia.org/wiki/Category:Varanasi" rel="noopener">Wikimedia Commons</a> contributors (CC licences). · <a href="/policies">Cancellation, privacy &amp; terms</a></span></div></div></footer>
+<a class="fab" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp</a>
+<div class="mbar"><a href={`tel:+${SITE.phone}`}>📞 Call</a><a class="wa" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp</a></div>

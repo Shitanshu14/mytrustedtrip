@@ -1,0 +1,4 @@
+---
+const { src = "", alt = "", g = "p", label = "", eager = false } = Astro.props;
+---
+<div class={`ph g-${g}`} style="color:#fff">{src && <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" onerror="this.remove()"/>}<span style="position:relative;padding:14px 16px;font-weight:700;opacity:.9">{label}</span></div>

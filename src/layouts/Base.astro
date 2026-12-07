@@ -6,7 +6,7 @@ import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE, abs } from "../config/site.js";
-const { title = `${SITE.name} – Tour Packages, Taxi, Hotels & Guides from Prayagraj`, description = "Tour packages across India and abroad, taxi and car rental, hotel booking, local guides and custom itineraries from Prayagraj. Plan on WhatsApp and get a day-wise itinerary in 24 hours.", image, type, noindex, jsonld = [], crumbs } = Astro.props;
+const { title = `${SITE.name} – Prayagraj, Varanasi & Ayodhya Tour Packages`, description = "Prayagraj, Varanasi and Ayodhya tour packages with hotel, car, local guide and meals included. Senior-friendly planning and a day-wise itinerary within 24 hours.", image, type, noindex, jsonld = [], crumbs } = Astro.props;
 const org = {
   "@type": ["TravelAgency", "LocalBusiness"], "@id": abs("/#org"), name: SITE.name, url: abs("/"), logo: abs("/icons/icon-512.png"), image: abs(SITE.ogImage),
   telephone: `+${SITE.phone}`, email: SITE.email, priceRange: "₹₹", openingHours: "Mo-Su 08:00-21:00", slogan: "Explore. Experience. Enjoy.",
@@ -23,14 +23,13 @@ const bc = crumbs && { "@type": "BreadcrumbList", itemListElement: crumbs.map(([
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <SEO title={title} description={description} image={image} type={type} noindex={noindex} jsonld={[org, site, bc, ...(Array.isArray(jsonld) ? jsonld : [jsonld])]}/>
 <link rel="icon" href="/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/><link rel="manifest" href="/manifest.webmanifest"/>
-<script is:inline define:vars={{ ph: SITE.phone }}>document.documentElement.classList.add("js");if(matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("reduced");window.PH=ph;</script>
+<script is:inline define:vars={{ ph: SITE.phone }}>document.documentElement.classList.add("js");window.PH=ph;</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <Header/>
 <main id="main"><slot/></main>
 <Footer/>
-<div class="glow" id="glow" aria-hidden="true"></div>
 <script>import "../scripts/main.js";</script>
 </body>
 </html>

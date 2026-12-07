@@ -2,15 +2,9 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import Cta from "../components/Cta.astro";
-import { IM } from "../data/data.js";
-const vals = [["🤝", "Listen first", "We ask before we plan, so the itinerary fits your group, pace and budget."], ["💬", "Clear pricing", "Inclusions and exclusions are shared upfront. No hidden extras."], ["📍", "Local team", "Based in Prayagraj. We know the ghats, the lanes and the right time to go."], ["🛡️", "Pay after approval", "You approve the itinerary first. Payment comes after, by bank transfer or UPI."]];
-const steps = [["Share your plan", "WhatsApp, call or fill the form."], ["Get your itinerary", "Day-wise plan within 24 hours."], ["Approve and travel", "We stay on call during your trip."]];
 ---
-<Base title="About Us: Prayagraj's Trusted Travel Partner" description="My Trusted Trip is a Prayagraj-based travel company: taxi and car rental, hotels, local guides, tour packages and custom itineraries with honest pricing." crumbs={[["Home", "/"], ["About", "/about"]]}>
-<PageHero kick="About us" title="A Prayagraj team that <em>listens first.</em>" sub="From taxi and car rental to hotels, local guides and full tour packages, we plan it all under one roof." crumbs={[["About"]]} bg={IM.hanuman}/>
-<section class="sec"><div class="w two" style="align-items:center"><div class="prose" data-rv><span class="kick">Our story</span><h2>Honest pricing, <em>real people.</em></h2><p>My Trusted Trip is a Prayagraj-based travel company. We listen first, send a clear itinerary with honest pricing, and stay with you until you are back home.</p><p>Whether you are visiting the Triveni Sangam for the first time, bringing parents on a yatra, or planning a honeymoon in Kashmir, one local planner looks after the whole trip.</p><div class="row"><a class="btn" href="/contact">Talk to us</a><a class="btn dk" href="/prayagraj">Explore Prayagraj</a></div></div>
-<div data-rv="zoom" style="border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sh2)"><img data-parallax src={IM.hanuman} alt="Bade Hanuman Ji Mandir" width="1000" height="750" loading="lazy" style="width:100%;height:100%;object-fit:cover"/></div></div></section>
-<section class="sec band"><div class="w"><div class="sec-head" data-rv><span class="kick">What we stand for</span><h2>Four promises we <em>keep.</em></h2></div><div class="vals">{vals.map(([i, t, d]) => <div class="val" data-rv><i>{i}</i><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
-<section class="sec"><div class="w"><div class="sec-head center" data-rv><span class="kick">How it works</span><h2>Three steps to <em>your trip.</em></h2></div><div class="steps">{steps.map(([t, d]) => <div class="step"><h3>{t}</h3><p>{d}</p></div>)}</div></div></section>
+<Base title="About My Trusted Trip" description="A local Prayagraj travel team for Prayagraj, Varanasi and Ayodhya tours." crumbs={[["Home", "/"], ["About", "/about"]]}>
+<PageHero kick="About us" title="A local team you can <em>actually call.</em>" sub="My Trusted Trip is based in Prayagraj. We plan Prayagraj, Varanasi and Ayodhya trips with the hotels, drivers and guides we know and trust." crumbs={[["About"]]} img={"/img/ghat.jpg"} g="p"/>
+<section class="sec"><div class="w grid g3"><div class="card svc"><h3>Local knowledge</h3><p>Best hours, quiet corners and the right guide for each place.</p></div><div class="card svc"><h3>Clear plans</h3><p>Hotel, car, guide and meals in writing before you confirm.</p></div><div class="card svc"><h3>Care on the road</h3><p>One coordinator on call, and extra support for elders.</p></div></div></section>
 <Cta/>
 </Base>

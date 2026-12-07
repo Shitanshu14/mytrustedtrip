@@ -1,9 +1,0 @@
----
-const { src = "/video/prayagraj-heritage.mp4", srcM = "/video/prayagraj-heritage-m.mp4", poster = "/video/prayagraj-heritage-poster.webp", label = "Prayagraj heritage film" } = Astro.props;
----
-<section class="cine">
-  <div class="cine-frame">
-    <video data-lazyvid data-src={src} data-src-m={srcM} poster={poster} muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-label={label} width="1280" height="720"></video>
-  </div>
-  <div class="w cine-copy"><slot/></div>
-</section>

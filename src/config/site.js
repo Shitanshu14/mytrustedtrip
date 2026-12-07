@@ -1,7 +1,7 @@
 // Single source of truth for brand, contact and SEO settings.
 export const SITE = {
   name: "My Trusted Trip",
-  tagline: "Your Trusted Travel Partner in Prayagraj",
+  tagline: "Complete Prayagraj · Varanasi · Ayodhya tours, planned with care",
   url: "https://mytrustedtrip.com",
   phone: "919450500959",
   phoneDisplay: "9450500959",
@@ -18,11 +18,11 @@ export const SITE = {
 export const wa = (t) => `https://wa.me/${SITE.phone}?text=${encodeURIComponent(t)}`;
 export const abs = (path = "/") => new URL(path, SITE.url).href;
 export const NAV = [
-  { href: "/", label: "Home" },
-  { href: "/prayagraj", label: "Prayagraj", mega: true },
+  { href: "/prayagraj", label: "Prayagraj" },
+  { href: "/varanasi", label: "Varanasi" },
+  { href: "/ayodhya", label: "Ayodhya" },
+  { href: "/magh-mela", label: "Magh Mela" },
   { href: "/packages", label: "Packages" },
-  { href: "/destinations", label: "Destinations" },
-  { href: "/guides", label: "Guides" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" }
+  { href: "/senior-care", label: "Senior care" },
+  { href: "/about", label: "About" }
 ];

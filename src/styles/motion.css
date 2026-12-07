@@ -1,9 +1,0 @@
-/* Reveal states apply only when JS is running, so content is never hidden without JS. */
-.js [data-rv]:not(.rvd){opacity:0;transform:translateY(34px)}.js [data-rv="left"]:not(.rvd){transform:translateX(-40px)}.js [data-rv="zoom"]:not(.rvd){transform:scale(.94)}
-.js .hero h1 .ln>span{transform:translateY(110%)}
-.tilt{transform-style:preserve-3d;will-change:transform}
-.glow{position:fixed;left:0;top:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(245,138,31,.12),transparent 65%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
-@media(hover:none),(prefers-reduced-motion:reduce){.glow{display:none}}
-.reduced [data-rv]{opacity:1!important;transform:none!important}
-.js [data-h]{opacity:0;transform:translateY(26px)}.reduced [data-h]{opacity:1!important;transform:none!important}.reduced .hero h1 .ln>span{transform:none!important}
-.hs .car{will-change:transform}[data-parallax]{will-change:transform;transform:scale(1.18)}

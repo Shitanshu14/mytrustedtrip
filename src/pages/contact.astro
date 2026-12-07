@@ -2,15 +2,10 @@
 import Base from "../layouts/Base.astro";
 import PageHero from "../components/PageHero.astro";
 import TripForm from "../components/TripForm.astro";
+import { IMG } from "../data/data.js";
 import { SITE, wa } from "../config/site.js";
-const items = [["📞", "Call us", SITE.phoneDisplay, `tel:+${SITE.phone}`], ["📞", "Second line", SITE.phone2Display, `tel:+${SITE.phone2}`], ["💬", "WhatsApp", "Message us for the fastest reply", wa("Hello! I have a question.")], ["✉️", "Email", SITE.email, `mailto:${SITE.email}`], ["📍", "Based in", `${SITE.city}, ${SITE.region} (full address coming soon)`, null], ["🕗", "Hours", SITE.hours, null]];
-const jsonld = [{ "@type": "ContactPage", name: "Contact My Trusted Trip", url: `${SITE.url}/contact/` }];
 ---
-<Base title="Contact Us: Call, WhatsApp or Send an Enquiry" description="Talk to My Trusted Trip in Prayagraj. Call 9450500959, WhatsApp us or send an enquiry. We reply with a day-wise itinerary within 24 hours." crumbs={[["Home", "/"], ["Contact", "/contact"]]} jsonld={jsonld}>
-<PageHero kick="Contact" title="Let's plan your <em>trip together.</em>" sub="Call, WhatsApp or send the form. A real planner replies within 24 hours." crumbs={[["Contact"]]} bg="/img/places/triveni-2.jpg"/>
-<section class="sec"><div class="w cgrid">
-  <div>{items.map(([i, t, v, h]) => (h ? <a class="ci" href={h} target={h.startsWith("http") ? "_blank" : undefined} rel={h.startsWith("http") ? "noopener" : undefined} data-rv><i>{i}</i><div><b>{t}</b><span>{v}</span></div></a> : <div class="ci" data-rv><i>{i}</i><div><b>{t}</b><span>{v}</span></div></div>))}
-    <iframe class="map" title={`Map of ${SITE.city}`} loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Prayagraj,+Uttar+Pradesh&output=embed"></iframe></div>
-  <div class="box" data-rv="zoom"><h2 style="font-size:1.6rem">Send an enquiry</h2><p class="muted">Tell us a little and we will reply with a clear next step.</p><TripForm name="contact" intro="Enquiry from the contact page"/></div>
-</div></section>
+<Base title="Contact & Plan Your Trip" description="Plan your Prayagraj, Varanasi and Ayodhya trip. Reply within 24 hours." crumbs={[["Home", "/"], ["Contact", "/contact"]]}>
+<PageHero kick="Contact" title="Plan your trip, <em>get a plan in 24 hours</em>" crumbs={[["Contact"]]} img={IMG.A.ram} g="a"/>
+<section class="sec"><div class="w split" style="align-items:start"><div class="fcard"><TripForm/></div><div><h2 style="font-size:1.6rem">Prefer to talk?</h2><p>📞 <a href={`tel:+${SITE.phone}`}><b>{SITE.phoneDisplay}</b></a><br/>📞 <a href={`tel:+${SITE.phone2}`}>{SITE.phone2Display}</a><br/>✉️ <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br/>🕗 {SITE.hours}<br/>📍 {SITE.city}, {SITE.region}</p><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp us</a></div></div></section>
 </Base>

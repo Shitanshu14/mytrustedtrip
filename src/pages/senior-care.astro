@@ -1,0 +1,12 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import { IMG } from "../data/data.js";
+import Cta from "../components/Cta.astro";
+import { ELDER } from "../data/data.js";
+---
+<Base title="Senior Citizen Friendly Tours" description="Senior-friendly Prayagraj, Varanasi and Ayodhya tours with easy-entry cars, wheelchair and helper support on request, and a relaxed pace." crumbs={[["Home", "/"], ["Senior care", "/senior-care"]]}>
+<PageHero kick="Senior care" title="Yatra for parents &amp; grandparents, <em>without the stress.</em>" sub="Tell us who is travelling and what help they need. We plan the pace, the car, the stay and the helpers around them." crumbs={[["Senior care"]]} img={IMG.V.assi} g="v"/>
+<section class="sec eld"><div class="w"><div class="grid g2">{ELDER.map(([t, d]) => <div class="it"><h3>{t}</h3><p>{d}</p></div>)}</div><p class="muted" style="margin-top:22px">Wheelchair, porter and helper services are arranged on request and may carry a small extra charge. We are a travel agency, not a medical service; for health needs, please consult your doctor before travel.</p></div></section>
+<Cta title="Tell us who is travelling. <em>We plan around them.</em>"/>
+</Base>

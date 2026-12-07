@@ -1,5 +1,5 @@
 ---
-import { SITE, wa } from "../config/site.js";
-const { title = "Plan your next trip with My Trusted Trip", text = "Travel More... Live More... Tell us where, and a real planner replies within 24 hours.", msg = "Hello! I would like to plan a trip." } = Astro.props;
+import TripForm from "./TripForm.astro";
+const { dest = "", title = "Tell us your plan. <em>We handle the rest.</em>" } = Astro.props;
 ---
-<section class="sec"><div class="w"><div class="cta" data-rv="zoom"><h2>{title}</h2><p>{text}</p><div class="row"><a class="btn wa mag" target="_blank" rel="noopener" href={wa(msg)}>💬 Chat on WhatsApp</a><a class="btn ghost" href={`tel:+${SITE.phone}`}>📞 Call {SITE.phoneDisplay}</a><a class="btn ghost" href="/custom">✨ Custom trip</a></div></div></div></section>
+<section class="sec" id="plan"><div class="w split"><div><span class="kick">Free trip plan</span><h2 set:html={title}/><p class="lead">Share your cities, dates and group. A real planner sends a day-wise plan with hotel, car, guide and meals within 24 hours. Pay only after you approve.</p><ul class="ticks"><li>No advance to get a plan</li><li>Senior care on request</li><li>Local team, Prayagraj</li></ul></div><div class="fcard"><TripForm dest={dest}/></div></div></section>
