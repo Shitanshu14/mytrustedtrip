@@ -8,5 +8,5 @@ Put these in `public/img/` (JPG, ~1600px wide):
 Use photos you own or licensed ones. Prayagraj and Magh Mela use the existing photos.
 
 ## Video
-Shown only as a click-to-play thumbnail on Home and Prayagraj (`VideoThumb.astro`).
+Autoplays muted when on screen (`AutoVideo.astro`) on Home and Prayagraj. Files go in `public/video/`.
 Packages with price null show "Price on request": set `p` in data.js when confirmed.

@@ -11,7 +11,7 @@ const org = {
   "@type": ["TravelAgency", "LocalBusiness"], "@id": abs("/#org"), name: SITE.name, url: abs("/"), logo: abs("/icons/icon-512.png"), image: abs(SITE.ogImage),
   telephone: `+${SITE.phone}`, email: SITE.email, priceRange: "₹₹", openingHours: "Mo-Su 08:00-21:00", slogan: "Explore. Experience. Enjoy.",
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
-  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng }, areaServed: ["Prayagraj", "Varanasi", "Ayodhya", "Lucknow"],
+  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng }, sameAs: [SITE.social.instagram, SITE.social.facebook, SITE.social.twitter, SITE.social.linkedin], hasMap: SITE.social.map, areaServed: ["Prayagraj", "Varanasi", "Ayodhya", "Lucknow"],
   contactPoint: [{ "@type": "ContactPoint", telephone: `+${SITE.phone}`, contactType: "customer service", availableLanguage: ["en", "hi"] }]
 };
 const site = { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: SITE.name, inLanguage: "en-IN", publisher: { "@id": abs("/#org") } };
@@ -22,8 +22,9 @@ const bc = crumbs && { "@type": "BreadcrumbList", itemListElement: crumbs.map(([
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <SEO title={title} description={description} image={image} type={type} noindex={noindex} jsonld={[org, site, bc, ...(Array.isArray(jsonld) ? jsonld : [jsonld])]}/>
+<link rel="preconnect" href="https://commons.wikimedia.org" crossorigin/><link rel="dns-prefetch" href="https://upload.wikimedia.org"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/><link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png"/><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"/><link rel="manifest" href="/manifest.webmanifest"/>
-<script is:inline define:vars={{ ph: SITE.phone }}>document.documentElement.classList.add("js");window.PH=ph;</script>
+<script is:inline define:vars={{ ph: SITE.phone }}>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){};window.PH=ph;</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

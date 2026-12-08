@@ -1,5 +1,5 @@
 ---
 import TripForm from "./TripForm.astro";
-const { dest = "", title = "Tell us your plan. <em>We handle the rest.</em>" } = Astro.props;
+const { dest = "", note = "", title = "Tell us your plan. <em>We handle the rest.</em>" } = Astro.props;
 ---
-<section class="sec" id="plan"><div class="w split"><div><span class="kick">Free trip plan</span><h2 set:html={title}/><p class="lead">Share your cities, dates and group. A real planner sends a day-wise plan with hotel, car, guide and meals within 24 hours. Pay only after you approve.</p><ul class="ticks"><li>No advance to get a plan</li><li>Senior care on request</li><li>Local team, Prayagraj</li></ul></div><div class="fcard"><TripForm dest={dest}/></div></div></section>
+<section class="sec" id="plan"><div class="w split"><div><span class="kick">Free trip plan</span><h2 set:html={title}/><p class="lead">Share your cities, dates and group. A real planner sends a day-wise plan with hotel, car, guide and meals within 24 hours. Pay only after you approve.</p><ul class="ticks"><li>No advance to get a plan</li><li>Senior care on request</li><li>Local team, Prayagraj</li></ul></div><div class="fcard"><TripForm dest={dest} note={note}/></div></div></section>

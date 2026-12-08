@@ -38,14 +38,28 @@ export const ELDER = [
 ["Hospital and pharmacy info","Nearest hospital and pharmacy details shared for each city before you travel."],
 ["A coordinator on call","One person who knows your plan. Family at home can also be kept updated."]];
 export const PKGS = [
-{slug:"prayagraj-one-day",c:"prayagraj",n:"Prayagraj One-Day Darshan",du:"1 Day",p:2499,img:L("fort-river"),pts:["Pickup from your hotel or station","Triveni Sangam boat ride","Bade Hanuman Ji darshan","Evening ghat visit and drop"]},
-{slug:"prayagraj-heritage-2d",c:"prayagraj",n:"Prayagraj Heritage & Spiritual",du:"1N/2D",p:5999,img:L("bade-hanuman"),pts:["Hotel check-in and Sangam boat ride","Temples, fort and city tour with guide","Local meals and drop"]},
-{slug:"varanasi-3d",c:"varanasi",n:"Varanasi Ghats & Kashi Darshan",du:"2N/3D",p:null,img:V.assi,pts:["Arrival, hotel and evening Ganga aarti","Sunrise boat, Kashi Vishwanath and Sarnath","Meals, guide and drop"]},
-{slug:"ayodhya-2d",c:"ayodhya",n:"Ayodhya Ram Darshan",du:"1N/2D",p:null,img:A.ram,pts:["Ram Mandir darshan with entry guidance","Hanuman Garhi, Kanak Bhawan, Saryu aarti","Hotel, meals and car with driver"]},
-{slug:"kashi-ayodhya-4d",c:"varanasi",n:"Varanasi & Ayodhya Yatra",du:"3N/4D",p:null,img:V.aarti,pts:["Varanasi: ghats, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and Saryu","Hotels, guide, meals and drop"]},
-{slug:"triveni-yatra-5d",c:"prayagraj",n:"Prayagraj–Varanasi–Ayodhya Yatra",du:"4N/5D",p:14999,img:L("triveni-1"),pts:["Prayagraj: Sangam and Lete Hanuman Ji","Drive to Varanasi, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and drop"]},
-{slug:"magh-mela-stay",c:"prayagraj",n:"Magh Mela Stay & Snan",du:"2N/3D",p:null,img:L("saraswati-ghat"),pts:["Stay close to the Sangam area","Car and helper for snan day, planned early","Meals, guide and a calm itinerary for elders"]}
+{slug:"prayagraj-one-day",cov:"prayagraj",dest:"Prayagraj",c:"prayagraj",n:"Prayagraj One-Day Darshan",du:"1 Day",p:2499,img:L("fort-river"),pts:["Pickup from your hotel or station","Triveni Sangam boat ride","Bade Hanuman Ji darshan","Evening ghat visit and drop"]},
+{slug:"prayagraj-heritage-2d",cov:"prayagraj",dest:"Prayagraj",c:"prayagraj",n:"Prayagraj Heritage & Spiritual",du:"1N/2D",p:5999,img:L("bade-hanuman"),pts:["Hotel check-in and Sangam boat ride","Temples, fort and city tour with guide","Local meals and drop"]},
+{slug:"varanasi-3d",cov:"varanasi",dest:"Varanasi",c:"varanasi",n:"Varanasi Ghats & Kashi Darshan",du:"2N/3D",p:null,img:V.assi,pts:["Arrival, hotel and evening Ganga aarti","Sunrise boat, Kashi Vishwanath and Sarnath","Meals, guide and drop"]},
+{slug:"ayodhya-2d",cov:"ayodhya",dest:"Ayodhya",c:"ayodhya",n:"Ayodhya Ram Darshan",du:"1N/2D",p:null,img:A.ram,pts:["Ram Mandir darshan with entry guidance","Hanuman Garhi, Kanak Bhawan, Saryu aarti","Hotel, meals and car with driver"]},
+{slug:"kashi-ayodhya-4d",cov:"varanasi ayodhya",dest:"Varanasi & Ayodhya",c:"varanasi",n:"Varanasi & Ayodhya Yatra",du:"3N/4D",p:null,img:V.aarti,pts:["Varanasi: ghats, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and Saryu","Hotels, guide, meals and drop"]},
+{slug:"triveni-yatra-5d",cov:"prayagraj varanasi ayodhya",dest:"Prayagraj, Varanasi & Ayodhya",c:"prayagraj",n:"Prayagraj–Varanasi–Ayodhya Yatra",du:"4N/5D",p:14999,img:L("triveni-1"),pts:["Prayagraj: Sangam and Lete Hanuman Ji","Drive to Varanasi, aarti and Kashi Vishwanath","Drive to Ayodhya, Ram Mandir and drop"]},
+{slug:"magh-mela-stay",cov:"prayagraj magh-mela",dest:"Magh Mela, Prayagraj",c:"prayagraj",n:"Magh Mela Stay & Snan",du:"2N/3D",p:null,img:L("saraswati-ghat"),pts:["Stay close to the Sangam area","Car and helper for snan day, planned early","Meals, guide and a calm itinerary for elders"]}
 ];
+export const PKG_FILTERS = [["all","All packages"],["prayagraj","Prayagraj"],["varanasi","Varanasi"],["ayodhya","Ayodhya"],["magh-mela","Magh Mela"]];
+export const CHECKLIST = [
+["id","Photo ID","Needed for hotel check-in and some darshan entries. Keep a phone copy too."],
+["modest","Modest, light clothes","Shoulders and knees covered. Light cotton in summer, layers in winter."],
+["stole","Stole or dupatta","Handy for aarti time and for covering up at temples."],
+["shoes","Slip-on footwear + socks","Shoes are left outside temples; stone floors get hot."],
+["water","Water bottle","Refill at hotel and car. Sip often on hot days."],
+["meds","Regular medicines + doctor's note","Especially for elders. Carry a few extra days' supply."],
+["bank","Power bank & charger","Long days, lots of photos and maps."],
+["cash","Some cash in small notes","For boats, offerings, lockers and small shops."],
+["bag","One small, light bag","Many temples do not allow bags. Lockers are usually nearby."],
+["sun","Cap, sunscreen, sunglasses","For Apr to Jun and for boat rides at noon."],
+["warm","Warm layer and shawl","Early mornings, boat rides and Magh Mela are cold in winter."],
+["rain","Small umbrella or raincoat","For Jul to Sep. Ghat steps get slippery."]];
 export const FAQ = [
 ["Which cities do you cover?","Prayagraj, Varanasi and Ayodhya, together or one at a time. Pickup and drop can be from Prayagraj, Varanasi, Ayodhya, Lucknow or any station and airport."],
 ["What is included in a package?","Hotel, car with driver, a local guide, meals and a day-wise plan. You tell us what you want included and we price exactly that."],
@@ -53,3 +67,23 @@ export const FAQ = [
 ["How soon do I get a plan?","Share your dates and group on WhatsApp and a planner sends a day-wise plan within 24 hours. You pay only after you approve it."],
 ["When is Magh Mela?","Magh Mela is held at the Sangam every year, usually from Paush Purnima in January to Maha Shivratri. We confirm the bathing dates for your year before you book."]];
 export const STEPS = [["Tell us","Cities, dates, group size and any elders."],["Get a plan","Day-wise plan with hotel, car, guide and meals in 24 hours."],["Approve & pay","Pay only when you are happy with the plan."],["Travel with support","One coordinator on call through the trip."]];
+
+export const SEASONS = [
+["🌤️","Oct – Mar","Best weather","Cool, comfortable days for all three cities. The most popular window for family and senior travellers."],
+["🌊","Jan – Feb","Magh Mela, Prayagraj","The month-long Sangam fair with holy dips on the main snan dates. Book stays early."],
+["🪔","Nov","Dev Deepawali, Varanasi","On Kartik Purnima the ghats are lit with lakhs of diyas. Beautiful, and very crowded."],
+["🏯","Oct – Nov & Mar – Apr","Deepotsav & Ram Navami, Ayodhya","Festival times at the Saryu ghats and Ram Mandir. Plan darshan slots with extra buffer."],
+["☀️","Apr – Jun","Hot season","Very hot afternoons. Doable with early starts, AC car and a slow pace. Fewer crowds, lower hotel rates."],
+["🌧️","Jul – Sep","Monsoon","Green and quiet, but ghats can be flooded and boat rides may stop. We re-plan around the river."]];
+export const TIPS = [
+["👕","Dress modestly","Shoulders and knees covered is a safe rule for temples. Light cotton works best, and carry a stole for aarti time."],
+["👟","Easy footwear","Shoes are left outside temples. Slip-ons and a pair of socks for hot stone floors make life easier."],
+["📱","Phones & bags","Many temples, including Ram Mandir and Kashi Vishwanath, do not allow phones, bags or electronics inside. Lockers are usually nearby; we guide you on the day."],
+["🪪","Carry photo ID","Needed for hotel check-in and some darshan entries. Keep a copy on your phone too."],
+["💧","Water & medicines","Carry a bottle, any regular medicines and a doctor's note for elders. We share nearest pharmacy details."],
+["🕔","Start early","Sunrise boat rides and morning darshan are calmer and cooler. We plan your day around the best hours."]];
+export const PROMISES = [
+["✔️","No advance for a plan","Get a day-wise plan first. Pay only after you approve."],
+["👤","One coordinator","One real person from first message to drop-off."],
+["📝","Everything in writing","Hotel, car, guide and meals confirmed before you pay."],
+["🤝","Local Prayagraj team","Drivers, hotels and guides we know and work with."]];

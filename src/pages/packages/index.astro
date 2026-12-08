@@ -3,10 +3,17 @@ import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import Media from "../../components/Media.astro";
 import Cta from "../../components/Cta.astro";
-import { PKGS, inr } from "../../data/data.js";
+import { PKGS, PKG_FILTERS, inr } from "../../data/data.js";
+import { abs } from "../../config/site.js";
+const jsonld = [{ "@type": "ItemList", name: "Prayagraj, Varanasi and Ayodhya tour packages", itemListElement: PKGS.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.n, url: abs(`/packages/${p.slug}`) })) }];
 ---
-<Base title="Tour Packages: Prayagraj, Varanasi & Ayodhya" description="Prayagraj, Varanasi and Ayodhya tour packages with hotel, car, guide and meals." crumbs={[["Home", "/"], ["Packages", "/packages"]]}>
+<Base title="Tour Packages: Prayagraj, Varanasi & Ayodhya" description="Prayagraj, Varanasi and Ayodhya tour packages with hotel, car, guide and meals." crumbs={[["Home", "/"], ["Packages", "/packages"]]} jsonld={jsonld}>
 <PageHero kick="Packages" title="Ready plans, <em>fully adjustable</em>" sub="Every package includes hotel, car with driver, local guide and meals, and can be changed for your group." crumbs={[["Packages"]]}/>
-<section class="sec"><div class="w grid g3">{PKGS.map((p) => <a class="card" href={`/packages/${p.slug}`}><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} w={700}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><span class="price">{inr(p.p)}</span>{p.p && <span class="muted"> / person</span>}</div></a>)}</div></section>
+<section class="sec"><div class="w">
+  <div class="pkg-bar"><div class="chips" role="group" aria-label="Filter packages by city">{PKG_FILTERS.map(([k, l]) => <button class={k === "all" ? "chip on" : "chip"} type="button" data-filter={k} aria-pressed={k === "all" ? "true" : "false"}>{l}</button>)}</div><span class="muted" id="pkg-count" aria-live="polite">{PKGS.length} packages</span></div>
+  <div class="grid g3">{PKGS.map((p) => <a class="card pk" data-city={p.cov} href={`/packages/${p.slug}`}><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} w={700}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><span class="price">{inr(p.p)}</span>{p.p && <span class="muted"> / person</span>}<ul class="pk-pts">{p.pts.slice(0, 2).map((x) => <li>{x}</li>)}</ul><span class="go">View plan →</span></div></a>)}</div>
+  <div class="empty" id="no-pkg" hidden>No ready plan for this city yet. <a style="text-decoration:underline" href="/contact">Tell us your plan</a> and we will build one.</div>
+  <p class="muted" style="margin-top:22px">Prices shown are sample per-person rates and change with hotel, season and group size. "Price on request" plans are quoted after you share dates and group.</p>
+</div></section>
 <Cta/>
 </Base>

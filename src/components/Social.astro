@@ -1,0 +1,6 @@
+---
+import { SOCIALS } from "../config/site.js";
+const { cls = "", only } = Astro.props;
+const list = only ? SOCIALS.filter((s) => only.includes(s.key)) : SOCIALS;
+---
+<ul class={`soc ${cls}`} aria-label="Follow My Trusted Trip">{list.map((s) => <li><a href={s.href} target="_blank" rel="noopener noreferrer me" aria-label={s.label} title={s.label}><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d={s.d}/></svg></a></li>)}</ul>

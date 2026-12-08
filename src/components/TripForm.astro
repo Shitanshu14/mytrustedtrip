@@ -1,5 +1,5 @@
 ---
-const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 hours", dest = "" } = Astro.props;
+const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 hours", dest = "", note = "" } = Astro.props;
 ---
 <form name={name} method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" data-form data-intro={intro} novalidate>
   <input type="hidden" name="form-name" value={name}/>
@@ -9,12 +9,12 @@ const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 
     <div class="field"><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="98XXXXXXXX"/><span class="em"></span></div>
     <div class="field"><label for="f-dest">Cities</label><select id="f-dest" name="destination">{["Prayagraj, Varanasi & Ayodhya","Prayagraj","Varanasi","Ayodhya","Varanasi & Ayodhya","Magh Mela, Prayagraj"].map((o) => <option selected={o === dest}>{o}</option>)}</select></div>
     <div class="field"><label for="f-dates">Travel dates</label><input id="f-dates" name="dates" placeholder="e.g. 20–24 Jan"/></div>
-    <div class="field"><label for="f-pax">Travellers</label><input id="f-pax" name="travellers" type="number" min="1" inputmode="numeric"/></div>
+    <div class="field"><label for="f-pax">Travellers</label><input id="f-pax" name="travellers" type="number" min="1" max="60" inputmode="numeric"/></div>
     <div class="field"><label for="f-from">Pickup from</label><input id="f-from" name="pickup" placeholder="City, station or airport"/></div>
   </div>
   <label class="chk"><input type="checkbox" name="senior" value="Yes"/> Elders in the group: please plan senior care support</label>
-  <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" placeholder="Wheelchair needed, hotel style, food preferences…"></textarea></div>
-  <button class="btn block" type="submit">{cta}</button>
+  <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" placeholder="Wheelchair needed, hotel style, food preferences…">{note}</textarea></div>
+  <button class="btn block" type="submit" data-label={cta}>{cta}</button>
   <p class="form-note">We reply within 24 hours. You pay only after you approve the plan. <a href="/policies#privacy" style="text-decoration:underline">Privacy</a></p>
 </form>
 <div class="ok-card" id="ok" role="status"><div class="tick">✓</div><h3>Thank you, we have your details.</h3><p class="muted">A planner will reply within 24 hours. For the fastest reply, send the same details on WhatsApp.</p><a class="btn wa" id="okwa" target="_blank" rel="noopener">💬 Send on WhatsApp</a></div>

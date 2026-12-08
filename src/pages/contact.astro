@@ -4,8 +4,9 @@ import PageHero from "../components/PageHero.astro";
 import TripForm from "../components/TripForm.astro";
 import { IMG } from "../data/data.js";
 import { SITE, wa } from "../config/site.js";
+import Social from "../components/Social.astro";
 ---
 <Base title="Contact & Plan Your Trip" description="Plan your Prayagraj, Varanasi and Ayodhya trip. Reply within 24 hours." crumbs={[["Home", "/"], ["Contact", "/contact"]]}>
 <PageHero kick="Contact" title="Plan your trip, <em>get a plan in 24 hours</em>" crumbs={[["Contact"]]} img={IMG.A.ram} g="a"/>
-<section class="sec"><div class="w split" style="align-items:start"><div class="fcard"><TripForm/></div><div><h2 style="font-size:1.6rem">Prefer to talk?</h2><p>📞 <a href={`tel:+${SITE.phone}`}><b>{SITE.phoneDisplay}</b></a><br/>📞 <a href={`tel:+${SITE.phone2}`}>{SITE.phone2Display}</a><br/>✉️ <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br/>🕗 {SITE.hours}<br/>📍 {SITE.city}, {SITE.region}</p><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp us</a></div></div></section>
+<section class="sec"><div class="w split" style="align-items:start"><div class="fcard"><TripForm/></div><div><h2 style="font-size:1.6rem">Prefer to talk?</h2><p>📞 <a href={`tel:+${SITE.phone}`}><b>{SITE.phoneDisplay}</b></a><br/>📞 <a href={`tel:+${SITE.phone2}`}>{SITE.phone2Display}</a><br/>✉️ <a href={`mailto:${SITE.email}`}>{SITE.email}</a><br/>🕗 {SITE.hours}<br/>📍 {SITE.city}, {SITE.region}</p><div class="row"><a class="btn wa" target="_blank" rel="noopener" href={wa("Hello! I would like to plan a trip.")}>💬 WhatsApp us</a><a class="btn ghost" target="_blank" rel="noopener" href={SITE.social.map}>📍 Open in Maps</a></div><h3 style="margin-top:28px;font-size:1.1rem">Follow us</h3><Social cls="big"/></div></div></section>
 </Base>

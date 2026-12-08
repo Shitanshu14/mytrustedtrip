@@ -1,14 +1,24 @@
 ---
 import Base from "../../layouts/Base.astro";
-import PageHero from "../../components/PageHero.astro";
 import Media from "../../components/Media.astro";
 import Cta from "../../components/Cta.astro";
-import { PKGS, SERVICES, inr } from "../../data/data.js";
+import { PKGS, SERVICES, inr, wa } from "../../data/data.js";
+import { abs } from "../../config/site.js";
 export const getStaticPaths = () => PKGS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 const { p } = Astro.props;
+const related = PKGS.filter((x) => x.slug !== p.slug && x.cov.split(" ").some((c) => p.cov.split(" ").includes(c))).slice(0, 3);
+const desc = `${p.n} (${p.du}). Hotel, car, guide and meals included. Senior-friendly planning.`;
+const jsonld = [{
+  "@type": "TouristTrip", "@id": abs(`/packages/${p.slug}#trip`), name: p.n, description: desc, url: abs(`/packages/${p.slug}`),
+  touristType: ["Pilgrims", "Families", "Senior travellers"], provider: { "@id": abs("/#org") },
+  itinerary: { "@type": "ItemList", itemListElement: p.pts.map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x })) },
+  ...(p.p ? { offers: { "@type": "Offer", price: p.p, priceCurrency: "INR", availability: "https://schema.org/InStock", url: abs(`/packages/${p.slug}`), priceSpecification: { "@type": "UnitPriceSpecification", price: p.p, priceCurrency: "INR", referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitText: "person" } } } } : {})
+}];
+const note = `Interested in: ${p.n} (${p.du})`;
 ---
-<Base title={p.n} description={`${p.n} (${p.du}). Hotel, car, guide and meals included. Senior-friendly planning.`} crumbs={[["Home", "/"], ["Packages", "/packages"], [p.n, `/packages/${p.slug}`]]}>
-<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/packages">Packages</a></li><li><span aria-current="page">{p.n}</span></li></ol><span class="tag">{p.du}</span><h1>{p.n}</h1><p class="price" style="font-size:1.8rem">{inr(p.p)} {p.p && <small class="muted" style="font:400 1rem Inter">/ person, sample price</small>}</p><div class="row"><a class="btn" href="#plan">Get this plan</a></div></div><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} eager/></div></div></section>
-<section class="sec"><div class="w split"><div><h2>Highlights</h2><ul class="pts">{p.pts.map((x) => <li>{x}</li>)}</ul><p class="muted">Final day-wise plan, hotels and price are confirmed in your itinerary before you pay.</p></div><div class="grid g2">{SERVICES.slice(0, 4).map(([i, t]) => <div class="card svc"><i>{i}</i><h3>{t}</h3></div>)}</div></div></section>
-<Cta/>
+<Base title={p.n} description={desc} crumbs={[["Home", "/"], ["Packages", "/packages"], [p.n, `/packages/${p.slug}`]]} jsonld={jsonld}>
+<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/packages">Packages</a></li><li><span aria-current="page">{p.n}</span></li></ol><span class="tag">{p.du}</span><h1>{p.n}</h1><p class="price" style="font-size:1.8rem">{inr(p.p)} {p.p && <small class="muted" style="font:400 1rem Inter">/ person, sample price</small>}</p><div class="row"><a class="btn" href="#plan">Get this plan</a><a class="btn wa" target="_blank" rel="noopener" href={wa(`Hello! I am interested in the "${p.n}" package (${p.du}). Please send the day-wise plan.`)}>💬 Ask on WhatsApp</a></div><div class="shr"><button class="btn ghost sm" type="button" data-share data-title={p.n} data-text={`${p.n} (${p.du}) with My Trusted Trip`}>↗ Share this plan</button></div></div><div class="im"><Media src={p.img} alt={p.n} g={p.c[0]} label={p.n} eager/></div></div></section>
+<section class="sec"><div class="w split"><div><h2>Highlights</h2><ul class="pts">{p.pts.map((x) => <li>{x}</li>)}</ul><div class="trust-note"><span>📝</span><div>Final day-wise plan, hotels and price are confirmed in writing in your itinerary. <b>You pay only after you approve it.</b></div></div></div><div class="grid g2">{SERVICES.slice(0, 4).map(([i, t]) => <div class="card svc"><i>{i}</i><h3>{t}</h3></div>)}</div></div></section>
+{related.length > 0 && <section class="sec alt"><div class="w"><div class="head"><span class="kick">You may also like</span><h2>Similar plans</h2></div><div class="grid g3">{related.map((r) => <a class="card" href={`/packages/${r.slug}`}><div class="im"><Media src={r.img} alt={r.n} g={r.c[0]} label={r.n} w={700}/></div><div class="cb"><span class="tag">{r.du}</span><h3>{r.n}</h3><span class="price">{inr(r.p)}</span></div></a>)}</div></div></section>}
+<Cta dest={p.dest} note={note}/>
 </Base>

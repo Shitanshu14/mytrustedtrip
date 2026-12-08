@@ -1,11 +1,14 @@
 ---
 import { SITE, NAV, wa } from "../config/site.js";
+import Social from "./Social.astro";
 const p = Astro.url.pathname.replace(/\/$/, "") || "/";
 const cur = (h) => p === h || p.startsWith(h + "/");
 ---
-<div class="topbar"><div class="w"><span>📍 {SITE.city}, {SITE.region} · 🕗 {SITE.hours}</span><span><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a><a href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a></span></div></div>
+<div class="topbar"><div class="w"><span><a class="maplink0" href={SITE.social.map} target="_blank" rel="noopener" style="margin-left:0">📍 {SITE.city}, {SITE.region}</a> · 🕗 {SITE.hours}</span><span class="tb-r"><a href={`tel:+${SITE.phone}`}>📞 {SITE.phoneDisplay}</a><a class="tb-mail" href={`mailto:${SITE.email}`}>✉️ {SITE.email}</a><Social cls="mini"/></span></div></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <header class="site-header"><div class="w nav">
   <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src="/img/logo.webp" alt={SITE.name} width="99" height="46"/></a>
+  <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><span class="t-sun">☀️</span><span class="t-moon">🌙</span></button>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   <ul class="nav-links" id="menu">{NAV.map((n) => <li><a class="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}</a></li>)}<li><a class="btn sm" href="/contact">Plan my trip</a></li></ul>
 </div></header>
