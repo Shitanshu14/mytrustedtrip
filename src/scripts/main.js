@@ -26,9 +26,16 @@ if (form) {
     e.preventDefault(); if (form.elements["bot-field"].value) return;
     const bad = ["name", "phone"].map((n) => form.elements[n]).filter((el) => !ok(el)); if (bad.length) return bad[0].focus();
     const btn = $("button[type=submit]", form); if (btn.disabled) return; btn.disabled = true; btn.textContent = "Sending…";
-    try { localStorage.removeItem(KEY); } catch {}
     const d = Object.fromEntries(new FormData(form));
-    try { await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(d).toString() }); } catch {}
+    const U = import.meta.env.PUBLIC_SUPABASE_URL, K = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+    const post = (url, headers, body) => fetch(url, { method: "POST", headers, body }).then((r) => r.ok, () => false);
+    const lead = { name: d.name, phone: d.phone, destination: d.destination, dates: d.dates, travellers: d.travellers, pickup: d.pickup, senior: !!d.senior, message: d.message, page: location.pathname };
+    const saved = (await Promise.all([
+      post("/", { "Content-Type": "application/x-www-form-urlencoded" }, new URLSearchParams(d).toString()),
+      U && K ? post(`${U}/rest/v1/leads`, { apikey: K, Authorization: `Bearer ${K}`, "Content-Type": "application/json" }, JSON.stringify(lead)) : false
+    ])).some(Boolean);
+    if (saved) try { localStorage.removeItem(KEY); } catch {}
+    else { $("#ok h3").textContent = "We could not save your enquiry."; $("#ok p").textContent = "Please send it on WhatsApp using the button below."; }
     const t = [`Hello! ${form.dataset.intro}:`, `Name: ${d.name}`, `Cities: ${d.destination}`, d.dates && `Dates: ${d.dates}`, d.travellers && `Travellers: ${d.travellers}`, d.pickup && `Pickup: ${d.pickup}`, d.senior && "Elders in group: senior care needed", d.message && `Note: ${d.message}`].filter(Boolean).join("\n");
     $("#okwa").href = `https://wa.me/${window.PH}?text=${encodeURIComponent(t)}`; form.hidden = true; $("#ok").classList.add("show"); $("#ok").scrollIntoView({ block: "center" });
   });
@@ -51,7 +58,7 @@ document.querySelectorAll("video[data-auto]").forEach((v) => {
   v.muted = true; v.defaultMuted = true;
   const b = v.parentElement.querySelector("[data-snd]");
   b?.addEventListener("click", () => { v.muted = !v.muted; b.textContent = v.muted ? "🔇" : "🔊"; if (v.paused) v.play().catch(() => {}); });
-  if (saver) { v.controls = true; v.style.pointerEvents = "auto"; v.src = v.dataset.src; b?.remove(); } else vio.observe(v);
+  if (saver) { v.controls = true; v.style.pointerEvents = "auto"; v.src = innerWidth <= 720 ? v.dataset.srcM : v.dataset.src; b?.remove(); } else vio.observe(v);
 });
 
 // rotating photos in tiles and cards

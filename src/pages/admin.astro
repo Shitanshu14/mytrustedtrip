@@ -1,0 +1,36 @@
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>Enquiries</title></head>
+<body>
+<h1>Enquiries</h1>
+<form id="login"><input id="e" type="email" placeholder="Email" required/> <input id="p" type="password" placeholder="Password" required/> <button>Sign in</button></form>
+<p id="msg" role="status"></p><div id="list"></div>
+<style is:global>body{font:16px system-ui;max-width:720px;margin:auto;padding:16px}input,button,select{font:inherit;padding:8px}article{border-bottom:1px solid #ccc;padding:12px 0}</style>
+<script>
+  const U = import.meta.env.PUBLIC_SUPABASE_URL, K = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
+  const $ = (id: string) => document.getElementById(id) as any;
+  const el = (tag: string, text = "") => Object.assign(document.createElement(tag), { textContent: text }) as any;
+  let token = "";
+  const api = (path: string, opt: any = {}) => fetch(U + path, { ...opt, headers: { apikey: K, Authorization: `Bearer ${token || K}`, "Content-Type": "application/json" } });
+  async function load() {
+    const r = await api("/rest/v1/leads?select=*&order=created_at.desc&limit=200");
+    if (!r.ok) return void ($("msg").textContent = "Could not load enquiries. Sign in again.");
+    const rows = await r.json();
+    $("msg").textContent = `${rows.length} enquiries`;
+    $("list").replaceChildren(...rows.map((x: any) => {
+      const a = el("article"), tel = el("a", x.phone), s = el("select");
+      tel.href = "tel:" + x.phone;
+      ["new", "called", "booked", "closed"].forEach((v) => s.append(el("option", v)));
+      s.value = x.status;
+      s.onchange = async () => { const u = await api(`/rest/v1/leads?id=eq.${x.id}`, { method: "PATCH", body: JSON.stringify({ status: s.value }) }); $("msg").textContent = u.ok ? "Status saved" : "Status not saved"; };
+      a.append(el("h3", x.name), tel, el("p", [new Date(x.created_at).toLocaleString("en-IN"), x.destination, x.dates, x.travellers && x.travellers + " travellers", x.pickup, x.senior && "Senior care", x.message].filter(Boolean).join(", ")), s);
+      return a;
+    }));
+  }
+  $("login").onsubmit = async (ev: Event) => {
+    ev.preventDefault();
+    if (!U || !K) return void ($("msg").textContent = "Supabase keys are not set.");
+    const r = await api("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email: $("e").value, password: $("p").value }) });
+    if (!r.ok) return void ($("msg").textContent = "Wrong email or password.");
+    token = (await r.json()).access_token; $("login").hidden = true; load();
+  };
+</script>
+</body></html>
