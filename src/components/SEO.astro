@@ -1,7 +1,8 @@
 ---
 import { SITE, abs } from "../config/site.js";
 const { title, description, path = Astro.url.pathname, image = SITE.ogImage, type = "website", noindex = false, jsonld = [] } = Astro.props;
-const full = title.includes(SITE.name) ? title : `${title} | ${SITE.name}`;
+// the brand is added only while the title still fits in a search result
+const full = title.includes(SITE.name) || title.length + SITE.name.length + 3 > 65 ? title : `${title} | ${SITE.name}`;
 const canon = abs(path.endsWith("/") || path.includes(".") ? path : path + "/");
 const img = abs(image);
 const graph = (Array.isArray(jsonld) ? jsonld : [jsonld]).filter(Boolean);
@@ -10,7 +11,7 @@ const graph = (Array.isArray(jsonld) ? jsonld : [jsonld]).filter(Boolean);
 <meta name="description" content={description}/>
 <link rel="canonical" href={canon}/>
 <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"}/>
-<meta name="theme-color" content="#071427"/>
+<meta name="theme-color" content="#14163a"/>
 <meta name="format-detection" content="telephone=no"/>
 <meta property="og:site_name" content={SITE.name}/><meta property="og:locale" content="en_IN"/>
 <meta property="og:type" content={type}/><meta property="og:title" content={full}/><meta property="og:description" content={description}/>

@@ -5,7 +5,7 @@ const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 
   <input type="hidden" name="form-name" value={name}/>
   <p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
   <div class="fgrid2">
-    <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required autocomplete="name"/><span class="em"></span></div>
+    <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"/><span class="em"></span></div>
     <div class="field"><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="98XXXXXXXX"/><span class="em"></span></div>
     <div class="field"><label for="f-dest">Cities</label><select id="f-dest" name="destination">{["Prayagraj, Varanasi & Ayodhya","Prayagraj","Varanasi","Ayodhya","Varanasi & Ayodhya","Magh Mela, Prayagraj"].map((o) => <option selected={o === dest}>{o}</option>)}</select></div>
     <div class="field"><label for="f-dates">Travel dates</label><input id="f-dates" name="dates" placeholder="e.g. 20–24 Jan"/></div>
@@ -13,7 +13,7 @@ const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 
     <div class="field"><label for="f-from">Pickup from</label><input id="f-from" name="pickup" placeholder="City, station or airport"/></div>
   </div>
   <label class="chk"><input type="checkbox" name="senior" value="Yes"/> Elders in the group: please plan senior care support</label>
-  <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" placeholder="Wheelchair needed, hotel style, food preferences…">{note}</textarea></div>
+  <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" maxlength="2000" placeholder="Wheelchair needed, hotel style, food preferences…">{note}</textarea></div>
   <button class="btn block" type="submit" data-label={cta}>{cta}</button>
   <p class="form-note">We reply within 24 hours. You pay only after you approve the plan. <a href="/policies#privacy" style="text-decoration:underline">Privacy</a></p>
 </form>

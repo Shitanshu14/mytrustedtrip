@@ -55,6 +55,8 @@ const vio = new IntersectionObserver((es) => es.forEach((e) => {
   } else v.pause();
 }), { rootMargin: "100px 0px", threshold: 0.15 });
 document.querySelectorAll("video[data-auto]").forEach((v) => {
+  // background video stays on its poster for people who ask for less motion
+  if (v.hasAttribute("data-calm") && matchMedia("(prefers-reduced-motion:reduce)").matches) { document.querySelector("[data-pause]")?.remove(); return; }
   v.muted = true; v.defaultMuted = true;
   const b = v.parentElement.querySelector("[data-snd]");
   b?.addEventListener("click", () => { v.muted = !v.muted; b.textContent = v.muted ? "🔇" : "🔊"; if (v.paused) v.play().catch(() => {}); });
@@ -80,11 +82,13 @@ const cio = new IntersectionObserver((es) => es.forEach((e) => {
 }), { threshold: 0.5 });
 document.querySelectorAll("[data-count]").forEach((el) => cio.observe(el));
 
-// scroll-reveal
-if ("IntersectionObserver" in window) {
-  const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rv.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
-  document.querySelectorAll(".head,.card,.it,.steps>div,details,.vt,.fcard,.band .row,.stat,.rt").forEach((el) => { el.style.setProperty("--d", [...el.parentElement.children].indexOf(el) % 4); el.setAttribute("data-rv", ""); rv.observe(el); });
-}
+// pause / play for the home background video
+const pause = $("[data-pause]");
+pause?.addEventListener("click", () => {
+  const v = $(".cine video"), stop = pause.getAttribute("aria-pressed") !== "true";
+  pause.setAttribute("aria-pressed", String(stop)); pause.textContent = stop ? "Play video" : "Pause video";
+  if (stop) { vio.unobserve(v); v.pause(); } else { vio.observe(v); v.play().catch(() => {}); }
+});
 
 // theme toggle (light / dark), remembered
 const tb = $("#theme");
@@ -131,9 +135,11 @@ if (rot && !matchMedia("(prefers-reduced-motion:reduce)").matches) {
 // package filter chips (packages page)
 const chips = document.querySelectorAll("[data-filter]");
 if (chips.length) {
-  const cards = document.querySelectorAll("[data-city]"), none = $("#no-pkg"), cnt = $("#pkg-count");
+  const none = $("#no-pkg"), cnt = $("#pkg-count");
+  let current = "all";
   const apply = (f, push) => {
-    let n = 0;
+    let n = 0; current = f;
+    const cards = document.querySelectorAll("[data-city]");
     cards.forEach((c) => { const show = f === "all" || c.dataset.city.split(" ").includes(f); c.hidden = !show; if (show) n++; });
     chips.forEach((x) => { const on = x.dataset.filter === f; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
     if (none) none.hidden = n > 0;
@@ -141,6 +147,7 @@ if (chips.length) {
     if (push) { const u = new URL(location.href); f === "all" ? u.searchParams.delete("city") : u.searchParams.set("city", f); history.replaceState(null, "", u); }
   };
   chips.forEach((x) => x.addEventListener("click", () => apply(x.dataset.filter, true)));
+  document.addEventListener("mtt:packages", () => apply(current, false));
   const q = new URLSearchParams(location.search).get("city"); apply([...chips].some((x) => x.dataset.filter === q) ? q : "all", false);
 }
 

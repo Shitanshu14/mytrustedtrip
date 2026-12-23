@@ -1,36 +1,39 @@
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex"/><title>Enquiries</title></head>
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/fraunces";
+import "../styles/admin.css";
+import { SITE } from "../config/site.js";
+const NAV = [["home", "🏠", "Dashboard"], ["leads", "📩", "Enquiries"], ["builder", "✨", "Builder"], ["quotes", "🧳", "Packages"], ["site", "🌐", "Website"], ["rates", "₹", "Rates"]];
+---
+<!doctype html>
+<html lang="hi-Latn">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><meta name="robots" content="noindex,nofollow"/><title>Team login | {SITE.name}</title><link rel="icon" href="/favicon.ico"/></head>
 <body>
-<h1>Enquiries</h1>
-<form id="login"><input id="e" type="email" placeholder="Email" required/> <input id="p" type="password" placeholder="Password" required/> <button>Sign in</button></form>
-<p id="msg" role="status"></p><div id="list"></div>
-<style is:global>body{font:16px system-ui;max-width:720px;margin:auto;padding:16px}input,button,select{font:inherit;padding:8px}article{border-bottom:1px solid #ccc;padding:12px 0}</style>
-<script>
-  const U = import.meta.env.PUBLIC_SUPABASE_URL, K = import.meta.env.PUBLIC_SUPABASE_ANON_KEY;
-  const $ = (id: string) => document.getElementById(id) as any;
-  const el = (tag: string, text = "") => Object.assign(document.createElement(tag), { textContent: text }) as any;
-  let token = "";
-  const api = (path: string, opt: any = {}) => fetch(U + path, { ...opt, headers: { apikey: K, Authorization: `Bearer ${token || K}`, "Content-Type": "application/json" } });
-  async function load() {
-    const r = await api("/rest/v1/leads?select=*&order=created_at.desc&limit=200");
-    if (!r.ok) return void ($("msg").textContent = "Could not load enquiries. Sign in again.");
-    const rows = await r.json();
-    $("msg").textContent = `${rows.length} enquiries`;
-    $("list").replaceChildren(...rows.map((x: any) => {
-      const a = el("article"), tel = el("a", x.phone), s = el("select");
-      tel.href = "tel:" + x.phone;
-      ["new", "called", "booked", "closed"].forEach((v) => s.append(el("option", v)));
-      s.value = x.status;
-      s.onchange = async () => { const u = await api(`/rest/v1/leads?id=eq.${x.id}`, { method: "PATCH", body: JSON.stringify({ status: s.value }) }); $("msg").textContent = u.ok ? "Status saved" : "Status not saved"; };
-      a.append(el("h3", x.name), tel, el("p", [new Date(x.created_at).toLocaleString("en-IN"), x.destination, x.dates, x.travellers && x.travellers + " travellers", x.pickup, x.senior && "Senior care", x.message].filter(Boolean).join(", ")), s);
-      return a;
-    }));
-  }
-  $("login").onsubmit = async (ev: Event) => {
-    ev.preventDefault();
-    if (!U || !K) return void ($("msg").textContent = "Supabase keys are not set.");
-    const r = await api("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email: $("e").value, password: $("p").value }) });
-    if (!r.ok) return void ($("msg").textContent = "Wrong email or password.");
-    token = (await r.json()).access_token; $("login").hidden = true; load();
-  };
-</script>
-</body></html>
+<div id="gate" class="gate">
+  <div class="hero-side"><img src="/img/logo.webp" alt={SITE.name}/><h2>Har yatra ka package,<br/><em>do minute mein.</em></h2><ul><li>Enquiry se seedha package</li><li>Price apne aap, aapke rates se</li><li>WhatsApp aur PDF ek click mein</li></ul></div>
+  <div class="form-side"><form id="login" novalidate>
+    <h1>Team login</h1><p class="sub">Apne email aur password se andar aayein.</p>
+    <p id="demo-note" class="note" hidden>Supabase keys set nahi hain, isliye <b>demo mode</b> hai. Data sirf is browser mein rahega.</p>
+    <label class="f"><span>Email</span><input id="e" type="email" autocomplete="username" required/></label>
+    <label class="f"><span>Password</span><span class="pw"><input id="p" type="password" autocomplete="current-password" required/><button type="button" id="eye" aria-label="Password dikhayein">👁</button></span></label>
+    <button class="b wide" id="go">Login karein</button>
+    <p id="msg" class="alert-text" role="alert"></p>
+    <a href="/" class="link">← Website par wapas</a>
+  </form></div>
+</div>
+<div id="app" class="app" hidden data-contact={`${SITE.phoneDisplay} · ${SITE.email}`}>
+  <nav id="side" class="side"><img src="/img/logo.webp" alt={SITE.name}/>
+    {NAV.map(([v, i, l]) => <button data-act="go" data-view={v}><i>{i}</i><span>{l}</span></button>)}
+    <div class="me"><b id="role"></b><small id="who"></small><button data-act="logout">Logout</button></div>
+  </nav>
+  <div class="main">
+    <p id="demo-bar" class="demo-bar" hidden>Demo mode: data sirf is browser mein save hota hai. Asli use ke liye BACKEND.md dekhein.</p>
+    <header class="top"><h1 id="title">Dashboard</h1><div class="acts"><button class="b ghost sm" data-act="refresh">↻</button><button class="b ghost sm mob" data-act="logout">Logout</button><button class="b" data-act="new">+ Naya package</button></div></header>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="sheet" class="sheet"></div>
+<div id="toast" class="toast" role="status"></div>
+<script>import "../scripts/admin/app.js";</script>
+</body>
+</html>
