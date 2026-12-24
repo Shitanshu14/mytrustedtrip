@@ -3,6 +3,8 @@ import Base from "../layouts/Base.astro";
 import Media from "../components/Media.astro";
 import AutoVideo from "../components/AutoVideo.astro";
 import { SLIDES } from "../data/data.js";
+import Destinations from "../components/Destinations.astro";
+import { DESTINATIONS } from "../data/destinations.js";
 import Cta from "../components/Cta.astro";
 import Services from "../components/Services.astro";
 import { CITIES, ELDER, PKGS, FAQ, STEPS, SEASONS, PROMISES, inr, wa } from "../data/data.js";
@@ -15,12 +17,12 @@ const jsonld = [{ "@type": "ItemList", name: "Tour packages", itemListElement: P
 <section class="cine">
   <video data-auto data-calm data-src="/video/prayagraj-hero.mp4" data-src-m="/video/prayagraj-hero-m.mp4" poster="/video/prayagraj-hero-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="w cine-in">
-    <h1>Prayagraj, Kashi and Ayodhya, in one unhurried yatra</h1>
-    <p>Hotel, car with driver, local guide and meals in one plan, paced for families and elders. Our team is based in Prayagraj.</p>
-    <div class="row"><a class="btn" href="/contact">Get my free plan</a><a class="btn glass" target="_blank" rel="noopener" href={wa("Hello! I want to plan a Prayagraj, Varanasi and Ayodhya trip.")}>WhatsApp us</a></div>
+    <h1>Spiritual journeys across India, planned with care</h1>
+    <p>Hotel, car with driver, local guide and meals in one plan, paced for families and elders. From Haridwar to Rameswaram, planned by our team in Prayagraj.</p>
+    <div class="row"><a class="btn" href="/plan">Build my trip</a><a class="btn glass" target="_blank" rel="noopener" href={wa("Hello! I want to plan a Prayagraj, Varanasi and Ayodhya trip.")}>WhatsApp us</a></div>
     <form class="planner" action="/contact" method="get">
-      <label><span>Where to?</span><select name="destination"><option>Prayagraj, Varanasi &amp; Ayodhya</option><option>Prayagraj</option><option>Varanasi</option><option>Ayodhya</option><option>Varanasi &amp; Ayodhya</option><option>Magh Mela, Prayagraj</option></select></label>
-      <label><span>How many travellers?</span><input name="travellers" type="number" min="1" inputmode="numeric" placeholder="e.g. 4"/></label>
+      <label><span>Where to?</span><select name="destination">{DESTINATIONS.map((d) => <option>{d.name}</option>)}<option>Multiple places</option></select></label>
+      <label><span>How many travellers?</span><input name="travellers" type="number" min="1" max="60" inputmode="numeric" placeholder="e.g. 4"/></label>
       <button class="btn" type="submit">Plan this trip</button>
     </form>
   </div>
@@ -29,8 +31,10 @@ const jsonld = [{ "@type": "ItemList", name: "Tour packages", itemListElement: P
 
 <section class="assure"><ul class="w">{PROMISES.map(([, t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul></section>
 
-<section class="sec"><div class="w"><div class="head"><h2>Choose your darshan</h2><p class="lead">Take one city or all three. By car it is about 3 hours from Prayagraj to Varanasi, 4 from Varanasi to Ayodhya, and 4 from Prayagraj to Ayodhya.</p></div>
+<section class="sec"><div class="w"><div class="head"><h2>Our home ground</h2><p class="lead">Take one city or all three. By car it is about 3 hours from Prayagraj to Varanasi, 4 from Varanasi to Ayodhya, and 4 from Prayagraj to Ayodhya.</p></div>
 <div class="doors">{DOORS.map((c) => <a class="door" href={c.href}><div class="arch"><Media slides={c.slides} alt={c.n} g={c.g} label="" w={700}/></div><h3>{c.n}</h3><p>{c.d}</p></a>)}</div></div></section>
+
+<section class="sec"><div class="w"><div class="head"><h2>Yatras across India</h2><p class="lead">Jyotirlingas, Char Dham, Krishna nagri and more. Tell us where your faith takes you.</p></div><Destinations/></div></section>
 
 <section class="sec alt"><div class="w"><div class="head"><h2>One plan covers the whole trip</h2></div>
 <Services/></div></section>

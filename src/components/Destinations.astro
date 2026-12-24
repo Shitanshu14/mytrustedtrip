@@ -1,0 +1,10 @@
+---
+import { DESTINATIONS } from "../data/destinations.js";
+---
+<div class="dc">{DESTINATIONS.map((d) => <a href={`/destinations/${d.slug}`}><small>{d.state}</small><h3>{d.name}</h3><span>{d.days} days suggested</span></a>)}</div>
+<style>
+.dc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:14px}
+.dc a{display:flex;flex-direction:column;justify-content:flex-end;min-height:170px;padding:20px;border-radius:22px;color:#fff;background:linear-gradient(150deg,#0d5a60,#06272e);transition:transform .2s}
+.dc a:nth-child(3n+2){background:linear-gradient(150deg,#b23a0c,#521a06)}.dc a:nth-child(3n){background:linear-gradient(150deg,#45306e,#1c1236)}
+.dc a:hover{transform:translateY(-4px)}.dc h3{margin:4px 0}.dc small{color:#ffd57a;font-weight:700}
+</style>

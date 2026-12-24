@@ -1,11 +1,13 @@
 # Backend setup (Supabase free plan)
-1. supabase.com par project banayein. SQL Editor mein `supabase/setup.sql` poora chalayein (purana project ho to bhi dobara chalayein).
-2. Authentication > Sign In / Providers: "Allow new users to sign up" **band** karein.
-3. Authentication > Users > Add user: wahi email jo `admins` table mein hai, "Auto Confirm" on.
-4. Netlify > Environment variables: `PUBLIC_SUPABASE_URL` aur `PUBLIC_SUPABASE_ANON_KEY` (service_role kabhi nahi).
+1. Create a project on supabase.com. Run all of `supabase/setup.sql` in the SQL Editor. **Existing projects must run it again** (it adds visitor history and PDF storage).
+2. Authentication > Sign In / Providers: turn **off** "Allow new users to sign up".
+3. Authentication > Users > Add user: use the email listed in the `admins` table, with "Auto Confirm" on.
+4. Netlify > Environment variables: `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_ANON_KEY` (never the service_role key).
 5. Redeploy. Team login: `/admin`
 
-Keys set na hon to `/admin` **demo mode** mein khulta hai: data sirf usi browser mein rehta hai.
+Without keys, `/admin` opens in **demo mode**: data stays in that browser only.
 
-Staff jodna: user banayein (step 3), phir `insert into public.admins (email, role) values ('...','staff');`
-Staff package bana sakta hai; rates sirf owner badal sakta hai.
+To add staff: create the user (step 3), then `insert into public.admins (email, role) values ('...','staff');`
+Staff can create packages; only the owner can change rates.
+
+PDF links can be opened by anyone who has the link. To remove one, delete the file in Storage > quote-pdfs.

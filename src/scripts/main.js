@@ -1,3 +1,4 @@
+import "./track.js";
 const $ = (s, r = document) => r.querySelector(s);
 const b = $("#burger"), m = $("#menu");
 const setMenu = (open) => { if (!b || !m) return; m.classList.toggle("open", open); b.setAttribute("aria-expanded", String(open)); };
@@ -182,7 +183,7 @@ if (tocLinks.length && "IntersectionObserver" in window) {
 }
 
 // hide the floating WhatsApp / call bar while the form is on screen, so it never covers the submit button
-const formEl = $("[data-form]");
+const formEl = $("[data-form], .planner");
 if (formEl && "IntersectionObserver" in window) {
   const fio = new IntersectionObserver(([e]) => document.body.classList.toggle("form-in", e.isIntersecting), { threshold: 0.2 });
   fio.observe(formEl);

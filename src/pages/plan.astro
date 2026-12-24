@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site.js";
+import { DESTINATIONS } from "../data/destinations.js";
+---
+<Base title="Spiritual Trip Planner for India" description="Choose your cities, days and pace to see a day-wise yatra plan, then send it to our team for a price." crumbs={[["Home", "/"], ["Trip planner", "/plan"]]}>
+<section class="sec"><div class="w">
+  <h1>Build your yatra</h1>
+  <p class="lead">Pick your places and days. Your route and day-wise plan update as you choose.</p>
+  <div class="pl" data-planner data-ph={SITE.phone}>
+    <form class="pl-form">
+      <fieldset><legend>Places (up to 6)</legend>
+        {DESTINATIONS.map((d) => <label class="pl-chip"><input type="checkbox" name="city" value={d.slug} checked={d.slug === "prayagraj" || d.slug === "varanasi"}/><span>{d.name}</span></label>)}
+      </fieldset>
+      <label>Days: <b id="pl-dv">4</b><input type="range" name="days" min="1" max="20" value="4"/></label>
+      <label>Travellers<input type="number" name="pax" min="1" max="60" value="4"/></label>
+      <fieldset><legend>Pace</legend>
+        <label class="pl-chip"><input type="radio" name="pace" value="full" checked/><span>Full days</span></label>
+        <label class="pl-chip"><input type="radio" name="pace" value="easy"/><span>Easy, for elders</span></label>
+      </fieldset>
+      <label class="pl-chip"><input type="checkbox" name="reverse"/><span>Reverse the route</span></label>
+    </form>
+    <div aria-live="polite">
+      <ol class="pl-route" id="pl-route"></ol>
+      <ol class="pl-days" id="pl-days"></ol>
+      <div class="row"><a class="btn" id="pl-ask">Request a price</a><a class="btn wa" id="pl-wa" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn ghost" type="button" id="pl-copy">Copy plan link</button></div>
+      <p class="muted">This is a suggested plan. Darshan timings and drive times are confirmed before booking.</p>
+    </div>
+  </div>
+</div></section>
+</Base>
+<script>import "../scripts/planner.js";</script>
+<style is:global>
+.pl{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start;margin-top:28px}
+.pl-form{display:grid;gap:18px;padding:22px;border-radius:24px;background:var(--sand);font-weight:700}
+.pl-form fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.pl-form legend{margin-bottom:8px}
+.pl-form input[type=range]{width:100%;accent-color:#c93a08}.pl-form input[type=number]{display:block;width:100%;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.pl-chip{position:relative;cursor:pointer}.pl-chip input{position:absolute;opacity:0}
+.pl-chip span{display:block;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card)}
+.pl-chip input:checked+span{background:var(--night);border-color:var(--night);color:#fff}.pl-chip input:focus-visible+span{outline:3px solid var(--marigold)}
+.pl-route{list-style:none;margin:0 0 24px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-radius:22px;background:var(--night);color:#fff}
+.pl-route b{font-size:1.2rem}.pl-route .leg{flex:1;min-width:70px;text-align:center;font-size:.8rem;border-bottom:2px dashed var(--marigold)}
+.pl-days{list-style:none;margin:0 0 24px;padding:0}
+.pl-days>li{border-left:3px solid var(--marigold);padding:0 0 26px 22px}.pl-days h3{margin-bottom:8px}
+.pl-days dl{display:grid;grid-template-columns:100px 1fr;gap:6px 12px;margin:0}.pl-days dt{font-weight:700;color:var(--sa)}.pl-days dd{margin:0}
+@media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr)}.pl-form{position:static}}
+@media print{.pl-form,.site-header,.footer,.pl .row{display:none!important}.pl{display:block}}
+</style>

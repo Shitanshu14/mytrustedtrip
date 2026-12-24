@@ -1,5 +1,5 @@
--- My Trusted Trip database. Supabase > SQL Editor mein poora paste karke Run karein.
--- Dobara chalana safe hai (purani enquiries delete nahi hoti).
+-- My Trusted Trip database. Paste the whole file into Supabase > SQL Editor and click Run.
+-- Safe to run again (existing enquiries are not deleted).
 create table if not exists public.leads (
   id bigint generated always as identity primary key,
   created_at timestamptz not null default now(),
@@ -35,7 +35,7 @@ create table if not exists public.site_packages (
 );
 create table if not exists public.settings (id int primary key check (id = 1), rates jsonb not null);
 
--- team check (email capital/small ka farak nahi padta)
+-- team check (email is case-insensitive)
 create or replace function public.is_team() returns boolean language sql stable security definer set search_path = '' as
 $$ select exists (select 1 from public.admins where lower(email) = lower(auth.jwt()->>'email')) $$;
 create or replace function public.is_owner() returns boolean language sql stable security definer set search_path = '' as
@@ -74,6 +74,29 @@ grant select, insert, update, delete on public.quotes, public.site_packages to a
 grant select on public.site_packages to anon;
 grant select, insert, update on public.settings to authenticated;
 
--- apna email daalein (owner):
+-- put your own email here (owner):
 insert into public.admins (email, role) values ('mytrustedtrip@gmail.com','owner') on conflict do nothing;
--- staff jodne ke liye: insert into public.admins (email, role) values ('staff@example.com','staff');
+-- to add staff: insert into public.admins (email, role) values ('staff@example.com','staff');
+
+-- visitor history: anyone can add a row, only the team can read
+create table if not exists public.visits (
+  id bigint generated always as identity primary key,
+  created_at timestamptz not null default now(),
+  visitor text not null check (length(visitor) <= 40),
+  page text not null check (length(page) <= 200),
+  source text check (length(source) <= 100),
+  device text check (length(device) <= 20)
+);
+create index if not exists visits_created on public.visits (created_at desc);
+alter table public.visits enable row level security;
+drop policy if exists add_visit on public.visits;
+drop policy if exists team_read on public.visits;
+create policy add_visit on public.visits for insert to anon, authenticated with check (created_at > now() - interval '5 minutes' and created_at < now() + interval '5 minutes');
+create policy team_read on public.visits for select to authenticated using (public.is_team());
+grant insert on public.visits to anon, authenticated;
+grant select on public.visits to authenticated;
+
+-- package PDFs: a link with a random file name; only the team can upload
+insert into storage.buckets (id, name, public) values ('quote-pdfs', 'quote-pdfs', true) on conflict do nothing;
+drop policy if exists team_upload_pdf on storage.objects;
+create policy team_upload_pdf on storage.objects for insert to authenticated with check (bucket_id = 'quote-pdfs' and public.is_team());

@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import { DESTINATIONS } from "../../data/destinations.js";
+export const getStaticPaths = () => DESTINATIONS.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+const { d } = Astro.props;
+---
+<Base title={`${d.name} yatra plan`} description={`Suggested ${d.days}-day plan for ${d.name}, ${d.state}. Best time: ${d.best}.`} crumbs={[["Home", "/"], ["Destinations", "/destinations"], [d.name, `/destinations/${d.slug}`]]}>
+<section class="sec"><div class="w">
+  <h1>{d.name} yatra</h1>
+  <p class="lead">{d.state}. {d.days} days suggested. Best time: {d.best}.</p>
+  {d.stops.map((s, i) => <details open={i === 0}><summary>Day {i + 1}: {s[0]}</summary><p>{s.join(", ")}</p></details>)}
+  <p class="muted">This is a suggested plan. Timings, registration and travel are confirmed before booking.</p>
+  <div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(d.name)}`}>Request a price</a><a class="btn ghost" href={`/plan#c=${d.slug}&d=${d.days}`}>Customise in planner</a></div>
+</div></section>
+<Cta/>
+</Base>

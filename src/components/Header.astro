@@ -10,5 +10,5 @@ const cur = (h) => p === h || p.startsWith(h + "/");
   <a class="brand" href="/" aria-label={`${SITE.name} home`}><img src="/img/logo.webp" alt={SITE.name} width="99" height="46"/></a>
   <button class="theme" id="theme" type="button" aria-label="Switch light or dark theme" title="Theme"><span class="t-sun">☀️</span><span class="t-moon">🌙</span></button>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
-  <ul class="nav-links" id="menu">{NAV.map((n) => <li><a class="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}</a></li>)}<li><a class="btn sm" href="/contact">Plan my trip</a></li></ul>
+  <ul class="nav-links" id="menu">{NAV.map((n) => <li><a class="nl" href={n.href} aria-current={cur(n.href) ? "page" : undefined}>{n.label}</a></li>)}<li><a class="btn sm" href="/plan">Plan my trip</a></li></ul>
 </div></header>

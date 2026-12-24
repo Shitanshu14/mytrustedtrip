@@ -31,10 +31,10 @@ async function api(path, opt = {}, retry = true) {
 export async function login(email, password) {
   if (DEMO) { session = { email: "demo@team", role: "owner" }; write("sessionStorage", SKEY, session); return; }
   const t = await auth("password", { email, password });
-  if (!t) throw new Error("Email ya password galat hai.");
+  if (!t) throw new Error("Wrong email or password.");
   session = { email: t.user.email, token: t.access_token, refresh: t.refresh_token, role: "staff" };
   const me = await api("admins?select=role");
-  if (!me.length) { logout(); throw new Error("Is email ko team access nahi mila hai."); }
+  if (!me.length) { logout(); throw new Error("This email does not have team access."); }
   session.role = me[0].role; write("sessionStorage", SKEY, session);
 }
 
@@ -51,12 +51,12 @@ export async function insert(table, row) {
 export async function update(table, id, patch) {
   if (DEMO) { write("localStorage", dkey(table), demoRows(table).map((x) => (x.id === id ? { ...x, ...patch } : x))); return; }
   const rows = await api(`${table}?id=eq.${id}`, { method: "PATCH", body: JSON.stringify(patch) });
-  if (!rows.length) throw new Error("Save nahi hua (permission check karein).");
+  if (!rows.length) throw new Error("Could not save. Check your permissions.");
 }
 export async function remove(table, id) {
   if (DEMO) { write("localStorage", dkey(table), demoRows(table).filter((x) => x.id !== id)); return; }
   const rows = await api(`${table}?id=eq.${id}`, { method: "DELETE" });
-  if (!rows.length) throw new Error("Delete nahi hua.");
+  if (!rows.length) throw new Error("Could not delete.");
 }
 export async function getRates() {
   const saved = DEMO ? read("localStorage", dkey("rates"), null) : (await api("settings?select=rates&id=eq.1"))[0]?.rates;
@@ -65,4 +65,25 @@ export async function getRates() {
 export async function saveRates(rates) {
   if (DEMO) return write("localStorage", dkey("rates"), rates);
   await api("settings?on_conflict=id", { method: "POST", headers: { Prefer: "resolution=merge-duplicates,return=representation" }, body: JSON.stringify({ id: 1, rates }) });
+}
+
+// visitor history for the last 30 days (Supabase returns at most 1000 rows per request)
+export async function listVisits() {
+  const since = new Date(Date.now() - 30 * 864e5).toISOString();
+  if (DEMO) return demoRows("visits").filter((v) => v.created_at >= since).reverse();
+  const all = [];
+  for (let offset = 0; offset < 10000; offset += 1000) {
+    const rows = await api(`visits?select=*&created_at=gte.${since}&order=created_at.desc,id.desc&limit=1000&offset=${offset}`);
+    all.push(...rows);
+    if (rows.length < 1000) break;
+  }
+  return all;
+}
+// uploads a package PDF under a random name and returns its link
+export async function uploadPdf(blob) {
+  const name = `${crypto.randomUUID()}.pdf`;
+  await api("quotes?select=id&limit=1"); // refreshes an expired login before the upload
+  const r = await fetch(`${U}/storage/v1/object/quote-pdfs/${name}`, { method: "POST", headers: { apikey: K, Authorization: `Bearer ${session.token}`, "Content-Type": "application/pdf" }, body: blob });
+  if (!r.ok) throw new Error("PDF upload failed. Run the latest supabase/setup.sql.");
+  return `${U}/storage/v1/object/public/quote-pdfs/${name}`;
 }

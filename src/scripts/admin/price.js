@@ -36,9 +36,9 @@ export function price(trip, rates = DEFAULT_RATES) {
   const km = legs.length ? Math.max(routeKm, n(r.minKmDay) * days) : 0;
 
   const lines = [
-    [`Gaadi: ${km} km × ₹${v.rate}${cars > 1 ? ` × ${cars}` : ""}`, km * n(v.rate) * cars],
+    [`Vehicle: ${km} km × ₹${v.rate}${cars > 1 ? ` × ${cars}` : ""}`, km * n(v.rate) * cars],
     ["Toll + parking", toll * cars],
-    [`Driver night charge (${nights} raat)`, nights * n(r.night) * cars],
+    [`Driver night charge (${nights} nights)`, nights * n(r.night) * cars],
     ["Hotel", trip.hotel !== "none" ? n(r.hotel[trip.hotel]) * n(trip.rooms) * nights : 0],
     ["Meals", trip.meals ? n(r.meal) * persons * days : 0],
     ["Guide", trip.guide ? n(r.guide) * days : 0],
@@ -51,18 +51,20 @@ export function price(trip, rates = DEFAULT_RATES) {
   const total = Math.max(0, gross - n(trip.discount));
 
   let error = "";
-  if (!legs.length) error = "Kam se kam ek jagah chunein.";
-  else if (!persons) error = "Kitne person hain, likhein.";
-  else if (persons > n(v.cap) * cars) error = "Person zyada hain, badi gaadi chunein ya gaadi ki sankhya badhayein.";
-  else if (has("varanasi") && has("ayodhya") && days < 3) error = "Dono shehar ke liye kam se kam 3 din rakhein.";
+  if (!legs.length) error = "Choose at least one destination.";
+  else if (!persons) error = "Enter the number of travellers.";
+  else if (persons > n(v.cap) * cars) error = "Too many travellers. Choose a bigger vehicle or add more vehicles.";
+  else if (has("varanasi") && has("ayodhya") && days < 3) error = "Plan at least 3 days to cover both cities.";
+
+  else if (trip.hotel !== "none" && nights && !n(trip.rooms)) error = "Enter the number of hotel rooms.";
 
   const warnings = [];
-  if (trip.hotel !== "none" && nights && !n(r.hotel[trip.hotel])) warnings.push("Hotel ka rate set nahi hai, price mein nahi juda.");
-  if (trip.meals && !n(r.meal)) warnings.push("Meals ka rate set nahi hai, price mein nahi juda.");
-  if (trip.guide && !n(r.guide)) warnings.push("Guide ka rate set nahi hai, price mein nahi juda.");
-  if (trip.helper && !n(r.helper)) warnings.push("Helper ka rate set nahi hai, price mein nahi juda.");
+  if (trip.hotel !== "none" && nights && !n(r.hotel[trip.hotel])) warnings.push("Hotel rate is not set, so it is not included in the price.");
+  if (trip.meals && !n(r.meal)) warnings.push("Meal rate is not set, so it is not included in the price.");
+  if (trip.guide && !n(r.guide)) warnings.push("Guide rate is not set, so it is not included in the price.");
+  if (trip.helper && !n(r.helper)) warnings.push("Helper rate is not set, so it is not included in the price.");
 
-  if (!error && n(trip.discount) > gross - cost) warnings.push("Discount margin se zyada hai, is package mein nuksaan hoga.");
+  if (!error && n(trip.discount) > gross - cost) warnings.push("The discount is higher than the margin. This package will make a loss.");
 
   return { days, nights, km, cost, lines, total, margin: total - cost, perPerson: persons ? Math.ceil(total / persons) : 0, error, warnings };
 }

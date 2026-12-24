@@ -1,0 +1,40 @@
+/* Modern theme layer. Remove its import in index.css to go back to the old look. */
+:root{--night:#06272e;--marigold:#ffc53d;--sindoor:#ff4d1c;--r:22px}
+:root:not([data-theme="dark"]){--ink:#0b2026;--cream:#fff;--card:#fff;--sand:#eef5f4;--line:#dde8e7;--mut:#4f666b;--sa:#d9420b}
+h1,h2,h3,.cine h1{font-family:"Bricolage Grotesque Variable",system-ui,sans-serif;font-weight:750;letter-spacing:-.03em}
+.alt{background:var(--sand)}
+
+.btn,.btn.sm{border-radius:99px}
+.btn{background:#c93a08}.btn:hover{background:#a82f05}
+.btn.ghost{background:transparent}.btn.ghost:hover{background:var(--ink)}
+.btn.wa{background:var(--gr)}.btn.glass{background:rgba(255,255,255,.14)}
+
+.topbar{display:none}
+html:root .site-header.site-header{background:rgba(6,39,46,.92);border:0;backdrop-filter:blur(16px)}
+.nav{padding-block:14px}
+.nav-links a[aria-current]{background:#fff;color:var(--night)}
+@media(max-width:1020px){.nav-links{background:var(--night)}}
+
+.cine{min-height:min(760px,calc(100svh - 76px));align-items:center}
+.cine:after{background:linear-gradient(90deg,rgba(4,30,36,.92),rgba(4,30,36,.55) 55%,rgba(4,30,36,.15))}
+.cine h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1;max-width:13ch}
+.planner{border:0;border-radius:28px;padding:18px;max-width:900px}
+
+html:root .assure.assure{background:var(--sand);color:var(--ink);border:0}
+.assure li{border:0;border-radius:18px;background:var(--card);padding:16px 18px}
+.assure span{color:var(--mut)}
+
+.door{display:grid;grid-template-rows:1fr auto auto;text-align:left;color:#fff;border-radius:var(--r);overflow:hidden}
+.door .arch{grid-area:1/1/-1/-1;aspect-ratio:3/4;border:0;padding:0;border-radius:0}
+.door .arch .ph{border-radius:0}.door:hover .arch{transform:none}
+.door:after{content:"";grid-area:1/1/-1/-1;background:linear-gradient(transparent 45%,rgba(4,30,36,.92));z-index:2;pointer-events:none}
+.door h3,.door p{grid-column:1;position:relative;z-index:3;padding-inline:18px}
+.door h3{grid-row:2;margin:0 0 2px;font-size:1.6rem}
+.door p{grid-row:3;color:#e3f0ef;padding-bottom:18px}
+
+html:root .ph-hero.ph-hero{background:linear-gradient(120deg,#06272e,#0d5a60);color:#fff;border:0}
+html:root .night.night{background:var(--night)}
+html:root .footer.footer{background:var(--night)}
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:10px}
+input,select,textarea{border-radius:14px}
+@media(max-width:600px){.door h3{font-size:1.25rem}.door h3,.door p{padding-inline:12px}.door p{font-size:.82rem}}

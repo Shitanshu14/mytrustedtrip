@@ -1,6 +1,4 @@
 /destinations/kashi /varanasi 301
-/destinations/:id / 301
-/destinations / 301
 /prayagraj/:slug /prayagraj 301
 /custom /contact 301
 /guides/:slug /prayagraj 301
