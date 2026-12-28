@@ -31,7 +31,8 @@ const jsonld = [{ "@type": "ItemList", name: "Tour packages", itemListElement: P
 
 <section class="assure"><ul class="w">{PROMISES.map(([, t, d]) => <li><b>{t}</b><span>{d}</span></li>)}</ul></section>
 
-<section class="sec"><div class="w"><div class="head"><h2>Our home ground</h2><p class="lead">Take one city or all three. By car it is about 3 hours from Prayagraj to Varanasi, 4 from Varanasi to Ayodhya, and 4 from Prayagraj to Ayodhya.</p></div>
+<section class="sec"><div class="w"><div class="head"><h2>Our home ground</h2><p class="lead">Take one city or all three.</p></div>
+<ul class="route" aria-label="Driving time by car"><li>Prayagraj</li><li class="leg">about 3 h</li><li>Varanasi</li><li class="leg">about 4 h</li><li>Ayodhya</li><li class="leg">about 4 h</li><li>Prayagraj</li></ul>
 <div class="doors">{DOORS.map((c) => <a class="door" href={c.href}><div class="arch"><Media slides={c.slides} alt={c.n} g={c.g} label="" w={700}/></div><h3>{c.n}</h3><p>{c.d}</p></a>)}</div></div></section>
 
 <section class="sec"><div class="w"><div class="head"><h2>Yatras across India</h2><p class="lead">Jyotirlingas, Char Dham, Krishna nagri and more. Tell us where your faith takes you.</p></div><Destinations/></div></section>

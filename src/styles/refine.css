@@ -1,0 +1,42 @@
+/* Refine layer. Remove its import in index.css to undo. */
+.sec{padding-block:clamp(56px,8vw,104px)}
+h2{line-height:1.08}.head{margin-bottom:40px}
+
+/* hero */
+.cine h1{max-width:14ch}
+.planner{box-shadow:0 30px 70px rgba(2,20,25,.45)}
+.planner select,.planner input{width:100%;min-height:50px}
+
+/* promises float over the hero edge */
+html:root .assure.assure{background:transparent}
+.assure ul{position:relative;z-index:3;padding-block:20px 0}
+.assure li{box-shadow:0 14px 34px rgba(6,39,46,.12);border-top:3px solid var(--marigold)}
+
+/* route strip */
+.route{display:flex;align-items:center;list-style:none;margin:0 0 30px;padding:22px 24px;border-radius:var(--r);background:var(--night);color:#fff}
+.route li{display:flex;align-items:center;gap:10px;font-weight:700;white-space:nowrap}
+.route li:before{content:"";width:14px;height:14px;border-radius:50%;background:var(--marigold)}
+.route li.leg{flex:1;justify-content:center;font-weight:500;font-size:.88rem;color:#bfe0dd;margin-inline:12px}
+.route li.leg:before,.route li.leg:after{content:"";flex:1;width:auto;height:0;border-radius:0;background:none;border-top:2px dashed #4d7f83}
+@media(max-width:760px){.route{flex-direction:column;align-items:flex-start}.route li.leg{flex:none;margin:4px 0 4px 6px;padding:8px 0 8px 22px;border-left:2px dashed #4d7f83}.route li.leg:before,.route li.leg:after{display:none}}
+
+/* cards */
+.door .arch .ph img,.poster>.ph{transition:transform .6s}
+.door:hover .arch .ph img{transform:scale(1.06)}
+.door,.poster{box-shadow:0 10px 30px rgba(6,39,46,.14)}
+
+/* included + faq */
+.incl>div{border-top:2px solid var(--line);padding-top:22px}
+details summary{padding-block:10px;font-weight:700;cursor:pointer}
+details[open]{border-color:var(--sa)}
+
+/* mobile: swipe through packages */
+@media(max-width:560px){.posters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}.poster{flex:0 0 82%;height:340px;scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.door .arch .ph img{transition:none}}
+
+/* one palette: navy, saffron, warm ivory */
+html:root{--night:#10243e;--marigold:#f4b53f;--sindoor:#c4520d}
+html:root:not([data-theme="dark"]){--ink:#13233a;--cream:#fffdf9;--card:#fff;--sand:#f7f1e7;--line:#eadfce;--mut:#556178;--sa:#b84a09}
+html:root .dc a{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--sindoor);border-radius:14px;min-height:120px}
+html:root .dc small{color:var(--sa)}
+@media(max-width:560px){html:root .dc{grid-template-columns:1fr 1fr;gap:10px}html:root .dc a{padding:14px;min-height:130px}.dc h3{font-size:1.05rem}}
