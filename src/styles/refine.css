@@ -40,3 +40,26 @@ html:root:not([data-theme="dark"]){--ink:#13233a;--cream:#fffdf9;--card:#fff;--s
 html:root .dc a{background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:4px solid var(--sindoor);border-radius:14px;min-height:120px}
 html:root .dc small{color:var(--sa)}
 @media(max-width:560px){html:root .dc{grid-template-columns:1fr 1fr;gap:10px}html:root .dc a{padding:14px;min-height:130px}.dc h3{font-size:1.05rem}}
+
+/* header + hero: same navy and saffron everywhere */
+html:root .site-header.site-header{background:rgba(16,36,62,.96);border-bottom:3px solid var(--marigold)}
+.nav-links a[aria-current]{background:var(--marigold);color:#10243e}
+@media(max-width:1020px){.nav-links{background:#10243e}}
+html:root .ph-hero.ph-hero{background:linear-gradient(120deg,#10243e,#1d3a63)}
+.ph-hero em,.cine em,.ph-hero .kick{color:var(--marigold)}
+.cine:after{background:linear-gradient(90deg,rgba(16,36,62,.92),rgba(16,36,62,.55) 55%,rgba(16,36,62,.15))}
+.btn{background:#b84a09;border-color:#b84a09}.btn:hover{background:#963b05;border-color:#963b05}
+.btn.ghost{background:transparent;border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--cream)}
+.ph-hero .btn.ghost{color:#fff;border-color:#fff}.ph-hero .btn.ghost:hover{background:#fff;color:#10243e}
+.btn.wa{background:var(--gr);border-color:var(--gr)}
+
+/* v3 theme: maroon + marigold. Remove this block to go back. */
+html:root{--night:#45102a;--marigold:#ffc247;--sindoor:#a8324a}
+html:root:not([data-theme="dark"]){--ink:#2b1620;--cream:#fffcf8;--sand:#fbf0e6;--line:#efdfd2;--mut:#6d5862;--sa:#a8324a}
+html:root[data-theme="dark"]{--sa:#ff9db0}
+html:root .site-header.site-header{background:rgba(69,16,42,.96)}
+html:root .ph-hero.ph-hero{background:linear-gradient(120deg,#45102a,#7a2341)}
+.cine:after{background:linear-gradient(90deg,rgba(45,8,26,.92),rgba(69,16,42,.6) 55%,rgba(69,16,42,.2))}
+.nav-links a[aria-current]{color:#45102a}@media(max-width:1020px){.nav-links{background:#45102a}}
+.btn{background:#a8324a;border-color:#a8324a}.btn:hover{background:#86243a;border-color:#86243a}
+.btn.ghost{background:transparent;border-color:var(--ink)}.btn.wa{background:var(--gr);border-color:var(--gr)}

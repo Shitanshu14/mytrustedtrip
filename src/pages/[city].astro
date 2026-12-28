@@ -6,6 +6,7 @@ import AutoVideo from "../components/AutoVideo.astro";
 import Cta from "../components/Cta.astro";
 import Services from "../components/Services.astro";
 import { CITIES, PKGS, inr } from "../data/data.js";
+import { DESTINATIONS } from "../data/destinations.js";
 import { abs } from "../config/site.js";
 export const getStaticPaths = () => CITIES.map((c) => ({ params: { city: c.id }, props: { c } }));
 const { c } = Astro.props;
@@ -17,12 +18,16 @@ const META = {
   ayodhya: ["Ayodhya Tour Package: Ram Mandir Darshan with Car", "Ayodhya tour with Ram Mandir darshan, Hanuman Garhi, Kanak Bhawan and Saryu aarti. Hotel, car, guide and meals in one plan."]
 };
 const [title, description] = META[c.id] || [`${c.n} Tour Packages with Hotel, Car & Guide`, c.intro];
+const plan = DESTINATIONS.find((x) => x.slug === c.id)?.stops || [];
 const others = CITIES.filter((x) => x.id !== c.id);
 ---
 <Base title={title} description={description} crumbs={[["Home", "/"], [c.n, `/${c.id}`]]} jsonld={jsonld}>
 <section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">{c.n}</span></li></ol><span class="kick">{c.tag}</span><h1>{c.n} <em>tour & yatra</em></h1><p class="lead">{c.intro}</p><div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(c.n)}`}>Plan my {c.n} trip</a><a class="btn ghost" href="#places">See places</a></div></div><div class="im"><Media slides={c.slides} alt={c.n} g={c.g} label={c.n} w={1200} eager/></div></div></section>
 
 {c.id === "prayagraj" && <section class="sec band"><div class="w"><div class="head"><span class="kick">See Prayagraj</span><h2>The Sangam and the city, <em>on film.</em></h2></div><div class="grid g2"><AutoVideo src="/video/prayagraj-hero.mp4" srcM="/video/prayagraj-hero-m.mp4" poster="/video/prayagraj-hero-poster.webp" label="Sangam, ghats and aarti"/><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Forts, museums and heritage"/></div></div></section>}
+
+<section class="sec alt"><div class="w"><div class="head"><h2>{c.n} mein hum kahan ghoomenge</h2><p class="muted">Din ke hisaab se plan. Aapki zarurat ke according badal sakte hain.</p></div>
+<div class="grid g2">{plan.map((day, i) => <div class="card"><div class="cb"><h3>Day {i + 1}</h3><ol>{day.map((s) => <li>{s}</li>)}</ol></div></div>)}</div></div></section>
 
 <section class="sec" id="places"><div class="w"><div class="head"><span class="kick">Places we cover</span><h2>Main darshan &amp; sights in {c.n}</h2></div>
 <div class="grid g3">{c.spots.map(([n, d, i]) => <div class="card spot"><div class="im"><Media src={i} alt={n} g={c.g} label={n} w={700}/></div><div class="cb"><h3>{n}</h3><p>{d}</p></div></div>)}</div></div></section>

@@ -1,0 +1,14 @@
+---
+import Base from "../../layouts/Base.astro";
+import Cta from "../../components/Cta.astro";
+import { inr, wa } from "../../data/data.js";
+import { PLACES, sell } from "../../data/india.js";
+import { PLANS } from "../../data/plans.js";
+export const getStaticPaths = () => PLACES.map(([n, r]) => ({ params: { slug: n.toLowerCase() }, props: { n, r } }));
+const { n, r } = Astro.props;
+---
+<Base title={`${n} Tour Package | My Trusted Trip`} description={`${n} trip with a day-wise plan, hotel, car and support.`}>
+<section class="ph-hero"><div class="w sec"><h1>{n} trip</h1><p>{inr(sell(r))} per person se shuru</p><a class="btn" href={wa(`Namaste, mujhe ${n} trip ka plan chahiye.`)}>Plan mangwayein</a></div></section>
+<section class="sec"><div class="w"><div class="head"><h2>Hum kahan ghoomenge</h2><p class="muted">Sample plan. Dates aur mausam ke hisaab se badlega.</p></div><div class="grid g2">{PLANS[n].map((d, i) => <div class="card"><div class="cb"><h3>Day {i + 1}</h3><p>{d}</p></div></div>)}</div></div></section>
+<Cta dest={n}/>
+</Base>
