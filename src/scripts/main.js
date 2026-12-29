@@ -58,6 +58,8 @@ const vio = new IntersectionObserver((es) => es.forEach((e) => {
 document.querySelectorAll("video[data-auto]").forEach((v) => {
   // background video stays on its poster for people who ask for less motion
   if (v.hasAttribute("data-calm") && matchMedia("(prefers-reduced-motion:reduce)").matches) { document.querySelector("[data-pause]")?.remove(); return; }
+  // desktop shows the poster photo only
+  if (matchMedia("(min-width:901px)").matches) { v.parentElement.querySelector("[data-snd]")?.remove(); document.querySelector("[data-pause]")?.remove(); return; }
   v.muted = true; v.defaultMuted = true;
   const b = v.parentElement.querySelector("[data-snd]");
   b?.addEventListener("click", () => { v.muted = !v.muted; b.textContent = v.muted ? "🔇" : "🔊"; if (v.paused) v.play().catch(() => {}); });

@@ -1,20 +1,20 @@
 ---
 import { wa } from "../config/site.js";
 const { full = false } = Astro.props;
-// [title, hindi, what happens, what you do]
+// [title, what happens, what you do]
 const steps = [
-  ["Choose your trip", "अपनी यात्रा चुनें", "Browse packages or pick a city. Not sure yet? Just tell us where you want to go.", "Shortlist a package or destination."],
-  ["Share your details", "अपनी जानकारी भेजें", "Fill the trip form or send us a WhatsApp message.", "Keep ready: dates, number of travellers, pickup point, any elder care needs."],
-  ["Get your plan", "24 घंटे में प्लान पाएँ", "Within 24 hours a planner sends a day-wise plan and an itemised quote.", "No advance is needed to get the plan."],
-  ["Ask for changes", "मनचाहे बदलाव करवाएँ", "Hotel, pace, places or budget can be adjusted.", "Check what is included. Flights and trains count only if the quote lists them."],
-  ["Approve and pay", "पसंद आने पर भुगतान करें", "The price is locked at confirmation. You pay only after you approve.", "Read the cancellation terms in your itinerary before paying."],
-  ["Get ready", "यात्रा की तैयारी करें", "We confirm current opening hours, entry rules and boating availability before you travel.", "Carry a government photo ID and any medicines you need."],
-  ["Travel", "यात्रा का आनंद लें", "Follow your day-wise plan. Call or WhatsApp us if you need help.", "Enjoy your trip."]
+  ["Choose your trip", "Browse packages or pick a city. Not sure yet? Just tell us where you want to go.", "Shortlist a package or destination."],
+  ["Share your details", "Fill the trip form or send us a WhatsApp message.", "Keep ready: dates, number of travellers, pickup point, any elder care needs."],
+  ["Get your plan", "Within 24 hours a planner sends a day-wise plan and an itemised quote.", "No advance is needed to get the plan."],
+  ["Ask for changes", "Hotel, pace, places or budget can be adjusted.", "Check what is included. Flights and trains count only if the quote lists them."],
+  ["Approve and pay", "The price is locked at confirmation. You pay only after you approve.", "Read the cancellation terms in your itinerary before paying."],
+  ["Get ready", "We confirm current opening hours, entry rules and boating availability before you travel.", "Carry a government photo ID and any medicines you need."],
+  ["Travel", "Follow your day-wise plan. Call or WhatsApp us if you need help.", "Enjoy your trip."]
 ];
 ---
 <ol class="bk" data-bk>
-  {steps.map(([t, hi, d, you], i) => <li style={`--i:${i}`}><span class="bk-n" aria-hidden="true">{i + 1}</span>
-    <div class="bk-c"><h3>{t}</h3><p class="bk-hi" lang="hi">{hi}</p><p>{d}</p>
+  {steps.map(([t, d, you], i) => <li style={`--i:${i}`}><span class="bk-n" aria-hidden="true">{i + 1}</span>
+    <div class="bk-c"><h3>{t}</h3><p>{d}</p>
     {full ? <p class="bk-you"><b>For you:</b> {you}</p> : <details><summary>What you need to do</summary><p>{you}</p></details>}</div></li>)}
 </ol>
 <p class="bk-act"><a class="btn" href="#plan">Fill the trip form</a> <a class="btn wa" href={wa("Hello, please help me book a trip.")}>Ask on WhatsApp</a></p>

@@ -14,7 +14,7 @@ const org = {
   telephone: `+${SITE.phone}`, alternateName: "MyTrustedTrip", knowsAbout: ["Magh Mela", "Kashi Vishwanath darshan", "Ram Mandir darshan", "Triveni Sangam"], email: SITE.email, priceRange: "₹₹", openingHours: "Mo-Su 08:00-21:00", slogan: "Explore. Experience. Enjoy.",
   address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
   geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng }, sameAs: [SITE.social.instagram, SITE.social.facebook, SITE.social.twitter, SITE.social.linkedin].map((u) => u.split("?")[0]), hasMap: SITE.social.map, areaServed: ["Prayagraj", "Varanasi", "Ayodhya", "Lucknow", "India"],
-  contactPoint: [{ "@type": "ContactPoint", telephone: `+${SITE.phone}`, contactType: "customer service", availableLanguage: ["en", "hi"] }, { "@type": "ContactPoint", telephone: `+${SITE.phone2}`, contactType: "reservations", availableLanguage: ["en", "hi"] }]
+  contactPoint: [{ "@type": "ContactPoint", telephone: `+${SITE.phone}`, contactType: "customer service", availableLanguage: ["en"] }, { "@type": "ContactPoint", telephone: `+${SITE.phone2}`, contactType: "reservations", availableLanguage: ["en"] }]
 };
 const site = { "@type": "WebSite", "@id": abs("/#site"), url: abs("/"), name: SITE.name, inLanguage: "en-IN", publisher: { "@id": abs("/#org") } };
 const bc = crumbs && { "@type": "BreadcrumbList", itemListElement: crumbs.map(([n, h], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: abs(h) })) };
@@ -37,5 +37,6 @@ const bc = crumbs && { "@type": "BreadcrumbList", itemListElement: crumbs.map(([
 <script>import "../scripts/main.js";</script>
 <script>import "../scripts/photos.js";</script>
 <script>import "../scripts/tilt.js";</script>
+<script>import "../scripts/cine.js";</script>
 </body>
 </html>

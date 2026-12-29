@@ -1,45 +1,46 @@
 ---
 import Base from "../layouts/Base.astro";
 import Media from "../components/Media.astro";
-import AutoVideo from "../components/AutoVideo.astro";
 import { GUIDES } from "../data/guides.js";
-import RiverLamps from "../components/RiverLamps.astro";
 import { slugOf } from "../data/tourPlans.js";
 import BookingSteps from "../components/BookingSteps.astro";
 import Cta from "../components/Cta.astro";
 import { PKGS, SLIDES, CITIES, inr, wa } from "../data/data.js";
 import { PLACES, TOURS, sell } from "../data/india.js";
 const ask = (t) => wa(`Hello, I would like details about ${t}.`);
-const types = ["All", ...new Set(TOURS.map((t) => t[1])), "Yatra"];
+const types = ["All", ...new Set(TOURS.map((t) => t[1])), "Pilgrimage"];
 const cards0 = [...TOURS.map(([n, type, nt, r, route]) => ({ n, type, du: `${nt}N/${nt + 1}D`, price: sell(r), route, img: "", href: `/tours/${slugOf(n)}` })),
-  ...PKGS.map((p) => ({ n: p.n, type: "Yatra", du: p.du, price: p.p, route: p.dest, img: p.img, href: `/packages/${p.slug}` }))];
+  ...PKGS.map((p) => ({ n: p.n, type: "Pilgrimage", du: p.du, price: p.p, route: p.dest, img: p.img, href: `/packages/${p.slug}` }))];
 const cards = [...cards0.filter((c) => c.route === "Prayagraj"), ...cards0.filter((c) => c.route !== "Prayagraj")];
-const who = [["Couples", "Honeymoon"], ["Families", "Family"], ["Mountain lovers", "Mountain"], ["Pilgrims", "Yatra"]];
+const who = [["Couples", "Honeymoon"], ["Families", "Family"], ["Mountain lovers", "Mountain"], ["Pilgrims", "Pilgrimage"]];
 const faq = [["Where do you operate?", "All over India. Prayagraj, Varanasi and Ayodhya are our home cities."],
   ["What does the price include?", "Every package comes with an itemised quote. Flights and trains are included only if the quote lists them."],
   ["Can the price change?", "Yes. Dates, hotels and group size affect the rate. We confirm the final quote before you book."]];
 ---
-<Base jsonld={{ "@type": "FAQPage", mainEntity: [["Where do you operate?", "All over India. Prayagraj, Varanasi and Ayodhya are our home cities."], ["What does the price include?", "Every package comes with an itemised quote. Flights and trains are included only if the quote lists them."], ["Can the price change?", "Yes. Dates, hotels and group size affect the rate. We confirm the final quote before you book."]].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }} title="Prayagraj, Varanasi, Ayodhya & India Tour Packages | My Trusted Trip" description="Custom tour packages across India: Kashmir, Goa, Kerala, Rajasthan, Andaman, and Prayagraj, Varanasi, Ayodhya yatra.">
-<section class="vh"><video autoplay muted loop playsinline poster="/video/prayagraj-hero-poster.webp"><source src="/video/prayagraj-hero-m.mp4" media="(max-width:700px)" type="video/mp4"/><source src="/video/prayagraj-hero.mp4" type="video/mp4"/></video>
-<div class="w"><h1>Begin in Prayagraj.<br/>Go to <span class="rot"><span>Kashmir.</span><span>Kerala.</span><span>Goa.</span><span>Rajasthan.</span></span></h1><p>Our home is where the Ganga, Yamuna and Saraswati meet. Pilgrimages, family holidays and honeymoons, planned around you.</p><form class="pick" id="pick"><select aria-label="Choose a destination"><option value="/prayagraj">Prayagraj</option><option value="/varanasi">Varanasi</option><option value="/ayodhya">Ayodhya</option>{PLACES.map(([n]) => <option value={`/india/${n.toLowerCase()}`}>{n}</option>)}</select><button class="btn" type="submit">See the plan</button></form></div></section>
+<Base preload="/img/places/fort-river-lg.webp" jsonld={{ "@type": "FAQPage", mainEntity: [["Where do you operate?", "All over India. Prayagraj, Varanasi and Ayodhya are our home cities."], ["What does the price include?", "Every package comes with an itemised quote. Flights and trains are included only if the quote lists them."], ["Can the price change?", "Yes. Dates, hotels and group size affect the rate. We confirm the final quote before you book."]].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }} title="Prayagraj, Varanasi, Ayodhya & India Tour Packages | My Trusted Trip" description="Custom tour packages across India: Kashmir, Goa, Kerala, Rajasthan, Andaman, and Prayagraj, Varanasi, Ayodhya pilgrimage.">
+<section class="vh">
+<div class="shots" aria-hidden="true">{["fort-river","ganga-aarti","triveni-1"].map((n,i) => <img src={`/img/places/${n}-lg.webp`} alt="" style={`--i:${i}`} fetchpriority={i ? "low" : "high"}/>)}</div>
+<video data-hero muted loop playsinline preload="none" data-src="/video/prayagraj-hero-m.mp4" data-src-m="/video/prayagraj-hero-m.mp4"></video><canvas data-embers aria-hidden="true"></canvas>
+<div class="w"><h1>Holidays and yatras, planned end to end</h1><p>Hotel, car, local guide and meals in one plan, from our home city Prayagraj to all over India.</p>
+<form class="pick" id="pick"><select aria-label="Destination" name="d"><option value="">Where to?</option>{["Prayagraj","Varanasi","Ayodhya",...PLACES.map(([n]) => n)].map((n) => <option>{n}</option>)}</select><select aria-label="Budget" name="b"><option value="">Any budget</option><option value="20000">Up to ₹20,000</option><option value="40000">Up to ₹40,000</option><option value="75000">Up to ₹75,000</option></select><button class="btn" type="submit">Find tours</button></form></div></section>
 
-<div class="mq" aria-hidden="true"><div>{[0, 1].map(() => <p>Prayagraj ✦ Varanasi ✦ Ayodhya ✦ Kashmir ✦ Goa ✦ Rajasthan ✦ Andaman ✦ Manali ✦ Kerala ✦ Sikkim ✦&nbsp;</p>)}</div></div>
-<div class="facts"><div class="w">{[["Plan in 24 hours", "Day-wise plan and quote"], ["Pay after approval", "No advance to get a plan"], ["Local Prayagraj team", "People who know the city"], ["Senior care", "Available on request"]].map(([h, d]) => <div><b>{h}</b><span>{d}</span></div>)}</div></div>
+<div class="facts"><div class="w">{[["Plan in 24 hours","Day-wise plan and quote"],["Pay after approval","No advance to get a plan"],["Local Prayagraj team","People who know the city"],["Senior care","Available on request"]].map(([h,d]) => <div><b>{h}</b><span>{d}</span></div>)}</div></div>
 
-<section class="sec alt"><div class="w"><div class="head"><h2>Destinations</h2></div><div class="bento">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media src={c.img} alt={c.n} g={c.g}/></div><div class="cb"><h3>{c.n}</h3></div></a>)}{PLACES.map(([n, r]) => <a class="card" href={`/india/${n.toLowerCase()}`}><div class="im"><Media g="m" label={n}/></div><div class="cb"><h3>{n}</h3><span class="price">From {inr(sell(r))}</span></div></a>)}</div></div></section>
+<section class="sec alt"><div class="w"><div class="head"><h2>Popular destinations</h2></div><div class="bento">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media src={c.img} alt={c.n} g={c.g}/></div><div class="cb"><h3>{c.n}</h3></div></a>)}{PLACES.map(([n,r]) => <a class="card" href={`/india/${n.toLowerCase()}`}><div class="im"><Media g="m" label={n}/></div><div class="cb"><h3>{n}</h3><span class="price">From {inr(sell(r))}</span></div></a>)}</div></div></section>
 
-<RiverLamps />
+<section class="story">{[["triveni-1","Morning on the Sangam","Boat and darshan timed to avoid the longest queues where possible.","/prayagraj"],["anand-bhawan","Afternoons with history","Forts, Mughal gardens and the Nehru family home at an easy pace.","/packages/prayagraj-one-day"],["ganga-aarti","Evenings by the lamps","Ganga aarti on the ghat, with Varanasi and Ayodhya on the same trip if you like.","/varanasi"]].map(([i,h,t,l]) => <article><img src={`/img/places/${i}-lg.webp`} alt={h} loading="lazy"/><div class="w"><h2>{h}</h2><p>{t}</p><a class="btn" href={l}>See this experience</a></div></article>)}</section>
 
 <section class="sec" id="packages"><div class="w"><div class="head"><h2>Tour packages</h2><p class="muted">Starting price per person.</p></div>
 <div class="hp-s"><input id="q" type="search" placeholder="Search a place or package" aria-label="Search"/><select id="max" aria-label="Budget"><option value="">Any budget</option><option value="20000">Up to ₹20,000</option><option value="40000">Up to ₹40,000</option><option value="75000">Up to ₹75,000</option></select></div>
 <div class="row hp-f">{[...types, "Saved"].map((t) => <button type="button" class="btn sm ghost" data-f={t} aria-pressed={t === "All"}>{t}</button>)}</div>
 <div class="grid g3">{cards.map((p) => <div class="hp-c" data-t={p.type} data-n={`${p.n} ${p.route}`.toLowerCase()} data-p={p.price || ""} data-id={p.n}><button type="button" class="heart" aria-label={`Save ${p.n}`} aria-pressed="false">♥</button><a class="card" href={p.href}><div class="im"><Media src={p.img} alt={p.n} g="a" label={p.route}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><p>{p.route}</p><span class="price">{inr(p.price)}</span></div></a></div>)}</div><p><button type="button" class="btn ghost" id="more">Show all packages</button></p><p id="none" hidden>Nothing matched. Change the filters or ask us on WhatsApp.</p></div></section>
 
-<section class="day"><div class="w"><h2>One day in Prayagraj</h2><p>Scroll sideways from the morning boat to the evening lamps.</p>
-<ol>{[["Sunrise","Boat to the Triveni Sangam","triveni-1"],["Morning","Bade Hanuman Ji darshan","bade-hanuman"],["Late morning","Akbar Fort and Patalpuri","fort-gate"],["Noon","Anand Bhawan","anand-bhawan"],["Afternoon","Khusro Bagh","khusro-bagh"],["Dusk","Shankar Viman Mandapam","shankar-viman"],["Evening","Ganga aarti on the ghat","ganga-aarti"]].map(([t, n, i]) => <li><img src={`/img/places/${i}-lg.webp`} alt={n} loading="lazy"/><b>{t}</b><span>{n}</span></li>)}</ol>
-<a class="btn" href="/packages/prayagraj-one-day">Book this day</a></div></section>
+<section class="sec" id="estimate"><div class="w"><div class="head"><h2>Instant trip estimate</h2><p class="muted">Indicative starting price. The final quote depends on dates, hotels and group size.</p></div>
+<form class="est" id="est"><label>Package<select name="p">{cards.filter((c) => c.price).map((c) => <option value={c.price}>{c.n} ({c.du})</option>)}</select></label><label>Travellers<input name="n" type="number" min="1" max="50" value="2" inputmode="numeric"/></label><label>Travel date<input name="d" type="date"/></label><output aria-live="polite"></output><a class="btn" target="_blank" rel="noopener" data-wa={ask("my trip estimate").split("?")[0]} href="/plan">Send on WhatsApp</a></form></div></section>
 
-<section class="sec"><div class="w split"><div class="frame tall"><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Heritage of Prayagraj"/></div><div><h2>A city we know by heart</h2><p class="lead">Prayagraj is more than the Sangam. It is Mughal gardens, the Nehru family home, old university lanes and evenings on the ghats.</p><ul class="ticks"><li>Boat and darshan timed to avoid the longest queues where possible</li><li>Easy pacing for parents and grandparents</li><li>Varanasi and Ayodhya can join the same trip</li></ul><a class="btn" href="/prayagraj">See the Prayagraj guide</a></div></div></section>
+<section class="sec alt" id="month" hidden><div class="w"><div class="head"><h2></h2></div><div class="row"></div></div></section>
+
+<section class="sec"><div class="w"><div class="head"><h2>Everything for your trip</h2></div><div class="grid g3">{[["Hotels","Stays picked for your budget and group."],["Car and driver","Pickup, drop and sightseeing."],["Local guide","Someone who knows the city and its timings."],["Meals","Included as listed in your quote."],["Darshan planning","Timings and entry rules explained before you go."],["Senior care","Easy pacing and help on request."]].map(([h,t]) => <div class="card tile"><h3>{h}</h3><p>{t}</p></div>)}</div></div></section>
 
 <section class="sec alt"><div class="w"><div class="head"><h2>When to go</h2><p class="muted">Pick the season first, then the place.</p></div><div class="grid g4"><a class="card tile" href="/prayagraj"><h3>Prayagraj</h3><p>October to March; January to February for Magh Mela</p></a>{Object.entries(GUIDES).map(([n, g]) => <a class="card tile" href={`/india/${n.toLowerCase()}`}><h3>{n}</h3><p>{g[0]}</p></a>)}</div></div></section>
 
@@ -47,12 +48,26 @@ const faq = [["Where do you operate?", "All over India. Prayagraj, Varanasi and 
 
 <section class="sec"><div class="w"><div class="head"><h2>Questions and answers</h2></div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 
-<section class="sec"><div class="w"><div class="card"><div class="cb"><h2>Republic Day 2027 long weekend</h2><p>Take Monday 25 January off and travel for four days, 23 to 26 January.</p><p><a class="btn" href={ask("Republic Day weekend trip")}>Plan this weekend</a></p></div></div></div></section>
+<section class="sec" data-until="2027-01-26"><div class="w"><div class="card"><div class="cb"><h2>Republic Day 2027 long weekend</h2><p>Take Monday 25 January off and travel for four days, 23 to 26 January.</p><p><a class="btn" href={ask("Republic Day weekend trip")}>Plan this weekend</a></p></div></div></div></section>
 
 <Cta dest="India"/>
 <style>
+.vh .shots,.vh .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shots img{opacity:0;animation:shot 21s calc(var(--i)*7s) infinite}
+.shots img:first-child{animation-delay:-2s}.shots img:nth-child(2){animation-delay:5s}.shots img:nth-child(3){animation-delay:12s}
+@keyframes shot{0%{opacity:0;transform:scale(1)}8%,33%{opacity:1}43%,100%{opacity:0;transform:scale(1.14)}}
+.story article{position:sticky;top:0;height:100svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff;box-shadow:0 -20px 50px rgba(0,0,0,.45)}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story article::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(3,10,14,.9))}
+.story .w{position:relative;z-index:1;width:100%;padding-bottom:12vh}
+.story h2{color:#fff;font-size:clamp(2.2rem,6vw,4.8rem);line-height:1.05}.story p{max-width:48ch;font-size:1.15rem}
+@supports (animation-timeline:view()){.story img{animation:zoom linear both;animation-timeline:view();animation-range:entry 0% exit 100%}}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1)}}
+@media(min-width:901px){.vh video{display:none}}
+@media(prefers-reduced-motion:reduce){.shots img,.story img{animation:none}.shots img:first-child{opacity:1}}
+
 .vh{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0b3b3c}
-.vh video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vh video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}.vh video.on{opacity:1}
 .vh:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(6,24,23,.92))}
 .vh .w{position:relative;z-index:1;width:100%;padding-bottom:56px}
 .vh h1{font-size:clamp(2.6rem,7vw,5.6rem);line-height:1}.vh p{max-width:52ch;font-size:1.15rem}
@@ -69,6 +84,10 @@ const faq = [["Where do you operate?", "All over India. Prayagraj, Varanasi and 
 .heart{position:absolute;z-index:3;top:10px;right:10px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#b8a9ae;font-size:1.3rem;cursor:pointer}
 .heart[aria-pressed="true"]{color:#c4163c}
 [hidden]{display:none!important}
+.est{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;align-items:end}
+.est label{display:grid;gap:6px;font-weight:600}
+.est input,.est select{padding:14px;border:1px solid var(--line);font:inherit;background:var(--card);color:var(--ink);width:100%}
+.est output{grid-column:1/-1;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;color:var(--sa)}
 </style>
 <script>
 const $ = (x) => document.querySelectorAll(x), q = document.getElementById("q"), max = document.getElementById("max");
@@ -94,8 +113,34 @@ $(".heart").forEach((h) => h.addEventListener("click", () => {
   try { localStorage.setItem("saved", JSON.stringify(saved)); } catch {}
   show();
 }));
-document.getElementById("pick").addEventListener("submit", (e) => { e.preventDefault(); location.href = e.target.querySelector("select").value; });
+document.getElementById("pick").addEventListener("submit", (e) => { e.preventDefault(); const f = e.target; q.value = f.d.value; max.value = f.b.value; type = "All"; show(); document.getElementById("packages").scrollIntoView({ behavior: "smooth" }); });
 document.getElementById("more").addEventListener("click", () => { all = true; show(); });
 q.addEventListener("input", show); max.addEventListener("change", show); show();
+
+// live estimate with a ready WhatsApp message
+const est = document.getElementById("est"), out = est.querySelector("output"), send = est.querySelector("a");
+const today = new Date().toLocaleDateString("en-CA");
+est.d.min = today;
+const calc = () => {
+  const n = Math.min(50, Math.max(1, Math.floor(+est.n.value) || 1)), total = "₹" + (+est.p.value * n).toLocaleString("en-IN");
+  out.textContent = `From ${total} for ${n} ${n === 1 ? "traveller" : "travellers"}`;
+  const msg = `Hello, please send a quote.\nPackage: ${est.p.selectedOptions[0].text}\nTravellers: ${n}${est.d.value ? `\nDate: ${est.d.value}` : ""}\nEstimate shown: from ${total}`;
+  send.href = `${send.dataset.wa}?text=${encodeURIComponent(msg)}`;
+};
+est.addEventListener("input", calc); est.addEventListener("submit", (e) => e.preventDefault()); calc();
+
+// suggestions that follow the current month
+const best = { Prayagraj: [10,11,12,1,2,3], Varanasi: [10,11,12,1,2,3], Goa: [11,12,1,2], Rajasthan: [10,11,12,1,2,3], Kerala: [9,10,11,12,1,2,3], Andaman: [10,11,12,1,2,3,4,5], Kashmir: [4,5,6,7,8,9,10], Manali: [3,4,5,6,12,1,2], Sikkim: [3,4,5,10,11,12] };
+const now = new Date(), box = document.getElementById("month");
+box.querySelector("h2").textContent = `Good to visit in ${now.toLocaleString("en-IN", { month: "long" })}`;
+for (const [name, months] of Object.entries(best)) if (months.includes(now.getMonth() + 1)) {
+  const a = document.createElement("a"); a.className = "btn ghost"; a.textContent = name;
+  a.href = ["Prayagraj", "Varanasi"].includes(name) ? `/${name.toLowerCase()}` : `/india/${name.toLowerCase()}`;
+  box.querySelector(".row").append(a);
+}
+box.hidden = false;
+
+// offers remove themselves after their last day
+document.querySelectorAll("[data-until]").forEach((el) => { if (today > el.dataset.until) el.remove(); });
 </script>
 </Base>

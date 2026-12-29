@@ -23,7 +23,7 @@ const plan = DESTINATIONS.find((x) => x.slug === c.id)?.stops || [];
 const others = CITIES.filter((x) => x.id !== c.id);
 ---
 <Base title={title} description={description} crumbs={[["Home", "/"], [c.n, `/${c.id}`]]} jsonld={jsonld}>
-<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">{c.n}</span></li></ol><span class="kick">{c.tag}</span><h1>{c.n} <em>tour & yatra</em></h1><p class="lead">{c.intro}</p><div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(c.n)}`}>Plan my {c.n} trip</a><a class="btn ghost" href="#places">See places</a></div></div><div class="im"><Media slides={c.slides} alt={c.n} g={c.g} label={c.n} w={1200} eager/></div></div></section>
+<section class="ph-hero"><div class="w cityhero"><div><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">{c.n}</span></li></ol><span class="kick">{c.tag}</span><h1>{c.n} <em>tour & pilgrimage</em></h1><p class="lead">{c.intro}</p><div class="row"><a class="btn" href={`/contact?destination=${encodeURIComponent(c.n)}`}>Plan my {c.n} trip</a><a class="btn ghost" href="#places">See places</a></div></div><div class="im"><Media slides={c.slides} alt={c.n} g={c.g} label={c.n} w={1200} eager/></div></div></section>
 
 <ScrollStory place={c.n} items={c.spots}/>
 
