@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import ScrollStory from "../../components/ScrollStory.astro";
+import { wikiFor } from "../../data/wiki.js";
+import Cta from "../../components/Cta.astro";
+import { TOURS, sell } from "../../data/india.js";
+import { TOUR_PLANS, slugOf } from "../../data/tourPlans.js";
+import { inr, wa } from "../../data/data.js";
+export function getStaticPaths() { return TOURS.map((t) => ({ params: { slug: slugOf(t[0]) }, props: { t } })); }
+const [n, type, nights, rate, route] = Astro.props.t;
+const path = `/tours/${slugOf(n)}`;
+---
+<Base title={`${n}: ${nights}N/${nights + 1}D day-wise plan`} description={`${n} (${route}): sample day-wise plan, ${nights} nights, from ${inr(sell(rate))} per person.`} crumbs={[["Home", "/"], [n, path]]}>
+<PageHero kick={`${type} tour`} title={n} crumbs={[[n]]}/>
+<section class="sec"><div class="w" style="max-width:800px">
+<p><b>{nights} nights / {nights + 1} days</b>. {route}. From <b>{inr(sell(rate))}</b> per person.</p>
+<p><a class="btn" href="#plan">Get my quote</a> <a class="btn wa" href={wa(`Hello, I would like details about ${n}.`)}>Ask on WhatsApp</a> <a class="btn ghost" href="/how-to-book">How to book</a></p>
+<p><a href="#journey">See the journey, day by day</a></p>
+<h2>Day by day</h2><p class="muted">A sample plan. It is adjusted to your dates, pace and the weather.</p>
+<ol class="days">{TOUR_PLANS[n].map((d, i) => <li><b>Day {i + 1}</b><span>{d}</span></li>)}</ol>
+</div></section>
+<ScrollStory place={n} items={TOUR_PLANS[n].map((d, i) => [`Day ${i + 1}`, d, "", wikiFor(d, wikiFor(route))])}/>
+<Cta note={`I am interested in ${n}.`}/>
+</Base>

@@ -1,0 +1,28 @@
+---
+const stops = [["Prayagraj","Holy dip at the Sangam","/prayagraj"],["Varanasi","Aarti on the Kashi ghats","/varanasi"],["Ayodhya","Darshan of Shri Ram","/ayodhya"]];
+---
+<section class="river" aria-label="The sacred triangle">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="w"><h2>Follow the lamps</h2><p>Three holy cities, one journey. Tap a lamp.</p>
+    <div class="stops">{stops.map(([n, d, h], i) => <a href={h} style={`--i:${i}`}><span class="diya"><i></i></span><b>{n}</b><small>{d}</small></a>)}</div></div>
+  <div class="water" aria-hidden="true">{[1,2,3].map((k) => <svg class={`wv w${k}`} viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 45Q150 5 300 45T600 45T900 45T1200 45V90H0Z"/></svg>)}{Array.from({ length: 9 }, (_, i) => <span class="float" style={`--x:${i * 11}%;--d:${14 + (i % 4) * 4}s;--w:${-i * 2.3}s`}><i></i></span>)}</div>
+</section>
+<style>
+.river{position:relative;overflow:hidden;background:linear-gradient(#060d24,#1b2a52 55%,#7a3b32);color:#fff;padding:80px 0 220px;text-align:center}
+.river h2{font-size:clamp(2.2rem,6vw,4.2rem);color:#ffd27a;margin:0}
+.stars{position:absolute;inset:0 0 45%;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:73px 61px;animation:tw 4s ease-in-out infinite alternate}
+.stops{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px;position:relative}
+.stops a{display:grid;justify-items:center;gap:6px;color:#fff;text-decoration:none;animation:bob 3.6s ease-in-out infinite;animation-delay:calc(var(--i) * -1.2s)}
+.stops b{font:600 clamp(1.1rem,3vw,1.7rem) "Fraunces Variable",serif}.stops small{opacity:.85}
+.diya,.float{display:block;width:64px;height:28px;border-radius:4px 4px 60px 60px;background:linear-gradient(#d9772e,#7b3511);position:relative;margin-top:44px;transition:scale .3s}
+.diya i,.float i{position:absolute;left:50%;bottom:90%;width:18px;height:32px;margin-left:-9px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:radial-gradient(circle at 50% 70%,#fff 10%,#ffd23f 40%,#ff6a00);box-shadow:0 0 30px 12px #ff9d2e88;animation:fl .5s ease-in-out infinite alternate;transform-origin:bottom}
+.stops a:hover .diya{scale:1.35}
+.water{position:absolute;inset:auto 0 0;height:150px}
+.wv{position:absolute;bottom:0;left:0;width:200%;height:100%;fill:#0b3b5c;animation:wave 12s linear infinite}
+.w1{opacity:.5}.w2{height:75%;opacity:.7;animation-duration:8s;animation-direction:reverse}.w3{height:45%;fill:#062538;animation-duration:6s}
+.float{position:absolute;left:-10%;bottom:40px;width:34px;height:15px;margin:0;z-index:2;animation:drift var(--d) linear var(--w) infinite}
+.float i{width:10px;height:18px;margin-left:-5px}
+@keyframes wave{to{transform:translateX(-50%)}}@keyframes drift{from{left:-8%;translate:0 0}50%{translate:0 -14px}to{left:105%;translate:0 0}}
+@keyframes fl{to{transform:scale(.85,1.15) rotate(5deg)}}@keyframes bob{50%{translate:0 -12px}}@keyframes tw{to{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.river *{animation:none!important}.float{left:var(--x)}}
+</style>

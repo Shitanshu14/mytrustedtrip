@@ -6,16 +6,21 @@ const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 
 <form name={name} method="POST" action="/thanks" data-netlify="true" netlify-honeypot="bot-field" data-form data-intro={intro} novalidate>
   <input type="hidden" name="form-name" value={name}/>
   <p class="hp" aria-hidden="true"><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off"/></label></p>
-  <div class="fgrid2">
+  <fieldset class="fs"><legend>1. Your details</legend><div class="fgrid2">
     <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"/><span class="em"></span></div>
     <div class="field"><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="98XXXXXXXX"/><span class="em"></span></div>
+    </div></fieldset>
+  <fieldset class="fs"><legend>2. Your trip</legend><div class="fgrid2">
     <div class="field"><label for="f-dest">Destination</label><select id="f-dest" name="destination">{[...["Prayagraj, Varanasi & Ayodhya","Prayagraj","Varanasi","Ayodhya","Varanasi & Ayodhya","Prayagraj & Varanasi","Prayagraj & Ayodhya","Magh Mela, Prayagraj", ...DESTINATIONS.map((d) => d.name).filter((n) => !["Prayagraj","Varanasi","Ayodhya"].includes(n)), "Multiple places"], ...PLACES.map(([n]) => n)].map((o) => <option selected={o === dest}>{o}</option>)}</select></div>
     <div class="field"><label for="f-dates">Travel dates</label><input id="f-dates" name="dates" placeholder="e.g. 20–24 Jan"/></div>
     <div class="field"><label for="f-pax">Travellers</label><input id="f-pax" name="travellers" type="number" min="1" max="60" inputmode="numeric"/></div>
     <div class="field"><label for="f-from">Pickup from</label><input id="f-from" name="pickup" placeholder="City, station or airport"/></div>
   </div>
+  </fieldset>
+  <fieldset class="fs"><legend>3. Preferences</legend>
   <label class="chk"><input type="checkbox" name="senior" value="Yes"/> Elders in the group: please plan senior care support</label>
   <div class="field"><label for="f-msg">Anything we should know?</label><textarea id="f-msg" name="message" maxlength="2000" placeholder="Wheelchair needed, hotel style, food preferences…">{note}</textarea></div>
+  </fieldset>
   <button class="btn block" type="submit" data-label={cta}>{cta}</button>
   <p class="form-note">We reply within 24 hours. You pay only after you approve the plan. <a href="/policies#privacy" style="text-decoration:underline">Privacy</a></p>
 </form>

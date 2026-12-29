@@ -1,0 +1,23 @@
+/* Polish layer. Remove its import in index.css to undo. */
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:transform .2s,box-shadow .2s,background-color .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px #c2480a40}
+  .card .im{overflow:hidden}.card .im img{transition:transform .6s}
+  a.card:hover .im img{transform:scale(1.07)}
+  details[open]>:not(summary){animation:open .35s ease}
+  @keyframes open{from{opacity:0;transform:translateY(-6px)}}
+}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:3px}
+@media (min-width:1021px) and (max-width:1240px){.hx-menu>a:not(.btn),.hx-dd>button{padding-inline:7px!important;font-size:.88rem!important;white-space:nowrap}}
+.days{list-style:none;padding:0;margin:24px 0 0}
+.days li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:16px 18px;margin-bottom:10px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--marigold);border-radius:12px}
+.days b{color:var(--sa)}
+@media (prefers-reduced-motion:no-preference){
+  /* heart button and card now lift together */
+  .hp-c{transition:translate .3s}.hp-c:hover{translate:0 -6px}
+  .hp-c:not([hidden]){animation:cardin .5s ease backwards}
+  .hp-c:nth-child(3n+2){animation-delay:.08s}.hp-c:nth-child(3n){animation-delay:.16s}
+  @keyframes cardin{from{opacity:0;transform:translateY(22px) scale(.97)}}
+  @supports (animation-timeline:view()){.days li{animation:daysin linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+  @keyframes daysin{from{opacity:.2;transform:translateX(-28px)}}
+}

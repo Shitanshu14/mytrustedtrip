@@ -71,3 +71,22 @@ html:root .site-header.hx.hx{border-bottom-width:1px}
 .facts .w{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:22px}
 .facts b{display:block;font-size:1.02rem}.facts span{color:var(--mut);font-size:.9rem}
 @media(max-width:800px){.facts .w{grid-template-columns:1fr 1fr}}
+/* videos keep their own shape, so nothing is cropped or stretched */
+.frame.tall{height:auto;aspect-ratio:16/9;background:#000}
+.frame.tall video{object-fit:contain}
+.split:has(.frame.tall){grid-template-columns:1.35fr 1fr}
+@media(max-width:800px){.split:has(.frame.tall){grid-template-columns:1fr}.frame.tall{height:auto}}
+.fs{border:0;padding:0;margin:0 0 18px;min-width:0}.fs legend{font-weight:700;color:var(--sa);padding:0 0 10px;margin-bottom:4px;width:100%;border-bottom:1px solid var(--line)}
+.card .im{overflow:hidden}.card .im img{transition:transform .6s}.card:hover .im img{transform:scale(1.06)}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+.head,.split>div,.facts .w>div{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}}}
+@keyframes rise{from{opacity:.25;translate:0 28px}to{opacity:1;translate:0 0}}
+.vh h1{animation:in 1s both}.vh p,.vh .pick{animation:in 1s .35s both}
+@keyframes in{from{opacity:0;translate:0 50px}}
+.rot{display:inline-grid;color:#ffc247;vertical-align:bottom}.rot span{grid-area:1/1;opacity:0;animation:rot 10s infinite both}
+.rot span:nth-child(2){animation-delay:2.5s}.rot span:nth-child(3){animation-delay:5s}.rot span:nth-child(4){animation-delay:7.5s}
+@keyframes rot{0%{opacity:0;translate:0 .5em}4%,23%{opacity:1;translate:0 0}27%,100%{opacity:0;translate:0 -.5em}}
+.mq{overflow:hidden;background:#f2b84b;color:#0b3b3c}.mq div{display:flex;width:max-content;animation:mq 28s linear infinite}.mq p{margin:0;padding:12px 0;font:600 1.2rem "Fraunces Variable",serif;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+.card{transition:transform .25s,box-shadow .25s}.card.tilt{transform:perspective(700px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);box-shadow:0 20px 40px #0b3b3c40}
+@media(prefers-reduced-motion:reduce){.vh h1,.vh p,.vh .pick,.mq div{animation:none}.rot span{animation:none}.rot span:first-child{opacity:1}}

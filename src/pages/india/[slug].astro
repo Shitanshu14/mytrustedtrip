@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Media from "../../components/Media.astro";
+import ScrollStory from "../../components/ScrollStory.astro";
 import Cta from "../../components/Cta.astro";
 import { inr, wa } from "../../data/data.js";
 import { PLACES, sell } from "../../data/india.js";
@@ -10,8 +11,9 @@ export const getStaticPaths = () => PLACES.map(([n, r]) => ({ params: { slug: n.
 const { n, r } = Astro.props;
 const [best, intro, high, tip] = GUIDES[n];
 ---
-<Base title={`${n} Tour Package | My Trusted Trip`} description={intro}>
+<Base title={`${n} Tour Package & Day-wise Itinerary | My Trusted Trip`} description={`${n} tour package from ${inr(sell(r))} per person. Best time: ${best}. Day-wise plan, hotel and transfers.`} crumbs={[["Home", "/"], [n, `/india/${n.toLowerCase()}`]]} jsonld={{ "@type": "TouristTrip", name: `${n} tour`, description: intro, itinerary: PLANS[n].map((d, i) => ({ "@type": "TouristAttraction", name: `Day ${i + 1}: ${d}` })), offers: { "@type": "Offer", price: sell(r), priceCurrency: "INR" } }}>
 <section class="ph-hero"><div class="w sec split"><div><h1>{n}</h1><p class="lead">{intro}</p><p><b>Best time:</b> {best}<br/><b>Starting from:</b> {inr(sell(r))} per person</p><a class="btn" href={wa(`Hello, please send me a ${n} trip plan.`)}>Get a plan</a></div><div class="frame"><Media label={n} g="m"/></div></div></section>
+<ScrollStory place={n} items={high}/>
 <section class="sec"><div class="w"><div class="head"><h2>Highlights</h2></div><div class="grid g3">{high.map(([h, d]) => <div class="card tile"><h3>{h}</h3><p>{d}</p></div>)}</div></div></section>
 <section class="sec alt"><div class="w"><div class="head"><h2>Day by day</h2><p class="muted">A sample plan, adjusted to your dates and the weather.</p></div><ol class="line">{PLANS[n].map((d, i) => <li><b>Day {i + 1}</b><span>{d}</span></li>)}</ol></div></section>
 <section class="sec"><div class="w grid g2"><div class="card tile"><h3>Good to know</h3><p>{tip}</p></div><div class="card tile"><h3>In your quote</h3><p>Hotel, meals, transfers and sightseeing are listed line by line, so you see exactly what is included before booking.</p></div></div></section>

@@ -1,0 +1,34 @@
+---
+// items: [name, description, image url (optional), Wikipedia title (optional)]
+import Media from "./Media.astro";
+const { place, items } = Astro.props;
+---
+<section class="st" id="journey" aria-label={`Places in ${place}`}>
+  {items.map(([n, d, img, wiki], i) => <article class="st-s">
+    <Media src={img || ""} alt={n} label={wiki || n} w={1600}/>
+    <div class="st-t"><p class="st-c">{place}, stop {i + 1} of {items.length}</p><h2>{n}</h2><p>{d}</p><a class="btn" href="#plan">Add to my trip</a></div>
+    <nav class="st-d" aria-hidden="true">{items.map((_, k) => <i class={k === i ? "now" : ""}></i>)}</nav>
+  </article>)}
+</section>
+<style is:global>
+.st{background:#030b14;color:#fff}
+.st-s{position:sticky;top:76px;height:calc(100svh - 76px);overflow:hidden;box-shadow:0 -24px 60px #000a}
+.st-s .ph{position:absolute;inset:0;height:100%;border-radius:0;aspect-ratio:auto;background:radial-gradient(circle at 70% 20%,#155e6e,#030b14 70%)}
+.st-s .ph img{width:100%;height:100%;object-fit:cover}.st-s .ph>span{display:none}
+.st-s:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#030b14e6,#030b1440 65%,transparent),linear-gradient(transparent 50%,#030b14cc)}
+.st-t{position:absolute;z-index:2;left:max(20px,6vw);bottom:12%;width:min(520px,calc(100% - 60px));padding:26px;border:1px solid #7ee8ff44;border-radius:20px;background:#06182899;backdrop-filter:blur(14px);box-shadow:0 0 40px #35d6ff22}
+.st-t h2{font-size:clamp(2rem,5vw,3.6rem);margin:6px 0 10px;color:#fff}
+.st-c{margin:0;color:#7ee8ff;font-weight:600}
+.st-d{position:absolute;z-index:2;right:16px;top:50%;translate:0 -50%;display:grid;gap:10px}
+.st-d i{width:8px;height:8px;border-radius:9px;background:#fff6;transition:.3s}.st-d i.now{height:28px;background:#7ee8ff;box-shadow:0 0 12px #7ee8ff}
+@media(prefers-reduced-motion:no-preference){
+  .st-t>*{transition:opacity .7s,translate .7s}.st-t>:nth-child(3){transition-delay:.15s}.st-t>:nth-child(4){transition-delay:.3s}
+  .js .st-s:not(.in) .st-t>*{opacity:0;translate:0 34px}
+  .st-s .ph{scale:1.18;transition:scale 1.8s cubic-bezier(.2,.7,.2,1)}.st-s.in .ph{scale:1}
+  @view-transition{navigation:auto}
+}
+</style>
+<script>
+const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("in", e.intersectionRatio > 0.35)), { threshold: [0, 0.35, 0.6] });
+document.querySelectorAll(".st-s").forEach((s) => io.observe(s));
+</script>

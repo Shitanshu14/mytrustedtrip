@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import BookingSteps from "../components/BookingSteps.astro";
+import Cta from "../components/Cta.astro";
+const qa = [["Do I pay anything to get a plan?", "No. You pay only after you approve the plan."],
+  ["Can the price change?", "Yes, with dates, hotels and group size. It is locked at confirmation."],
+  ["What if I need to cancel?", "Charges depend on the package and supplier and are stated in your itinerary before booking."],
+  ["Is senior care available?", "Yes, on request. Tick the elders option in the form."]];
+---
+<Base title="How to book your trip" description="Booking with My Trusted Trip step by step: choose, share details, get a plan in 24 hours, approve, pay and travel." crumbs={[["Home", "/"], ["How to book", "/how-to-book"]]}>
+<PageHero kick="Booking guide" title="How to book, <em>from start to finish.</em>" crumbs={[["How to book"]]}/>
+<section class="sec"><div class="w"><BookingSteps full/></div></section>
+<section class="sec alt"><div class="w"><div class="head"><h2>Before you book</h2></div>{qa.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}<p><a href="/policies">Read all policies</a></p></div></section>
+<Cta dest="India"/>
+</Base>

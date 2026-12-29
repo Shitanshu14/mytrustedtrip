@@ -3,12 +3,15 @@ import Base from "../layouts/Base.astro";
 import Media from "../components/Media.astro";
 import AutoVideo from "../components/AutoVideo.astro";
 import { GUIDES } from "../data/guides.js";
+import RiverLamps from "../components/RiverLamps.astro";
+import { slugOf } from "../data/tourPlans.js";
+import BookingSteps from "../components/BookingSteps.astro";
 import Cta from "../components/Cta.astro";
 import { PKGS, SLIDES, CITIES, inr, wa } from "../data/data.js";
 import { PLACES, TOURS, sell } from "../data/india.js";
 const ask = (t) => wa(`Hello, I would like details about ${t}.`);
 const types = ["All", ...new Set(TOURS.map((t) => t[1])), "Yatra"];
-const cards0 = [...TOURS.map(([n, type, nt, r, route]) => ({ n, type, du: `${nt}N/${nt + 1}D`, price: sell(r), route, img: "", href: ask(n) })),
+const cards0 = [...TOURS.map(([n, type, nt, r, route]) => ({ n, type, du: `${nt}N/${nt + 1}D`, price: sell(r), route, img: "", href: `/tours/${slugOf(n)}` })),
   ...PKGS.map((p) => ({ n: p.n, type: "Yatra", du: p.du, price: p.p, route: p.dest, img: p.img, href: `/packages/${p.slug}` }))];
 const cards = [...cards0.filter((c) => c.route === "Prayagraj"), ...cards0.filter((c) => c.route !== "Prayagraj")];
 const who = [["Couples", "Honeymoon"], ["Families", "Family"], ["Mountain lovers", "Mountain"], ["Pilgrims", "Yatra"]];
@@ -16,34 +19,36 @@ const faq = [["Where do you operate?", "All over India. Prayagraj, Varanasi and 
   ["What does the price include?", "Every package comes with an itemised quote. Flights and trains are included only if the quote lists them."],
   ["Can the price change?", "Yes. Dates, hotels and group size affect the rate. We confirm the final quote before you book."]];
 ---
-<Base title="India Tour Packages & Custom Trips | My Trusted Trip" description="Custom tour packages across India: Kashmir, Goa, Kerala, Rajasthan, Andaman, and Prayagraj, Varanasi, Ayodhya yatra.">
+<Base jsonld={{ "@type": "FAQPage", mainEntity: [["Where do you operate?", "All over India. Prayagraj, Varanasi and Ayodhya are our home cities."], ["What does the price include?", "Every package comes with an itemised quote. Flights and trains are included only if the quote lists them."], ["Can the price change?", "Yes. Dates, hotels and group size affect the rate. We confirm the final quote before you book."]].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) }} title="Prayagraj, Varanasi, Ayodhya & India Tour Packages | My Trusted Trip" description="Custom tour packages across India: Kashmir, Goa, Kerala, Rajasthan, Andaman, and Prayagraj, Varanasi, Ayodhya yatra.">
 <section class="vh"><video autoplay muted loop playsinline poster="/video/prayagraj-hero-poster.webp"><source src="/video/prayagraj-hero-m.mp4" media="(max-width:700px)" type="video/mp4"/><source src="/video/prayagraj-hero.mp4" type="video/mp4"/></video>
-<div class="w"><h1>Begin in Prayagraj.<br/>Go anywhere in India.</h1><p>Our home is where the Ganga, Yamuna and Saraswati meet. Pilgrimages, family holidays and honeymoons, planned around you.</p><form class="pick" id="pick"><select aria-label="Choose a destination"><option value="/prayagraj">Prayagraj</option><option value="/varanasi">Varanasi</option><option value="/ayodhya">Ayodhya</option>{PLACES.map(([n]) => <option value={`/india/${n.toLowerCase()}`}>{n}</option>)}</select><button class="btn" type="submit">See the plan</button></form></div></section>
+<div class="w"><h1>Begin in Prayagraj.<br/>Go to <span class="rot"><span>Kashmir.</span><span>Kerala.</span><span>Goa.</span><span>Rajasthan.</span></span></h1><p>Our home is where the Ganga, Yamuna and Saraswati meet. Pilgrimages, family holidays and honeymoons, planned around you.</p><form class="pick" id="pick"><select aria-label="Choose a destination"><option value="/prayagraj">Prayagraj</option><option value="/varanasi">Varanasi</option><option value="/ayodhya">Ayodhya</option>{PLACES.map(([n]) => <option value={`/india/${n.toLowerCase()}`}>{n}</option>)}</select><button class="btn" type="submit">See the plan</button></form></div></section>
 
+<div class="mq" aria-hidden="true"><div>{[0, 1].map(() => <p>Prayagraj ✦ Varanasi ✦ Ayodhya ✦ Kashmir ✦ Goa ✦ Rajasthan ✦ Andaman ✦ Manali ✦ Kerala ✦ Sikkim ✦&nbsp;</p>)}</div></div>
 <div class="facts"><div class="w">{[["Plan in 24 hours", "Day-wise plan and quote"], ["Pay after approval", "No advance to get a plan"], ["Local Prayagraj team", "People who know the city"], ["Senior care", "Available on request"]].map(([h, d]) => <div><b>{h}</b><span>{d}</span></div>)}</div></div>
+
+<section class="sec alt"><div class="w"><div class="head"><h2>Destinations</h2></div><div class="bento">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media src={c.img} alt={c.n} g={c.g}/></div><div class="cb"><h3>{c.n}</h3></div></a>)}{PLACES.map(([n, r]) => <a class="card" href={`/india/${n.toLowerCase()}`}><div class="im"><Media g="m" label={n}/></div><div class="cb"><h3>{n}</h3><span class="price">From {inr(sell(r))}</span></div></a>)}</div></div></section>
+
+<RiverLamps />
+
+<section class="sec" id="packages"><div class="w"><div class="head"><h2>Tour packages</h2><p class="muted">Starting price per person.</p></div>
+<div class="hp-s"><input id="q" type="search" placeholder="Search a place or package" aria-label="Search"/><select id="max" aria-label="Budget"><option value="">Any budget</option><option value="20000">Up to ₹20,000</option><option value="40000">Up to ₹40,000</option><option value="75000">Up to ₹75,000</option></select></div>
+<div class="row hp-f">{[...types, "Saved"].map((t) => <button type="button" class="btn sm ghost" data-f={t} aria-pressed={t === "All"}>{t}</button>)}</div>
+<div class="grid g3">{cards.map((p) => <div class="hp-c" data-t={p.type} data-n={`${p.n} ${p.route}`.toLowerCase()} data-p={p.price || ""} data-id={p.n}><button type="button" class="heart" aria-label={`Save ${p.n}`} aria-pressed="false">♥</button><a class="card" href={p.href}><div class="im"><Media src={p.img} alt={p.n} g="a" label={p.route}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><p>{p.route}</p><span class="price">{inr(p.price)}</span></div></a></div>)}</div><p><button type="button" class="btn ghost" id="more">Show all packages</button></p><p id="none" hidden>Nothing matched. Change the filters or ask us on WhatsApp.</p></div></section>
 
 <section class="day"><div class="w"><h2>One day in Prayagraj</h2><p>Scroll sideways from the morning boat to the evening lamps.</p>
 <ol>{[["Sunrise","Boat to the Triveni Sangam","triveni-1"],["Morning","Bade Hanuman Ji darshan","bade-hanuman"],["Late morning","Akbar Fort and Patalpuri","fort-gate"],["Noon","Anand Bhawan","anand-bhawan"],["Afternoon","Khusro Bagh","khusro-bagh"],["Dusk","Shankar Viman Mandapam","shankar-viman"],["Evening","Ganga aarti on the ghat","ganga-aarti"]].map(([t, n, i]) => <li><img src={`/img/places/${i}-lg.webp`} alt={n} loading="lazy"/><b>{t}</b><span>{n}</span></li>)}</ol>
 <a class="btn" href="/packages/prayagraj-one-day">Book this day</a></div></section>
 
-<section class="sec"><div class="w"><div class="head"><h2>Who is travelling?</h2></div><div class="grid g4">{who.map(([l, t]) => <a class="card" href="#packages" data-go={t}><div class="cb"><h3>{l}</h3><p>View packages</p></div></a>)}</div></div></section>
-
-<section class="sec alt"><div class="w"><div class="head"><h2>Destinations</h2></div><div class="bento">{CITIES.map((c) => <a class="card" href={`/${c.id}`}><div class="im"><Media src={c.img} alt={c.n} g={c.g}/></div><div class="cb"><h3>{c.n}</h3></div></a>)}{PLACES.map(([n, r]) => <a class="card" href={`/india/${n.toLowerCase()}`}><div class="im"><Media g="m" label={n}/></div><div class="cb"><h3>{n}</h3><span class="price">From {inr(sell(r))}</span></div></a>)}</div></div></section>
-
 <section class="sec"><div class="w split"><div class="frame tall"><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Heritage of Prayagraj"/></div><div><h2>A city we know by heart</h2><p class="lead">Prayagraj is more than the Sangam. It is Mughal gardens, the Nehru family home, old university lanes and evenings on the ghats.</p><ul class="ticks"><li>Boat and darshan timed to avoid the longest queues where possible</li><li>Easy pacing for parents and grandparents</li><li>Varanasi and Ayodhya can join the same trip</li></ul><a class="btn" href="/prayagraj">See the Prayagraj guide</a></div></div></section>
 
 <section class="sec alt"><div class="w"><div class="head"><h2>When to go</h2><p class="muted">Pick the season first, then the place.</p></div><div class="grid g4"><a class="card tile" href="/prayagraj"><h3>Prayagraj</h3><p>October to March; January to February for Magh Mela</p></a>{Object.entries(GUIDES).map(([n, g]) => <a class="card tile" href={`/india/${n.toLowerCase()}`}><h3>{n}</h3><p>{g[0]}</p></a>)}</div></div></section>
 
-<section class="sec" id="packages"><div class="w"><div class="head"><h2>Tour packages</h2><p class="muted">Starting price per person.</p></div>
-<div class="hp-s"><input id="q" type="search" placeholder="Search a place or package" aria-label="Search"/><select id="max" aria-label="Budget"><option value="">Any budget</option><option value="20000">Up to ₹20,000</option><option value="40000">Up to ₹40,000</option><option value="75000">Up to ₹75,000</option></select></div>
-<div class="row hp-f">{[...types, "Saved"].map((t) => <button type="button" class="btn sm ghost" data-f={t} aria-pressed={t === "All"}>{t}</button>)}</div>
-<div class="grid g3">{cards.map((p) => <div class="hp-c" data-t={p.type} data-n={`${p.n} ${p.route}`.toLowerCase()} data-p={p.price || ""} data-id={p.n}><button type="button" class="heart" aria-label={`Save ${p.n}`} aria-pressed="false">♥</button><a class="card" href={p.href}><div class="im"><Media src={p.img} alt={p.n} g="a" label={p.route}/></div><div class="cb"><span class="tag">{p.du}</span><h3>{p.n}</h3><p>{p.route}</p><span class="price">{inr(p.price)}</span></div></a></div>)}</div><p id="none" hidden>Nothing matched. Change the filters or ask us on WhatsApp.</p></div></section>
+<section class="sec alt"><div class="w"><div class="head"><h2>How booking works</h2></div><BookingSteps/></div></section>
+
+<section class="sec"><div class="w"><div class="head"><h2>Questions and answers</h2></div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 
 <section class="sec"><div class="w"><div class="card"><div class="cb"><h2>Republic Day 2027 long weekend</h2><p>Take Monday 25 January off and travel for four days, 23 to 26 January.</p><p><a class="btn" href={ask("Republic Day weekend trip")}>Plan this weekend</a></p></div></div></div></section>
 
-<section class="sec alt"><div class="w"><div class="head"><h2>How booking works</h2></div><div class="grid g3">{[["1. Tell us", "Your destination, dates and group size."], ["2. Review the plan", "A day-wise plan and quote. Ask for any change."], ["3. Confirm", "Book only when you are happy."]].map(([h, d]) => <div class="card"><div class="cb"><h3>{h}</h3><p>{d}</p></div></div>)}</div></div></section>
-
-<section class="sec"><div class="w"><div class="head"><h2>Questions and answers</h2></div>{faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
 <Cta dest="India"/>
 <style>
 .vh{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#0b3b3c}
@@ -67,7 +72,7 @@ const faq = [["Where do you operate?", "All over India. Prayagraj, Varanasi and 
 </style>
 <script>
 const $ = (x) => document.querySelectorAll(x), q = document.getElementById("q"), max = document.getElementById("max");
-let type = "All", saved = [];
+let type = "All", saved = [], all = false;
 try { saved = JSON.parse(localStorage.getItem("saved") || "[]"); } catch {}
 const show = () => {
   let found = 0;
@@ -75,9 +80,11 @@ const show = () => {
     const fav = saved.includes(c.dataset.id);
     c.querySelector(".heart").setAttribute("aria-pressed", String(fav));
     const ok = (type === "All" || (type === "Saved" ? fav : c.dataset.t === type)) && c.dataset.n.includes(q.value.trim().toLowerCase()) && (!max.value || (c.dataset.p && +c.dataset.p <= +max.value));
-    c.hidden = !ok; if (ok) found++;
+    if (ok) found++;
+    c.hidden = !ok || (!all && type === "All" && !q.value && !max.value && found > 6);
   });
   document.getElementById("none").hidden = found > 0;
+  document.getElementById("more").hidden = all || type !== "All" || !!q.value || !!max.value;
   $("[data-f]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === type)));
 };
 $("[data-f],[data-go]").forEach((b) => b.addEventListener("click", () => { type = b.dataset.f || b.dataset.go; show(); }));
@@ -88,6 +95,7 @@ $(".heart").forEach((h) => h.addEventListener("click", () => {
   show();
 }));
 document.getElementById("pick").addEventListener("submit", (e) => { e.preventDefault(); location.href = e.target.querySelector("select").value; });
+document.getElementById("more").addEventListener("click", () => { all = true; show(); });
 q.addEventListener("input", show); max.addEventListener("change", show); show();
 </script>
 </Base>
