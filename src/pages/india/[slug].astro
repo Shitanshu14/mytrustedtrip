@@ -1,14 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Media from "../../components/Media.astro";
 import Cta from "../../components/Cta.astro";
 import { inr, wa } from "../../data/data.js";
 import { PLACES, sell } from "../../data/india.js";
 import { PLANS } from "../../data/plans.js";
+import { GUIDES } from "../../data/guides.js";
 export const getStaticPaths = () => PLACES.map(([n, r]) => ({ params: { slug: n.toLowerCase() }, props: { n, r } }));
 const { n, r } = Astro.props;
+const [best, intro, high, tip] = GUIDES[n];
 ---
-<Base title={`${n} Tour Package | My Trusted Trip`} description={`${n} trip with a day-wise plan, hotel, car and support.`}>
-<section class="ph-hero"><div class="w sec"><h1>{n} trip</h1><p>{inr(sell(r))} per person se shuru</p><a class="btn" href={wa(`Namaste, mujhe ${n} trip ka plan chahiye.`)}>Plan mangwayein</a></div></section>
-<section class="sec"><div class="w"><div class="head"><h2>Hum kahan ghoomenge</h2><p class="muted">Sample plan. Dates aur mausam ke hisaab se badlega.</p></div><div class="grid g2">{PLANS[n].map((d, i) => <div class="card"><div class="cb"><h3>Day {i + 1}</h3><p>{d}</p></div></div>)}</div></div></section>
+<Base title={`${n} Tour Package | My Trusted Trip`} description={intro}>
+<section class="ph-hero"><div class="w sec split"><div><h1>{n}</h1><p class="lead">{intro}</p><p><b>Best time:</b> {best}<br/><b>Starting from:</b> {inr(sell(r))} per person</p><a class="btn" href={wa(`Hello, please send me a ${n} trip plan.`)}>Get a plan</a></div><div class="frame"><Media label={n} g="m"/></div></div></section>
+<section class="sec"><div class="w"><div class="head"><h2>Highlights</h2></div><div class="grid g3">{high.map(([h, d]) => <div class="card tile"><h3>{h}</h3><p>{d}</p></div>)}</div></div></section>
+<section class="sec alt"><div class="w"><div class="head"><h2>Day by day</h2><p class="muted">A sample plan, adjusted to your dates and the weather.</p></div><ol class="line">{PLANS[n].map((d, i) => <li><b>Day {i + 1}</b><span>{d}</span></li>)}</ol></div></section>
+<section class="sec"><div class="w grid g2"><div class="card tile"><h3>Good to know</h3><p>{tip}</p></div><div class="card tile"><h3>In your quote</h3><p>Hotel, meals, transfers and sightseeing are listed line by line, so you see exactly what is included before booking.</p></div></div></section>
 <Cta dest={n}/>
 </Base>

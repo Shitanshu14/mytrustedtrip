@@ -1,4 +1,5 @@
 ---
+import { PLACES } from "../data/india.js";
 import { DESTINATIONS } from "../data/destinations.js";
 const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 hours", dest = "", note = "" } = Astro.props;
 ---
@@ -8,7 +9,7 @@ const { name = "trip-enquiry", intro = "Trip enquiry", cta = "Get my plan in 24 
   <div class="fgrid2">
     <div class="field"><label for="f-name">Your name *</label><input id="f-name" name="name" required maxlength="100" autocomplete="name"/><span class="em"></span></div>
     <div class="field"><label for="f-phone">Mobile / WhatsApp *</label><input id="f-phone" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="98XXXXXXXX"/><span class="em"></span></div>
-    <div class="field"><label for="f-dest">Cities</label><select id="f-dest" name="destination">{["Prayagraj, Varanasi & Ayodhya","Prayagraj","Varanasi","Ayodhya","Varanasi & Ayodhya","Prayagraj & Varanasi","Prayagraj & Ayodhya","Magh Mela, Prayagraj", ...DESTINATIONS.map((d) => d.name).filter((n) => !["Prayagraj","Varanasi","Ayodhya"].includes(n)), "Multiple places"].map((o) => <option selected={o === dest}>{o}</option>)}</select></div>
+    <div class="field"><label for="f-dest">Destination</label><select id="f-dest" name="destination">{[...["Prayagraj, Varanasi & Ayodhya","Prayagraj","Varanasi","Ayodhya","Varanasi & Ayodhya","Prayagraj & Varanasi","Prayagraj & Ayodhya","Magh Mela, Prayagraj", ...DESTINATIONS.map((d) => d.name).filter((n) => !["Prayagraj","Varanasi","Ayodhya"].includes(n)), "Multiple places"], ...PLACES.map(([n]) => n)].map((o) => <option selected={o === dest}>{o}</option>)}</select></div>
     <div class="field"><label for="f-dates">Travel dates</label><input id="f-dates" name="dates" placeholder="e.g. 20–24 Jan"/></div>
     <div class="field"><label for="f-pax">Travellers</label><input id="f-pax" name="travellers" type="number" min="1" max="60" inputmode="numeric"/></div>
     <div class="field"><label for="f-from">Pickup from</label><input id="f-from" name="pickup" placeholder="City, station or airport"/></div>

@@ -26,7 +26,7 @@ const others = CITIES.filter((x) => x.id !== c.id);
 
 {c.id === "prayagraj" && <section class="sec band"><div class="w"><div class="head"><span class="kick">See Prayagraj</span><h2>The Sangam and the city, <em>on film.</em></h2></div><div class="grid g2"><AutoVideo src="/video/prayagraj-hero.mp4" srcM="/video/prayagraj-hero-m.mp4" poster="/video/prayagraj-hero-poster.webp" label="Sangam, ghats and aarti"/><AutoVideo src="/video/prayagraj-heritage.mp4" srcM="/video/prayagraj-heritage-m.mp4" poster="/video/prayagraj-heritage-poster.webp" label="Forts, museums and heritage"/></div></div></section>}
 
-<section class="sec alt"><div class="w"><div class="head"><h2>{c.n} mein hum kahan ghoomenge</h2><p class="muted">Din ke hisaab se plan. Aapki zarurat ke according badal sakte hain.</p></div>
+<section class="sec alt"><div class="w"><div class="head"><h2>Where we will go in {c.n}</h2><p class="muted">A day-wise plan that we can adjust for you.</p></div>
 <div class="grid g2">{plan.map((day, i) => <div class="card"><div class="cb"><h3>Day {i + 1}</h3><ol>{day.map((s) => <li>{s}</li>)}</ol></div></div>)}</div></div></section>
 
 <section class="sec" id="places"><div class="w"><div class="head"><span class="kick">Places we cover</span><h2>Main darshan &amp; sights in {c.n}</h2></div>

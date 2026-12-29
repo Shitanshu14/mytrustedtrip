@@ -3,6 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/bricolage-grotesque";
 import "../styles/index.css";
+import "../styles/theme.css";
 import SEO from "../components/SEO.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -34,5 +35,6 @@ const bc = crumbs && { "@type": "BreadcrumbList", itemListElement: crumbs.map(([
 <main id="main"><slot/></main>
 <Footer/>
 <script>import "../scripts/main.js";</script>
+<script>import "../scripts/photos.js";</script>
 </body>
 </html>
